@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 — 2026-12-21
+Phase 5: export & devices.
+- Device library: 25 exact sizes (phones, tablets, desktop, watch, social)
+- Export pack: multiple sizes in one ZIP; batch downloads as ZIP too
+- Animated export: duration/fps controls, loop-perfect WebM
+- Filename templates and download progress
+
 ## v1.2.0 — 2026-12-21
 Phase 4: creation tools.
 - Overlay layers: 7 patterns, opacity, scale, blend modes
