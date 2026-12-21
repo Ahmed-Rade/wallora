@@ -17,8 +17,17 @@ resolution — no uploads, no tracking, everything runs locally in your browser.
 - **Exact sizes** — phone, story, tablet, desktop, ultrawide, 4K, square,
   or custom dimensions, downloaded as PNG, JPG, or WebP
 - **Text overlay** with position control
-- **Favorites & recent history** saved locally, undo, and shareable links
-  that encode the full design in the URL
+- **Animated wallpapers** — per-engine motion with play/pause and 4-second
+  WebM video export (Chrome/Edge-class browsers)
+- **Batch mode** — 9 variations at once, click to load, download one or all
+- **Palette studio** — gradient editor with reorderable color stops,
+  harmonious palette generator, and palette extraction from any image
+- **Photo mode** — turn your own photos into wallpapers with duotone,
+  gradient overlay, blur, and tint (processed locally, never uploaded)
+- **Lock-screen preview** — phone mockup with live clock and safe-area
+  guides, so you can check readability before downloading
+- **Favorites & history timeline** saved locally, undo, JSON backup
+  export/import, and shareable links that encode the full design in the URL
 - **Bilingual** English/Arabic interface with full RTL mirroring,
   dark/light themes, glassmorphism UI, keyboard shortcuts (press `?`)
 - **Private by design** — a single self-contained HTML file; the only
