@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.1 — 2026-12-21
+- Fix PWA installability: removed duplicate inline manifest that shadowed
+  the real manifest (browsers only read the first), which blocked
+  "Install app" in Samsung Internet and Chrome.
+
 ## v2.0.0 — 2026-12-21
 Phase 7: polish & launch. Fully ready.
 - Performance: lazy thumbnails, debounced search, animation pauses off-screen

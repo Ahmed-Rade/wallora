@@ -1,7 +1,7 @@
 {
   "name": "Wallora — Generative Wallpapers",
   "short_name": "Wallora",
-  "description": "Design a wallpaper that's actually yours. 10 generative engines, bilingual EN/AR, exact-size downloads.",
+  "description": "Design a wallpaper that's actually yours. 16 generative engines, bilingual EN/AR, exact-size downloads.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
