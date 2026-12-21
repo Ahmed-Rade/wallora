@@ -1,4 +1,4 @@
-const CACHE = 'wallora-v5';
+const CACHE = 'wallora-v6';
 const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'manifest.webmanifest', 'assets/images/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

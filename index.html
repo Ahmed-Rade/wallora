@@ -15,7 +15,20 @@
 <meta property="og:title" content="Wallora — Generative Wallpapers by Ahmed Rade" />
 <meta property="og:description" content="Animated generative wallpapers, batch variations, palette studio, photo duotone and lock-screen preview. Made entirely in your browser." />
 <meta property="og:url" content="https://ahmed-rade.github.io/wallora/" />
-<meta name="twitter:card" content="summary" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="keywords" content="wallpaper generator, generative wallpaper, seeded wallpaper, Arabic wallpaper, خلفيات, مولد خلفيات" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_EG" />
+<meta property="og:image" content="https://ahmed-rade.github.io/wallora/assets/images/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Wallora — generative wallpapers with a neon sunset engine" />
+<link rel="alternate" hreflang="en" href="https://ahmed-rade.github.io/wallora/" />
+<link rel="alternate" hreflang="ar" href="https://ahmed-rade.github.io/wallora/" />
+<link rel="alternate" hreflang="x-default" href="https://ahmed-rade.github.io/wallora/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ahmed-rade.github.io/wallora/assets/images/og-image.png" />
+<meta name="twitter:image:alt" content="Wallora — generative wallpapers by Ahmed Rade" />
 <meta name="twitter:title" content="Wallora — by Ahmed Rade" />
 <meta name="twitter:description" content="Roll a seed, tune the glow, download at full resolution. Sixteen engines, bilingual EN/AR, no uploads." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%23ff7a18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%231a0533'/%3E%3Ccircle cx='32' cy='27' r='13' fill='url(%23g)'/%3E%3Cpath d='M8 44h48M14 51h36M21 58h22' stroke='%23ff2e88' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -24,18 +37,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Wallora" />
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Wallora%22%2C%22short_name%22%3A%22Wallora%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%230d0918%22%2C%22theme_color%22%3A%22%23ff2e88%22%7D" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wallora","alternateName":"والورا","url":"https://ahmed-rade.github.io/wallora/","description":"Sixteen seeded generative wallpaper engines with a daily wallpaper, community gallery, remixable shared designs, layers, text studio, gradient mesh, palette library, device export packs and animated WebM export. Bilingual English/Arabic with RTL, rendered entirely in the browser.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and Canvas","softwareVersion":"2.0.0","inLanguage":["en","ar"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmed Rade","url":"https://ahmed-rade.github.io/portfolio/"},"featureList":["16 generative engines","Daily wallpaper with streaks","Community gallery and remix","Overlay layers and text studio","Gradient mesh editor","Palette library","25 device sizes with ZIP export packs","Loop-perfect animated WebM export","Share by link or QR code","English/Arabic RTL interface"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:image" content="https://ahmed-rade.github.io/wallora/assets/images/og-image.png">
-<meta name="twitter:image" content="https://ahmed-rade.github.io/wallora/assets/images/og-image.png">
-<meta name="twitter:url" content="https://ahmed-rade.github.io/wallora/">
 </head>
 <body>
 <a class="skip" href="#controls" id="skipLink">Skip to controls</a>
+<noscript><p style="max-width:44rem;margin:2rem auto;padding:1rem 1.25rem;line-height:1.6">Wallora draws every wallpaper locally with JavaScript and Canvas — please enable JavaScript to use the studio. / والورا ترسم كل خلفية محليًا باستخدام جافاسكريبت — فعّلها لاستخدام الاستوديو.</p></noscript>
 <div class="wrap">
   <header>
     <div>
@@ -44,6 +58,10 @@
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="head-tools">
+      <button class="tool-btn" id="whatsNewBtn" type="button" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+        <span data-i18n="whatsNew"></span>
+      </button>
       <button class="tool-btn" id="shortcutsBtn" type="button" aria-haspopup="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>
         <span data-i18n="shortcuts"></span>
@@ -65,6 +83,18 @@
     <button class="btn small" id="startFreshBtn" type="button"><span data-i18n="startFresh"></span></button>
     <button class="btn small" id="remixCloseBtn" type="button"><span data-i18n="dismiss"></span></button>
   </div>
+
+  <section class="onboard-banner" id="onboardBanner" hidden aria-labelledby="onboardTitle">
+    <div class="onboard-body">
+      <h2 id="onboardTitle"></h2>
+      <p id="onboardText"></p>
+      <ol class="onboard-steps" id="onboardSteps"></ol>
+    </div>
+    <div class="onboard-actions">
+      <button class="btn primary" id="gotItBtn" type="button" style="flex:none"><span data-i18n="gotIt"></span></button>
+      <button class="btn" id="onboardWhatsBtn" type="button"><span data-i18n="whatsNew"></span></button>
+    </div>
+  </section>
 
   <section class="glass daily-card" aria-labelledby="dailyTitle">
     <div class="daily-thumb" id="dailyThumb"></div>
@@ -93,7 +123,7 @@
   </section>
 
   <main class="workspace">
-    <section class="glass preview-card" aria-label="Wallpaper preview">
+    <section class="glass preview-card" id="previewSection" tabindex="-1" aria-label="Wallpaper preview">
       <div class="stage">
         <div class="canvas-wrap" id="canvasWrap">
           <canvas id="preview" role="img" aria-label="Generated wallpaper preview"></canvas>
@@ -195,15 +225,15 @@
 
       <div class="share-row">
         <span class="flabel" data-i18n="share"></span>
-        <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener">
+        <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.2c.3-.7 1.3-.7 1.7 0l.5 1c.2.4 0 .9-.3 1.2.7 1.3 1.9 2.5 3.2 3.2.3-.3.8-.5 1.2-.3l1 .5c.7.4.7 1.4 0 1.7-2.9 1.5-8.8-4.4-7.3-7.3z" fill="currentColor" stroke="none"/></svg>
           <span>WhatsApp</span>
         </a>
-        <a class="share-btn" id="shareX" target="_blank" rel="noopener">
+        <a class="share-btn" id="shareX" target="_blank" rel="noopener" aria-label="Share on X">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
           <span>X</span>
         </a>
-        <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener">
+        <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener" aria-label="Share on Telegram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6 2.3L11.2 20l3.2-4.2 4.9 3.6L21 4z"/><path d="M9 13.5 21 4"/></svg>
           <span>Telegram</span>
         </a>
@@ -215,7 +245,7 @@
       <p class="hint" id="shortcutHint"></p>
     </section>
 
-    <aside class="glass panel" id="controls">
+    <aside class="glass panel" id="controls" tabindex="-1" aria-label="Wallpaper controls">
       <div class="group">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7L12 3z"/></svg><span data-i18n="presets"></span></h2>
         <div class="preset-grid" id="presetGrid"></div>
@@ -452,10 +482,10 @@
     </aside>
   </main>
 
-  <section class="glass batch-card" aria-label="Batch variations">
+  <section class="glass batch-card" aria-labelledby="batchTitle">
     <div class="batch-head">
       <div>
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="batch"></span></h2>
+        <h2 id="batchTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="batch"></span></h2>
         <p class="hint" data-i18n="batchHint"></p>
       </div>
       <div class="batch-actions">
@@ -540,7 +570,18 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+<div class="modal-backdrop" id="whatsNewDialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
+    <h2 id="whatsNewTitle"></h2>
+    <p class="whatsnew-intro" id="whatsNewIntro"></p>
+    <ul class="whatsnew-list" id="whatsNewList"></ul>
+    <div class="close-row">
+      <button class="btn primary" id="whatsNewCloseBtn" type="button" style="flex:none"><span data-i18n="gotIt"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toastText"></span></div>
 
 <script src="assets/js/app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>

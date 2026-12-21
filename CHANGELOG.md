@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.0 — 2026-12-21
+Phase 7: polish & launch. Fully ready.
+- Performance: lazy thumbnails, debounced search, animation pauses off-screen
+- Accessibility: focus rings, focus-trapped dialogs, aria-live errors,
+  contrast fixes, 44px touch targets, forced-colors + print styles
+- SEO: JSON-LD structured data, complete OG/Twitter, hreflang, sitemap, robots
+- Onboarding banner, What's New modal, empty/loading/error states
+- Full QA sweep: all controls wired, EN/AR parity, mobile/RTL verified
+
 ## v1.4.0 — 2026-12-21
 Phase 6: gallery & community.
 - Daily wallpaper (date-seeded, streaks, browse previous days)
