@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.0 — 2026-12-21
+Phase 3: engine depth.
+- 6 new engines (16 total): Synthwave City, Ink Marble, Bauhaus Poster,
+  Fractal Flame, Aurora Borealis, Calligraphy Flow
+- Per-engine tuning sliders (EN/AR), persisted in share links
+- Export quality: 2x supersampling, Bayer dithering, quality indicator
+- Engine picker with live thumbnails, categories, and search
+
 ## v1.0.0 — 2026-12-21
 First professional release.
 - Structured project: `index.html`, `assets/css/style.css`, `assets/js/app.js`

@@ -8,7 +8,7 @@ resolution — no uploads, no tracking, everything runs locally in your browser.
 
 ## Features
 
-- **10 generative engines** — Vice Sunset, Aurora Mesh, Islamic eight-point
+- **16 generative engines** — Vice Sunset, Aurora Mesh, Islamic eight-point
   star, Layered Waves, Geometric, Starfield, Topographic, Desert Dunes,
   Low Poly, and Bloom
 - **12 curated palettes** plus custom colors, and 6 one-click presets
