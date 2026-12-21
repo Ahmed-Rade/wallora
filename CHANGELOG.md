@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0 — 2026-12-21
+Phase 6: gallery & community.
+- Daily wallpaper (date-seeded, streaks, browse previous days)
+- Community gallery: 12 showcase designs, filters, remix/download
+- Remix banner for shared designs; WhatsApp/X/Telegram share + QR code
+- My Collection: unified favorites/history with search and bulk ZIP
+
 ## v1.3.0 — 2026-12-21
 Phase 5: export & devices.
 - Device library: 25 exact sizes (phones, tablets, desktop, watch, social)
