@@ -140,7 +140,7 @@ var PRESETS = [
 ];
 var I18N = {
   en:{brand:"Wallora", headline:'Make a wallpaper that\'s <em>actually yours.</em>',
-      subtitle:"Sixteen generative engines, overlay layers, a text studio, gradient mesh, animated previews, batch variations, a palette library, photo duotone and a device library with ZIP export packs — one seed, endless wallpapers. Share by link, download at full resolution, all in your browser.",
+      subtitle:"Sixteen generative engines, a daily wallpaper, a community gallery to remix, overlay layers, a text studio, gradient mesh, animated previews, batch variations, a palette library, photo duotone and a device library with ZIP export packs — one seed, endless wallpapers. Share by link or QR, download at full resolution, all in your browser.",
       seed:"Seed", randomize:"Randomize", surprise:"Surprise me", download:"Download", copySettings:"Copy settings",
       copyLink:"Copy design link", copyImage:"Copy image", favorite:"Favorite", undo:"Undo", format:"Format",
       presets:"Curated presets", style:"Style", palette:"Palette", tune:"Tune it", size:"Size", seedGroup:"Seed",
@@ -237,11 +237,43 @@ var I18N = {
       loopHint:"Loop-perfect quantizes the motion to whole cycles, so the last frame flows straight back into the first.",
       gifNote:"GIF isn't offered: encoding it well in the browser needs a large encoder and produces huge, banded files. WebM is smaller, smoother and loops cleanly \u2014 use that instead.",
       toastLoopOn:"Loop-perfect on \u2014 seamless repeats", toastLoopOff:"Loop-perfect off",
+      daily:"Wallpaper of the day", dailyHint:"One design for everyone, seeded by the date — the same wallpaper greets every visitor today. Browse back through previous days, use it as-is, or remix it into your own.",
+      dailyToday:"Today", dailyYesterday:"Yesterday", dailyDaysAgo:"{n} days ago",
+      prevDay:"Previous day", nextDay:"Next day",
+      useDaily:"Use today's design", useThisDay:"Use this design",
+      downloadDaily:"Download it", remix:"Remix",
+      streakStart:"Start a streak — use today's design, then come back tomorrow for a fresh one.",
+      streakKeep:"{n}-day streak going — use today's design to keep it alive.",
+      streakDone:"{n}-day streak — today's design is yours. See you tomorrow for the next one.",
+      toastDaily:"Today's design is on your canvas", toastDailyPast:"That day's design is on your canvas",
+      gallery:"Community gallery", galleryHint:"Twelve showcase designs, rendered live from their seeds. Tap one to load it, remix it into something yours, or download it at your chosen size and format.",
+      byAuthor:"by {name}", toastGallery:"Gallery design loaded",
+      collection:"My collection", collectionHint:"Your favorites and recent rolls in one place. Search by engine, palette or seed, remix any of them, or grab every favorite as one ZIP.",
+      searchCollection:"Search your collection…", colAll:"All", colFav:"Favorites", colRecent:"Recent",
+      favTag:"Favorite", recentTag:"Recent",
+      bulkFavZip:"Download favorites ZIP ({n})", bulkFavOne:"Download favorites ZIP (1)", bulkFavNone:"No favorites yet",
+      toastBulkNone:"Favorite a design first — then this packs them all into one ZIP",
+      toastBulkDone:"Favorites saved — {n} designs in one ZIP", queueCollection:"Rendering favorites",
+      collectionEmpty:"Nothing here yet — favorite a design you love or roll a few seeds, and they'll collect here.",
+      collectionNoMatch:"No design matches — clear the search or pick another filter.",
+      removeDesign:"Remove from collection", toastCollectionRemoved:"Removed from your collection",
+      share:"Share", qrCode:"QR code", qrTitle:"Scan to open this design",
+      qrHint:"Point a phone camera at the code — it opens this exact design in Wallora, ready to remix.",
+      qrTooLong:"This design link is too long for a QR code — copy the link instead.",
+      downloadQr:"Download QR PNG",
+      shareText:"I made this wallpaper in Wallora — {style}, seed {seed}. Remix it:",
+      remixBanner:"You're remixing a shared design — make it yours, or start fresh.",
+      remixBannerNamed:"You're remixing “{name}” — make it yours, or start fresh.",
+      remixSeedLine:"Original: {style} · seed {seed}",
+      startFresh:"Start fresh", dismiss:"Dismiss",
+      toastRemix:"Remix mode — the design is yours to change",
+      toastFresh:"Fresh canvas — surprise design rolled",
+      actDaily:"Daily design", actGallery:"Gallery design", actRemix:"Remix", actCollection:"Collection design",
       keys:[["Space / R","New seed"],["S","Surprise me"],["D","Download"],["F","Favorite / unfavorite"],
             ["C","Copy share link"],["U or Ctrl+Z","Undo"],["Ctrl+Shift+Z","Redo"],["L","Switch language"],["T","Toggle theme"],
             ["A","Animate / pause"],["B","New batch of 9"],["G","Safe-area guides"],["?","This shortcuts panel"],["Esc","Close panel"]]},
   ar:{brand:"والورا", headline:'اصنع خلفية <em>تشبهك فعلًا.</em>',
-      subtitle:"ستة عشر محركًا توليديًا وطبقات فوقية واستوديو نص وشبكة تدرّج ومعاينة متحركة ودفعات تنويعات ومكتبة ألوان وصور ثنائية اللون — بذرة واحدة وخلفيات لا تنتهي. شارك برابط وحمّل بدقة كاملة، كل ذلك داخل متصفحك.",
+      subtitle:"ستة عشر محركًا توليديًا وخلفية يومية ومعرض مجتمع تعيد مزج تصاميمه وطبقات فوقية واستوديو نص وشبكة تدرّج ومعاينة متحركة ودفعات تنويعات ومكتبة ألوان وصور ثنائية اللون — بذرة واحدة وخلفيات لا تنتهي. شارك برابط أو رمز QR وحمّل بدقة كاملة، كل ذلك داخل متصفحك.",
       seed:"البذرة", randomize:"عشوائي", surprise:"فاجئني", download:"تحميل", copySettings:"نسخ الإعدادات",
       copyLink:"نسخ رابط التصميم", copyImage:"نسخ الصورة", favorite:"مفضّلة", undo:"تراجع", format:"الصيغة",
       presets:"تصاميم جاهزة", style:"الأسلوب", palette:"لوحة الألوان", tune:"اضبطها", size:"المقاس", seedGroup:"البذرة",
@@ -338,6 +370,38 @@ var I18N = {
       loopHint:"الحلقة المثالية تضبط الحركة على دورات كاملة، فينساب آخر إطار عائدًا إلى الأول بلا قفزة.",
       gifNote:"GIF غير متاح: ترميزه جيدًا داخل المتصفح يحتاج مرمّزًا كبيرًا وينتج ملفات ضخمة متكسّرة الألوان. WebM أصغر وأنعم ويتكرر بنظافة \u2014 استخدمه بدلًا منه.",
       toastLoopOn:"الحلقة المثالية مفعّلة \u2014 تكرار سلس", toastLoopOff:"أُوقفت الحلقة المثالية",
+      daily:"خلفية اليوم", dailyHint:"تصميم واحد للجميع، بذرته هي التاريخ — نفس الخلفية تستقبل كل زائر اليوم. تصفّح الأيام السابقة، أو استخدمه كما هو، أو أعد مزجه ليصبح تصميمك.",
+      dailyToday:"اليوم", dailyYesterday:"أمس", dailyDaysAgo:"قبل {n} أيام",
+      prevDay:"اليوم السابق", nextDay:"اليوم التالي",
+      useDaily:"استخدم تصميم اليوم", useThisDay:"استخدم هذا التصميم",
+      downloadDaily:"حمّله", remix:"أعد المزج",
+      streakStart:"ابدأ سلسلة — استخدم تصميم اليوم، وعد غدًا لتصميم جديد.",
+      streakKeep:"سلسلة من {n} أيام مستمرة — استخدم تصميم اليوم لتحافظ عليها.",
+      streakDone:"سلسلة من {n} أيام — تصميم اليوم صار لك. نراك غدًا مع التصميم التالي.",
+      toastDaily:"تصميم اليوم على لوحتك الآن", toastDailyPast:"تصميم ذلك اليوم على لوحتك الآن",
+      gallery:"معرض المجتمع", galleryHint:"اثنا عشر تصميمًا مميزًا تُرسم مباشرة من بذورها. اضغط واحدًا لتحميله، أو أعد مزجه ليصبح لك، أو حمّله بالمقاس والصيغة اللذين اخترتهما.",
+      byAuthor:"من {name}", toastGallery:"حُمّل تصميم المعرض",
+      collection:"مجموعتي", collectionHint:"مفضّلاتك ومحاولاتك الأخيرة في مكان واحد. ابحث بالمحرك أو اللوحة أو البذرة، وأعد مزج أي منها، أو خذ كل المفضّلات في ZIP واحد.",
+      searchCollection:"ابحث في مجموعتك…", colAll:"الكل", colFav:"المفضّلة", colRecent:"الأخيرة",
+      favTag:"مفضّلة", recentTag:"أخيرة",
+      bulkFavZip:"تحميل المفضّلات ZIP ({n})", bulkFavOne:"تحميل المفضّلات ZIP (1)", bulkFavNone:"لا مفضّلات بعد",
+      toastBulkNone:"فضّل تصميمًا أولًا — ثم يجمعها هذا الزر كلها في ZIP واحد",
+      toastBulkDone:"حُفظت المفضّلات — {n} تصاميم في ZIP واحد", queueCollection:"رسم المفضّلات",
+      collectionEmpty:"لا شيء هنا بعد — فضّل تصميمًا يعجبك أو جرّب بضع بذور، وستتجمع هنا.",
+      collectionNoMatch:"لا تصميم يطابق — امسح البحث أو اختر مرشّحًا آخر.",
+      removeDesign:"إزالة من المجموعة", toastCollectionRemoved:"أُزيل من مجموعتك",
+      share:"شارك", qrCode:"رمز QR", qrTitle:"امسح لفتح هذا التصميم",
+      qrHint:"وجّه كاميرا هاتفك إلى الرمز — سيفتح هذا التصميم بالضبط في والورا، جاهزًا لإعادة المزج.",
+      qrTooLong:"رابط هذا التصميم أطول من أن يسعه رمز QR — انسخ الرابط بدلًا من ذلك.",
+      downloadQr:"تحميل QR بصيغة PNG",
+      shareText:"صنعت هذه الخلفية في والورا — {style}، البذرة {seed}. أعد مزجها:",
+      remixBanner:"أنت تعيد مزج تصميم مشترك — اجعله لك، أو ابدأ من جديد.",
+      remixBannerNamed:"أنت تعيد مزج «{name}» — اجعله لك، أو ابدأ من جديد.",
+      remixSeedLine:"الأصلي: {style} · البذرة {seed}",
+      startFresh:"ابدأ من جديد", dismiss:"إغلاق",
+      toastRemix:"وضع إعادة المزج — التصميم لك لتغيّره",
+      toastFresh:"لوحة جديدة — تصميم مفاجئ جاهز",
+      actDaily:"تصميم اليوم", actGallery:"تصميم المعرض", actRemix:"إعادة مزج", actCollection:"تصميم من المجموعة",
       keys:[["Space / R","بذرة جديدة"],["S","فاجئني"],["D","تحميل"],["F","مفضّلة / إلغاء"],
             ["C","نسخ رابط المشاركة"],["U أو Ctrl+Z","تراجع"],["Ctrl+Shift+Z","إعادة"],["L","تبديل اللغة"],["T","تبديل المظهر"],
             ["A","حركة / إيقاف"],["B","دفعة جديدة من 9"],["G","مناطق الأمان"],["?","لوحة الاختصارات هذه"],["Esc","إغلاق اللوحة"]]}
@@ -384,7 +448,8 @@ function persist(){
         lang:lang, theme:currentTheme(), format:state.format,
         favorites:favorites.slice(0,24), history:rollHistory.slice(0,10), savedPalettes:savedPalettes.slice(0,30),
         packSel:packSel, designName:designName, filenameTemplate:filenameTemplate,
-        animDuration:animDuration, animFps:animFps, animLoop:animLoop
+        animDuration:animDuration, animFps:animFps, animLoop:animLoop,
+        dailyStreak:dailyStreak
       }));
     }catch(e){ /* storage unavailable (private mode / sandbox): session-only */ }
   }, 250);
@@ -1849,6 +1914,7 @@ function updateMeta(){
   updateUndoUI();
   updateQualityInfo();
   updateFilenamePreview();
+  updateShareLinks();
 }
 
 /* ============================== settings code / share link ============================== */
@@ -2610,10 +2676,12 @@ function thumbStrip(box,entries,emptyText,removable,onRemove){
   });
 }
 function buildHistory(){
+  buildCollection();
   $("recentCount").textContent=rollHistory.length?"· "+rollHistory.length:"";
   thumbStrip($("rollHistory"),rollHistory,t("recentEmpty"),false,null);
 }
 function buildFavorites(){
+  buildCollection();
   $("favCount").textContent=favorites.length?"· "+favorites.length:"";
   thumbStrip($("favStrip"),favorites,t("favEmpty"),true,function(idx){
     favorites.splice(idx,1);
@@ -3080,6 +3148,8 @@ function applyLang(){
   $("sizeSearch").placeholder=t("searchSizes");
   $("sizeSearch").setAttribute("aria-label",t("searchSizes"));
   $("designNameInput").placeholder=t("designNamePlaceholder");
+  $("collectionSearch").placeholder=t("searchCollection");
+  $("collectionSearch").setAttribute("aria-label",t("searchCollection"));
   $("textInput").setAttribute("aria-label",t("textOverlay"));
   $("applyDimsBtn").setAttribute("aria-label",t("applyDims"));
   $("applyDimsBtn").title=t("applyDims");
@@ -3089,13 +3159,14 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v1.3.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v1.4.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a><br>'+
     t("footerNote");
   updateThemeLabel();
   buildKeys();
   syncAll(); buildHistory(); buildFavorites();
+  buildDaily(); buildGallery(); buildCollection(); updateRemixBanner(); updateShareLinks();
 }
 
 /* ============================== wiring ============================== */
@@ -3857,7 +3928,8 @@ $("exportJsonBtn").addEventListener("click",function(){
   var payload={
     app:"wallora", version:3, exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
-    favorites:favorites, history:rollHistory, savedPalettes:savedPalettes
+    favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
+    dailyStreak:dailyStreak
   };
   var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob);
@@ -3916,6 +3988,7 @@ $("importJsonInput").addEventListener("change",function(e){
         savedPalettes=data.savedPalettes.filter(validSavedPalette).slice(0,30)
           .map(function(en){return {name:String(en.name).slice(0,40),colors:en.colors.slice(0,6)}});
       }
+      if(data.dailyStreak&&typeof data.dailyStreak.last==="string")dailyStreak={last:data.dailyStreak.last.slice(0,10),count:clampNum(data.dailyStreak.count,0,0,10000)};
       if(data.lang==="ar"||data.lang==="en"){ lang=data.lang; applyLang(); }
       else syncAll();
       buildHistory(); buildFavorites(); persist();
@@ -3931,6 +4004,687 @@ $("clearHistoryBtn").addEventListener("click",function(){
   rollHistory=[];
   buildHistory(); persist(); toast(t("toastCleared"));
 });
+
+
+/* ============================== Phase 6: daily, gallery, remix, share, collection ============================== */
+var dailyOffset=0, dailyThumbCache={}, galleryFilter="all", galleryThumbCache={};
+var collectionFilter="all", collectionQuery="";
+var dailyStreak={last:"",count:0};
+var remixSource=null; /* {name, style, seed} when remixing someone else's design */
+
+function baseDesignState(){
+  return {
+    style:"vice", palette:"vice",
+    custom:["#1a0533","#ff2e88","#ff7a18","#ffd166"],
+    seed:"LEONIDA-4821", complexity:62, glow:60, grain:12, vignette:30,
+    size:"phone", customW:1600, customH:1200,
+    format:"png", text:"", textPos:"bottom",
+    photoOn:false, photoMode:"duotone", photoBlur:0, photoTint:55,
+    lockPreview:false, guides:false,
+    engineParams:{}, exportSS:1, dither:true,
+    layer:{on:false,type:"dots",opacity:38,scale:50,blend:"screen",colorIdx:3},
+    textStyle:{font:"serif",size:100,weight:600,spacing:0,stroke:0,glow:35,arc:0,y:87,align:"center"},
+    mesh:{on:false,points:[
+      {x:.22,y:.24,c:"#ff2e88",r:72},{x:.82,y:.30,c:"#ff7a18",r:66},
+      {x:.30,y:.82,c:"#7c4dff",r:78},{x:.85,y:.85,c:"#ffd166",r:54}]}
+  };
+}
+function designState(spec){
+  var st=baseDesignState();
+  st.style=spec.style; st.palette=spec.palette; st.seed=spec.seed;
+  st.complexity=spec.complexity; st.glow=spec.glow;
+  st.grain=spec.grain; st.vignette=spec.vignette;
+  var pal=paletteObj(spec.palette);
+  if(pal)st.custom=[pal.colors[0],pal.colors[1],pal.colors[2],pal.colors[3]];
+  if(spec.custom)st.custom=spec.custom.slice();
+  if(spec.params)st.engineParams[spec.style]=spec.params.slice();
+  if(spec.layer)st.layer=Object.assign({},st.layer,spec.layer);
+  if(spec.text)st.text=spec.text;
+  if(spec.textStyle)st.textStyle=Object.assign({},st.textStyle,spec.textStyle);
+  if(spec.mesh)st.mesh=clone(spec.mesh);
+  return st;
+}
+function renderDesignThumb(st,w,h){
+  var cv=document.createElement("canvas");
+  cv.width=w; cv.height=h; cv.setAttribute("aria-hidden","true");
+  var temp=clone(st); temp.photoOn=false;
+  withState(temp,function(){ render(cv.getContext("2d"),w,h); });
+  return cv;
+}
+function loadDesign(st,actName,toastMsg){
+  pushUndo(actName||"actRemix");
+  var keep={size:state.size,customW:state.customW,customH:state.customH,
+            format:state.format,lockPreview:state.lockPreview,guides:state.guides,
+            exportSS:state.exportSS,dither:state.dither};
+  state=clone(st);
+  Object.assign(state,keep);
+  state.photoOn=false;
+  syncAll(); pushHistory();
+  if(toastMsg)toast(toastMsg);
+}
+function scrollToPreview(){
+  var el=document.querySelector(".preview-card");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function downloadDesign(st){
+  var entry=clone(st);
+  entry.size=state.size; entry.customW=state.customW; entry.customH=state.customH;
+  entry.format=state.format; entry.exportSS=state.exportSS; entry.dither=state.dither;
+  entry.photoOn=false;
+  return downloadState(entry).then(function(){ toast(t("toastDownload")); });
+}
+
+/* ---------- remix banner ---------- */
+function updateRemixBanner(){
+  var banner=$("remixBanner"); if(!banner)return;
+  if(!remixSource){ banner.hidden=true; return; }
+  banner.hidden=false;
+  $("remixText").textContent=remixSource.name
+    ? t("remixBannerNamed").replace("{name}",remixSource.name)
+    : t("remixBanner");
+  var st=styleObj(remixSource.style);
+  $("remixSeed").textContent=t("remixSeedLine")
+    .replace("{style}",st?st[lang]:remixSource.style)
+    .replace("{seed}",remixSource.seed||"");
+}
+function startRemix(st,name){
+  remixSource={name:name||"",style:st.style,seed:st.seed};
+  loadDesign(st,"actRemix",t("toastRemix"));
+  updateRemixBanner();
+  scrollToPreview();
+}
+$("remixCloseBtn").addEventListener("click",function(){
+  remixSource=null; updateRemixBanner();
+});
+$("startFreshBtn").addEventListener("click",function(){
+  remixSource=null; updateRemixBanner();
+  surprise(); toast(t("toastFresh")); scrollToPreview();
+});
+
+/* ---------- daily wallpaper: same design for everyone, seeded by UTC date ---------- */
+function dailyDate(offset){
+  var now=new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+offset));
+}
+function dateKey(d){
+  return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+
+         String(d.getUTCDate()).padStart(2,"0");
+}
+function dailyDesign(offset){
+  var key=dateKey(dailyDate(offset));
+  var rng=makeRng("wallora-daily-"+key);
+  var style=STYLES[Math.floor(rng()*STYLES.length)];
+  var pal=PALETTES[Math.floor(rng()*PALETTES.length)];
+  var word=SEED_WORDS[Math.floor(rng()*SEED_WORDS.length)];
+  var spec={
+    style:style.id, palette:pal.id,
+    seed:word+"-"+Math.floor(1000+rng()*9000),
+    complexity:Math.round(45+rng()*45), glow:Math.round(40+rng()*50),
+    grain:Math.round(rng()*24), vignette:Math.round(15+rng()*35),
+    params:(ENGINE_PARAMS[style.id]||[]).map(function(){return Math.round(25+rng()*60)})
+  };
+  if(rng()<.38){
+    spec.layer={on:true,
+      type:["dots","grid","diag","star","arches"][Math.floor(rng()*5)],
+      opacity:Math.round(22+rng()*30), scale:Math.round(35+rng()*45),
+      blend:["screen","overlay","normal"][Math.floor(rng()*3)],
+      colorIdx:2+Math.floor(rng()*3)};
+  }
+  if(rng()<.14){
+    spec.mesh={on:true,points:[0,1,2,3].map(function(i){
+      return {x:.15+rng()*.7,y:.15+rng()*.7,
+              c:pal.colors[1+(i%4)],r:Math.round(50+rng()*45)};
+    })};
+  }
+  return {key:key,state:designState(spec)};
+}
+function markDailyDone(){
+  var today=dateKey(dailyDate(0));
+  if(dailyStreak.last===today)return;
+  var yesterday=dateKey(dailyDate(-1));
+  dailyStreak={last:today,count:(dailyStreak.last===yesterday?dailyStreak.count+1:1)};
+  persist(); buildDaily();
+}
+function buildDaily(){
+  var box=$("dailyThumb"); if(!box)return;
+  var d=dailyDesign(dailyOffset), st=d.state;
+  if(!dailyThumbCache[d.key]){
+    if(Object.keys(dailyThumbCache).length>14)dailyThumbCache={};
+    dailyThumbCache[d.key]=renderDesignThumb(st,420,525);
+  }
+  box.innerHTML="";
+  var cv=document.createElement("canvas");
+  cv.width=420; cv.height=525; cv.setAttribute("aria-hidden","true");
+  cv.getContext("2d").drawImage(dailyThumbCache[d.key],0,0);
+  box.appendChild(cv);
+  var loc=lang==="ar"?"ar":"en";
+  try{
+    $("dailyDate").textContent=dailyDate(dailyOffset)
+      .toLocaleDateString(loc,{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+  }catch(e){ $("dailyDate").textContent=d.key; }
+  $("dailyMeta").innerHTML="";
+  var b=document.createElement("b");
+  b.textContent=styleObj(st.style)[lang];
+  $("dailyMeta").appendChild(b);
+  $("dailyMeta").appendChild(document.createTextNode(
+    " · "+paletteObj(st.palette)[lang]+" · "+t("seed")+" "+st.seed));
+  $("dailyDayLabel").textContent=dailyOffset===0?t("dailyToday")
+    :(dailyOffset===-1?t("dailyYesterday")
+      :t("dailyDaysAgo").replace("{n}",String(-dailyOffset)));
+  $("dailyPrevBtn").setAttribute("aria-label",t("prevDay"));
+  $("dailyPrevBtn").title=t("prevDay");
+  $("dailyNextBtn").setAttribute("aria-label",t("nextDay"));
+  $("dailyNextBtn").title=t("nextDay");
+  $("dailyNextBtn").disabled=dailyOffset>=0;
+  $("dailyTodayBtn").disabled=dailyOffset===0;
+  $("useDailyBtn").querySelector("span").textContent=
+    dailyOffset===0?t("useDaily"):t("useThisDay");
+  var today=dateKey(dailyDate(0)), yesterday=dateKey(dailyDate(-1));
+  var chip=$("streakChip");
+  if(dailyStreak.last===today&&dailyStreak.count>0)
+    chip.textContent=t("streakDone").replace("{n}",String(dailyStreak.count));
+  else if((dailyStreak.last===yesterday)&&dailyStreak.count>0)
+    chip.textContent=t("streakKeep").replace("{n}",String(dailyStreak.count));
+  else chip.textContent=t("streakStart");
+}
+$("dailyPrevBtn").addEventListener("click",function(){
+  if(dailyOffset>-365){ dailyOffset--; buildDaily(); }
+});
+$("dailyNextBtn").addEventListener("click",function(){
+  if(dailyOffset<0){ dailyOffset++; buildDaily(); }
+});
+$("dailyTodayBtn").addEventListener("click",function(){
+  dailyOffset=0; buildDaily();
+});
+$("useDailyBtn").addEventListener("click",function(){
+  var d=dailyDesign(dailyOffset);
+  loadDesign(d.state,"actDaily",t(dailyOffset===0?"toastDaily":"toastDailyPast"));
+  if(dailyOffset===0)markDailyDone();
+  scrollToPreview();
+});
+$("downloadDailyBtn").addEventListener("click",function(){
+  var d=dailyDesign(dailyOffset);
+  downloadDesign(d.state);
+  if(dailyOffset===0)markDailyDone();
+});
+$("remixDailyBtn").addEventListener("click",function(){
+  var d=dailyDesign(dailyOffset);
+  startRemix(d.state,t("daily"));
+  if(dailyOffset===0)markDailyDone();
+});
+
+/* ---------- community gallery: curated showcase, rendered live ---------- */
+var GALLERY=[
+  {id:"afterglow",en:"Leonida Afterglow",ar:"وهج ليونيدا",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+   style:"vice",palette:"vice",seed:"AFTERGLOW-77",complexity:68,glow:76,grain:14,vignette:34,
+   params:[72,60,55],layer:{on:true,type:"dots",opacity:26,scale:55,blend:"screen",colorIdx:3}},
+  {id:"neonrain",en:"Neon Rain District",ar:"حيّ المطر النيوني",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
+   style:"synthcity",palette:"violet",seed:"GRID-2077",complexity:72,glow:82,grain:12,vignette:30,params:[70,80,55]},
+  {id:"polar",en:"Polar Silence",ar:"صمت قطبي",authorEn:"Community pick",authorAr:"اختيار المجتمع",
+   style:"borealis",palette:"aurora",seed:"POLAR-1109",complexity:60,glow:74,grain:8,vignette:26,params:[68,62,70]},
+  {id:"sahra",en:"Sahra First Light",ar:"أول ضوء على الصحراء",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+   style:"dunes",palette:"desert",seed:"SAHRA-0512",complexity:58,glow:55,grain:16,vignette:38,params:[62,70,48]},
+  {id:"moontide",en:"Moon Tide",ar:"مدّ القمر",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
+   style:"waves",palette:"ocean",seed:"TIDE-8840",complexity:66,glow:52,grain:10,vignette:32,params:[68,58,64]},
+  {id:"eightfold",en:"Eightfold Garden",ar:"حديقة ثمانية",authorEn:"Community pick",authorAr:"اختيار المجتمع",
+   style:"islamic",palette:"emerald",seed:"OASIS-7741",complexity:64,glow:58,grain:8,vignette:30,
+   params:[60,72,66],layer:{on:true,type:"star",opacity:30,scale:50,blend:"screen",colorIdx:3}},
+  {id:"poster9",en:"Poster No. 9",ar:"ملصق رقم 9",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
+   style:"bauhaus",palette:"crimson",seed:"POSTER-0909",complexity:52,glow:42,grain:18,vignette:22,params:[66,55,40]},
+  {id:"inkmotion",en:"Ink in Motion",ar:"حبر في حركة",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+   style:"calligraphy",palette:"emerald",seed:"NOOR-3141",complexity:62,glow:60,grain:10,vignette:34,params:[66,72,58]},
+  {id:"inkpetals",en:"Ink & Petals",ar:"حبر وبتلات",authorEn:"Community pick",authorAr:"اختيار المجتمع",
+   style:"marble",palette:"sakura",seed:"VELVET-5512",complexity:70,glow:48,grain:12,vignette:28,params:[68,64,72]},
+  {id:"emberbloom",en:"Ember Bloom",ar:"تفتّح الجمر",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
+   style:"fractal",palette:"crimson",seed:"EMBER-2600",complexity:74,glow:78,grain:10,vignette:36,params:[72,62,58]},
+  {id:"velvetribbons",en:"Velvet Ribbons",ar:"أشرطة مخملية",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+   style:"aurora",palette:"violet",seed:"VELVET-2210",complexity:56,glow:80,grain:8,vignette:28,params:[64,70,60]},
+  {id:"contours",en:"Contour Country",ar:"بلاد الكنتور",authorEn:"Community pick",authorAr:"اختيار المجتمع",
+   style:"topo",palette:"forest",seed:"ATLAS-4410",complexity:72,glow:46,grain:12,vignette:30,params:[70,62,55]}
+];
+function galleryCard(g){
+  var st=designState(g);
+  var card=document.createElement("div"); card.className="gcard";
+  var load=document.createElement("button");
+  load.type="button"; load.className="gload";
+  load.setAttribute("aria-label",g[lang]+" — "+styleObj(g.style)[lang]+" · "+g.seed);
+  if(!galleryThumbCache[g.id])galleryThumbCache[g.id]=renderDesignThumb(st,360,450);
+  var cv=document.createElement("canvas");
+  cv.width=360; cv.height=450; cv.setAttribute("aria-hidden","true");
+  cv.getContext("2d").drawImage(galleryThumbCache[g.id],0,0);
+  load.appendChild(cv);
+  load.addEventListener("click",function(){
+    loadDesign(st,"actGallery",t("toastGallery"));
+    scrollToPreview();
+  });
+  card.appendChild(load);
+  var body=document.createElement("div"); body.className="gbody";
+  var name=document.createElement("div"); name.className="gname"; name.textContent=g[lang];
+  var author=document.createElement("div"); author.className="gauthor";
+  author.textContent=t("byAuthor").replace("{name}",lang==="ar"?g.authorAr:g.authorEn);
+  var meta=document.createElement("div"); meta.className="gmeta";
+  meta.textContent=styleObj(g.style)[lang]+" · "+paletteObj(g.palette)[lang]+" · "+g.seed;
+  body.appendChild(name); body.appendChild(author); body.appendChild(meta);
+  var actions=document.createElement("div"); actions.className="gactions";
+  var remixBtn=document.createElement("button");
+  remixBtn.type="button"; remixBtn.className="btn small";
+  remixBtn.textContent=t("remix");
+  remixBtn.setAttribute("aria-label",t("remix")+": "+g[lang]);
+  remixBtn.addEventListener("click",function(){ startRemix(st,g[lang]); });
+  var dlBtn=document.createElement("button");
+  dlBtn.type="button"; dlBtn.className="btn small";
+  dlBtn.textContent=t("download");
+  dlBtn.setAttribute("aria-label",t("downloadOne")+": "+g[lang]);
+  dlBtn.addEventListener("click",function(){ downloadDesign(st); });
+  actions.appendChild(remixBtn); actions.appendChild(dlBtn);
+  body.appendChild(actions);
+  card.appendChild(body);
+  return card;
+}
+function buildGallery(){
+  var seg=$("galleryCatSeg"), grid=$("galleryGrid");
+  if(!seg||!grid)return;
+  seg.innerHTML="";
+  [["all","catAll"],["nature","catNature"],["geometric","catGeometric"],
+   ["abstract","catAbstract"],["neon","catNeon"]].forEach(function(pair){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=t(pair[1]);
+    b.setAttribute("aria-pressed",String(galleryFilter===pair[0]));
+    b.addEventListener("click",function(){ galleryFilter=pair[0]; buildGallery(); });
+    seg.appendChild(b);
+  });
+  grid.innerHTML="";
+  var shown=GALLERY.filter(function(g){
+    return galleryFilter==="all"||STYLE_CATS[g.style]===galleryFilter;
+  });
+  shown.forEach(function(g){ grid.appendChild(galleryCard(g)); });
+  $("galleryCount").textContent="· "+shown.length+" / "+GALLERY.length;
+}
+
+/* ---------- my collection: favorites + recent, unified ---------- */
+function collectionEntries(){
+  var byCode={}, order=[];
+  function add(entry,tag){
+    if(!entry||!entry.state||!styleObj(entry.state.style))return;
+    var code=entry.code||"";
+    if(!byCode[code]){
+      byCode[code]={state:entry.state,code:code,thumb:entry.thumb,at:entry.at||0,tags:{}};
+      order.push(byCode[code]);
+    }
+    byCode[code].tags[tag]=true;
+    if(entry.at&&entry.at>byCode[code].at)byCode[code].at=entry.at;
+  }
+  favorites.forEach(function(en){ add(en,"fav"); });
+  rollHistory.forEach(function(en){ add(en,"recent"); });
+  return order;
+}
+function buildCollection(){
+  var grid=$("collectionGrid"), seg=$("collectionSeg");
+  if(!grid||!seg)return;
+  seg.innerHTML="";
+  [["all","colAll"],["fav","colFav"],["recent","colRecent"]].forEach(function(pair){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=t(pair[1]);
+    b.setAttribute("aria-pressed",String(collectionFilter===pair[0]));
+    b.addEventListener("click",function(){ collectionFilter=pair[0]; buildCollection(); });
+    seg.appendChild(b);
+  });
+  var all=collectionEntries();
+  var q=collectionQuery.trim().toLowerCase();
+  var shown=all.filter(function(en){
+    if(collectionFilter!=="all"&&!en.tags[collectionFilter])return false;
+    if(!q)return true;
+    var st=en.state, so=styleObj(st.style);
+    var pal=st.palette==="custom"?null:paletteObj(st.palette);
+    var hay=(so.en+" "+so.ar+" "+(pal?pal.en+" "+pal.ar:"")+" "+st.seed+" "+(st.text||"")).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  $("collectionCount").textContent=all.length?"· "+all.length:"";
+  var favN=favorites.length;
+  $("bulkFavLabel").textContent=favN===0?t("bulkFavNone")
+    :(favN===1?t("bulkFavOne"):t("bulkFavZip").replace("{n}",String(favN)));
+  $("bulkFavBtn").disabled=favN===0;
+  grid.innerHTML="";
+  if(!shown.length){
+    var empty=document.createElement("p");
+    empty.className="strip-empty";
+    empty.textContent=all.length?t("collectionNoMatch"):t("collectionEmpty");
+    grid.appendChild(empty);
+    return;
+  }
+  shown.forEach(function(en){
+    var st=en.state;
+    var card=document.createElement("div"); card.className="gcard";
+    var load=document.createElement("button");
+    load.type="button"; load.className="gload";
+    var label=styleObj(st.style)[lang]+" · "+st.seed;
+    load.setAttribute("aria-label",label);
+    var img=document.createElement("img");
+    img.className="gthumb"; img.src=en.thumb; img.alt=""; img.loading="lazy";
+    load.appendChild(img);
+    load.addEventListener("click",function(){
+      loadDesign(st,"actCollection",t("toastRoll"));
+      scrollToPreview();
+    });
+    card.appendChild(load);
+    var body=document.createElement("div"); body.className="gbody";
+    var name=document.createElement("div"); name.className="gname";
+    name.textContent=styleObj(st.style)[lang];
+    var meta=document.createElement("div"); meta.className="gmeta";
+    var palName=st.palette==="custom"?t("custom"):(paletteObj(st.palette)?paletteObj(st.palette)[lang]:"");
+    meta.textContent=palName+" · "+st.seed+
+      (en.at?" · "+new Date(en.at).toLocaleDateString(lang==="ar"?"ar":"en",
+        {month:"short",day:"numeric"}):"");
+    body.appendChild(name); body.appendChild(meta);
+    var tags=document.createElement("div"); tags.className="gtags";
+    if(en.tags.fav){
+      var tf=document.createElement("span"); tf.className="gtag"; tf.textContent=t("favTag");
+      tags.appendChild(tf);
+    }
+    if(en.tags.recent){
+      var tr=document.createElement("span"); tr.className="gtag"; tr.textContent=t("recentTag");
+      tags.appendChild(tr);
+    }
+    body.appendChild(tags);
+    var actions=document.createElement("div"); actions.className="gactions";
+    var remixBtn=document.createElement("button");
+    remixBtn.type="button"; remixBtn.className="btn small";
+    remixBtn.textContent=t("remix");
+    remixBtn.setAttribute("aria-label",t("remix")+": "+label);
+    remixBtn.addEventListener("click",function(){
+      startRemix(st,styleObj(st.style)[lang]+" · "+st.seed);
+    });
+    var dlBtn=document.createElement("button");
+    dlBtn.type="button"; dlBtn.className="btn small";
+    dlBtn.textContent=t("download");
+    dlBtn.setAttribute("aria-label",t("downloadOne")+": "+label);
+    dlBtn.addEventListener("click",function(){ downloadDesign(st); });
+    var rmBtn=document.createElement("button");
+    rmBtn.type="button"; rmBtn.className="btn small";
+    rmBtn.textContent=t("remove");
+    rmBtn.setAttribute("aria-label",t("removeDesign")+": "+label);
+    rmBtn.addEventListener("click",function(){
+      favorites=favorites.filter(function(f){return f.code!==en.code});
+      rollHistory=rollHistory.filter(function(f){return f.code!==en.code});
+      buildFavorites(); buildHistory(); updateMeta(); persist();
+      toast(t("toastCollectionRemoved"));
+    });
+    actions.appendChild(remixBtn); actions.appendChild(dlBtn); actions.appendChild(rmBtn);
+    body.appendChild(actions);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+$("collectionSearch").addEventListener("input",function(){
+  collectionQuery=this.value; buildCollection();
+});
+var bulkBusy=false;
+$("bulkFavBtn").addEventListener("click",function(){
+  if(bulkBusy)return;
+  if(!favorites.length){ toast(t("toastBulkNone")); return; }
+  bulkBusy=true;
+  var btn=$("bulkFavBtn"); btn.disabled=true;
+  var files=[], used={};
+  showQueue(t("queueCollection"),0,favorites.length);
+  var chain=Promise.resolve();
+  favorites.forEach(function(entry,idx){
+    chain=chain.then(function(){
+      var st=clone(entry.state); st.photoOn=false;
+      return blobState(st).then(function(out){
+        if(!out.blob)throw new Error("encode failed");
+        return out.blob.arrayBuffer().then(function(buf){
+          var name=out.name;
+          if(used[name])name=name.replace(/(\.[a-z0-9]+)$/i,"-"+(idx+1)+"$1");
+          used[name]=true;
+          files.push({name:name,data:new Uint8Array(buf)});
+          showQueue(t("queueCollection"),idx+1,favorites.length);
+          return yieldFrame();
+        });
+      });
+    });
+  });
+  chain.then(function(){
+    saveBlob(makeZip(files),"wallora-favorites.zip");
+    toast(t("toastBulkDone").replace("{n}",String(files.length)));
+  }).catch(function(){
+    toast(t("toastPackFail"));
+  }).then(function(){
+    bulkBusy=false; buildCollection(); hideQueue(1200);
+  });
+});
+
+/* ---------- share upgrades: WhatsApp / X / Telegram + QR ---------- */
+function shareText(){
+  return t("shareText")
+    .replace("{style}",styleObj(state.style)[lang])
+    .replace("{seed}",state.seed);
+}
+function updateShareLinks(){
+  var wa=$("shareWa"); if(!wa)return;
+  var link=shareLink(), text=shareText();
+  wa.href="https://wa.me/?text="+encodeURIComponent(text+" "+link);
+  $("shareX").href="https://x.com/intent/post?text="+
+    encodeURIComponent(text)+"&url="+encodeURIComponent(link);
+  $("shareTg").href="https://t.me/share/url?url="+
+    encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+}
+/* Compact QR encoder (byte mode, error-correction level L, versions 1-20,
+   fixed mask 0). Written from the QR specification: Reed-Solomon over
+   GF(256), block interleaving, format/version BCH codes. Returns
+   {size, modules} or null when the text is too long. */
+var QR_EC_PER_BLOCK=[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,30];
+var QR_NUM_BLOCKS=[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8];
+function qrRawBits(ver){
+  var result=(16*ver+128)*ver+64;
+  if(ver>=2){
+    var numAlign=Math.floor(ver/7)+2;
+    result-=(25*numAlign-10)*numAlign-55;
+    if(ver>=7)result-=36;
+  }
+  return result;
+}
+function qrDataCodewords(ver){
+  return Math.floor(qrRawBits(ver)/8)-QR_EC_PER_BLOCK[ver]*QR_NUM_BLOCKS[ver];
+}
+function qrGfMultiply(x,y){
+  var z=0;
+  for(var i=7;i>=0;i--){
+    z=(z<<1)^((z>>>7)*0x11D);
+    if(((y>>>i)&1)!==0)z^=x;
+  }
+  return z;
+}
+function qrRsDivisor(degree){
+  var result=[];
+  for(var i=0;i<degree-1;i++)result.push(0);
+  result.push(1);
+  var root=1;
+  for(var j=0;j<degree;j++){
+    for(var k=0;k<result.length;k++){
+      result[k]=qrGfMultiply(result[k],root);
+      if(k+1<result.length)result[k]^=result[k+1];
+    }
+    root=qrGfMultiply(root,0x02);
+  }
+  return result;
+}
+function qrRsRemainder(data,divisor){
+  var result=divisor.map(function(){return 0});
+  data.forEach(function(b){
+    var factor=b^result.shift();
+    result.push(0);
+    divisor.forEach(function(coef,i){
+      result[i]^=qrGfMultiply(coef,factor);
+    });
+  });
+  return result;
+}
+function qrEncode(text){
+  var bytes=Array.from(new TextEncoder().encode(text));
+  var ver=0;
+  for(var v=1;v<=20;v++){
+    var countBits=v<=9?8:16;
+    if(4+countBits+bytes.length*8<=qrDataCodewords(v)*8){ ver=v; break; }
+  }
+  if(!ver)return null;
+  /* bitstream: mode 0100, length, data, terminator, byte-align, pad */
+  var bits=[];
+  function pushBits(val,len){
+    for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1);
+  }
+  pushBits(0x4,4);
+  pushBits(bytes.length,ver<=9?8:16);
+  bytes.forEach(function(b){ pushBits(b,8); });
+  var capacity=qrDataCodewords(ver)*8;
+  pushBits(0,Math.min(4,capacity-bits.length));
+  pushBits(0,(8-bits.length%8)%8);
+  for(var pad=0xEC;bits.length<capacity;pad^=0xEC^0x11)pushBits(pad,8);
+  var dataCw=[];
+  for(var i=0;i<bits.length;i+=8){
+    var byte=0;
+    for(var j=0;j<8;j++)byte=(byte<<1)|bits[i+j];
+    dataCw.push(byte);
+  }
+  /* split into blocks, compute ECC, interleave */
+  var numBlocks=QR_NUM_BLOCKS[ver], ecLen=QR_EC_PER_BLOCK[ver];
+  var rawCw=Math.floor(qrRawBits(ver)/8);
+  var numShort=numBlocks-rawCw%numBlocks;
+  var shortLen=Math.floor(rawCw/numBlocks);
+  var divisor=qrRsDivisor(ecLen);
+  var blocks=[], k=0;
+  for(var bi=0;bi<numBlocks;bi++){
+    var datLen=shortLen-ecLen+(bi>=numShort?1:0);
+    var dat=dataCw.slice(k,k+datLen); k+=datLen;
+    blocks.push({dat:dat,ecc:qrRsRemainder(dat,divisor)});
+  }
+  var resultBits=[];
+  function pushByte(b){ for(var i2=7;i2>=0;i2--)resultBits.push((b>>>i2)&1); }
+  var maxDat=Math.max.apply(null,blocks.map(function(b){return b.dat.length}));
+  for(var di=0;di<maxDat;di++)
+    blocks.forEach(function(b){ if(di<b.dat.length)pushByte(b.dat[di]); });
+  for(var ei=0;ei<ecLen;ei++)
+    blocks.forEach(function(b){ pushByte(b.ecc[ei]); });
+  /* draw function patterns */
+  var size=ver*4+17;
+  var modules=[], isFunc=[];
+  for(var y=0;y<size;y++){
+    modules.push(new Array(size).fill(0));
+    isFunc.push(new Array(size).fill(false));
+  }
+  function set(x,y,dark){
+    if(0<=x&&x<size&&0<=y&&y<size){
+      modules[y][x]=dark?1:0; isFunc[y][x]=true;
+    }
+  }
+  function getBit(x,i){ return ((x>>>i)&1)!==0; }
+  for(var ti=0;ti<size;ti++){
+    set(6,ti,ti%2===0); set(ti,6,ti%2===0);
+  }
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var dist=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,dist!==2&&dist!==4);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  if(ver>=2){
+    var numAlign=Math.floor(ver/7)+2;
+    var step=ver===32?26:Math.floor((ver*4+numAlign*2+1)/(numAlign*2-2))*2;
+    var pos=[6];
+    for(var ai=0,pp=size-7;ai<numAlign-1;ai++,pp-=step)pos.splice(1,0,pp);
+    pos.forEach(function(ax){
+      pos.forEach(function(ay){
+        var corner=(ax===pos[0]&&ay===pos[0])||
+                   (ax===pos[0]&&ay===pos[pos.length-1])||
+                   (ax===pos[pos.length-1]&&ay===pos[0]);
+        if(corner)return;
+        for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+          set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+      });
+    });
+  }
+  function drawFormat(mask){
+    var data=(1<<3)|mask; /* level L format bits = 1 */
+    var rem=data;
+    for(var i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+    var fbits=((data<<10)|rem)^0x5412;
+    for(var i2=0;i2<=5;i2++)set(8,i2,getBit(fbits,i2));
+    set(8,7,getBit(fbits,6));
+    set(8,8,getBit(fbits,7));
+    set(7,8,getBit(fbits,8));
+    for(var i3=9;i3<15;i3++)set(14-i3,8,getBit(fbits,i3));
+    for(var i4=0;i4<8;i4++)set(size-1-i4,8,getBit(fbits,i4));
+    for(var i5=8;i5<15;i5++)set(8,size-15+i5,getBit(fbits,i5));
+    set(8,size-8,true);
+  }
+  drawFormat(0);
+  if(ver>=7){
+    var vrem=ver;
+    for(var vi=0;vi<12;vi++)vrem=(vrem<<1)^((vrem>>>11)*0x1F25);
+    var vbits=(ver<<12)|vrem;
+    for(var vj=0;vj<18;vj++){
+      var bit=getBit(vbits,vj);
+      set(size-11+vj%3,Math.floor(vj/3),bit);
+      set(Math.floor(vj/3),size-11+vj%3,bit);
+    }
+  }
+  /* place data bits in zigzag, mask 0: flip when (x+y) even */
+  var bitIdx=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var jj=0;jj<2;jj++){
+        var x=right-jj;
+        var upward=((right+1)&2)===0;
+        var yy=upward?size-1-vert:vert;
+        if(!isFunc[yy][x]){
+          var bit2=bitIdx<resultBits.length?resultBits[bitIdx]:0;
+          bitIdx++;
+          if((x+yy)%2===0)bit2^=1;
+          modules[yy][x]=bit2;
+        }
+      }
+    }
+  }
+  return {size:size,modules:modules,version:ver};
+}
+function openQr(){
+  var link=SITE_URL+"#w="+settingsCode();
+  var qr=qrEncode(link);
+  if(!qr){ toast(t("qrTooLong")); return; }
+  var canvas=$("qrCanvas"), quiet=4;
+  var scale=Math.max(2,Math.floor(288/(qr.size+quiet*2)));
+  canvas.width=canvas.height=(qr.size+quiet*2)*scale;
+  var ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#14092b";
+  for(var y=0;y<qr.size;y++)for(var x=0;x<qr.size;x++){
+    if(qr.modules[y][x])
+      ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+  }
+  canvas.setAttribute("aria-label",t("qrTitle")+" — "+state.seed);
+  $("qrLink").textContent=link;
+  $("qrDialog").hidden=false;
+  $("qrCloseBtn").focus();
+}
+$("qrBtn").addEventListener("click",openQr);
+$("qrCloseBtn").addEventListener("click",function(){ $("qrDialog").hidden=true; });
+$("qrDialog").addEventListener("click",function(e){
+  if(e.target===this)this.hidden=true;
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")$("qrDialog").hidden=true;
+});
+$("qrCopyBtn").addEventListener("click",function(){
+  copyText(shareLink(),t("toastLink"));
+});
+$("qrDownloadBtn").addEventListener("click",function(){
+  $("qrCanvas").toBlob(function(blob){
+    if(blob){ saveBlob(blob,"wallora-qr-"+slugify(state.seed)+".png"); toast(t("toastDownload")); }
+  },"image/png");
+});
+
 
 /* ============================== init ============================== */
 (function init(){
@@ -3948,6 +4702,7 @@ $("clearHistoryBtn").addEventListener("click",function(){
     if([2,4,6,10].indexOf(saved.animDuration)>=0)animDuration=saved.animDuration;
     if([24,30,60].indexOf(saved.animFps)>=0)animFps=saved.animFps;
     if(typeof saved.animLoop==="boolean")animLoop=saved.animLoop;
+    if(saved.dailyStreak&&typeof saved.dailyStreak.last==="string")dailyStreak={last:saved.dailyStreak.last.slice(0,10),count:clampNum(saved.dailyStreak.count,0,0,10000)};
     if(saved.theme==="dark"||saved.theme==="light"){
       document.documentElement.setAttribute("data-theme",saved.theme);
     }
@@ -3970,6 +4725,7 @@ $("clearHistoryBtn").addEventListener("click",function(){
       undoStack=keepUndo; redoStack=keepRedo;
     }catch(e){ restored=false; }
   }
+  if(restored)remixSource={name:"",style:state.style,seed:state.seed};
   applyLang();
   generateBatch(false);
   startClock();
