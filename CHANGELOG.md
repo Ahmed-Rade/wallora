@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.0 — 2026-12-21
+Phase 4: creation tools.
+- Overlay layers: 7 patterns, opacity, scale, blend modes
+- Text studio: fonts incl. Cairo/Amiri, arc text, outline, glow, Arabic shaping
+- Gradient mesh editor with draggable color points
+- Named palette library (localStorage, JSON export/import)
+- Named undo/redo with clickable edit-history panel
+
 ## v1.1.0 — 2026-12-21
 Phase 3: engine depth.
 - 6 new engines (16 total): Synthwave City, Ink Marble, Bauhaus Poster,

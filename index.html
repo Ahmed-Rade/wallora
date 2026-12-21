@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>Wallora — Generative Wallpapers by Ahmed Rade</title>
-<meta name="description" content="Wallora: sixteen generative engines, animated previews with WebM video export, batch variations, a palette studio, photo duotone mode and a lock-screen mockup. Seeded designs you can share by link, full-resolution PNG/JPG/WebP downloads. Bilingual English/Arabic with RTL." />
+<meta name="description" content="Wallora: sixteen generative engines, layer overlays, a text studio, gradient mesh editor, palette library, animated previews with WebM video export, batch variations, photo duotone mode and a lock-screen mockup. Seeded designs you can share by link, full-resolution PNG/JPG/WebP downloads. Bilingual English/Arabic with RTL." />
 <link rel="canonical" href="https://ahmed-rade.github.io/wallora/" />
 <meta name="author" content="Ahmed Rade" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1fa" />
@@ -26,7 +26,7 @@
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Wallora%22%2C%22short_name%22%3A%22Wallora%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%230d0918%22%2C%22theme_color%22%3A%22%23ff2e88%22%7D" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -75,6 +75,7 @@
             </div>
             <div class="lock-home"></div>
           </div>
+          <div class="mesh-handles" id="meshHandles" hidden></div>
         </div>
       </div>
       <div class="meta">
@@ -147,6 +148,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
           <span data-i18n="undo"></span>
         </button>
+        <button class="btn small" id="redoBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+          <span data-i18n="redo"></span>
+        </button>
       </div>
       <p class="hint" id="shortcutHint"></p>
     </section>
@@ -184,6 +189,15 @@
             <span data-i18n="extractImage"></span>
           </label>
         </div>
+        <p class="mini-label" data-i18n="paletteLibrary"></p>
+        <div class="name-row">
+          <input class="text-input" type="text" id="paletteNameInput" maxlength="40" autocomplete="off">
+          <button class="btn small" id="savePaletteBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="savePalette"></span>
+          </button>
+        </div>
+        <div id="savedPalettes"></div>
       </div>
 
       <div class="group">
@@ -192,6 +206,36 @@
           <button class="btn small" id="resetParamsBtn" type="button"><span data-i18n="resetParams"></span></button></div>
         <div id="engineSliders"></div>
         <div id="sliders"></div>
+      </div>
+
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span data-i18n="layers"></span></h2>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn small" id="layerToggleBtn" type="button" aria-pressed="false"><span id="layerToggleLabel"></span></button>
+        </div>
+        <div class="layer-grid" id="layerGrid" role="group" aria-label="Layer pattern"></div>
+        <div id="layerSliders"></div>
+        <p class="mini-label" data-i18n="layerBlend"></p>
+        <div class="seg-wrap"><div class="segmented" id="layerBlendSeg" role="group" aria-label="Blend mode"></div></div>
+        <p class="mini-label" data-i18n="layerColor"></p>
+        <div class="color-dots" id="layerColorDots" role="group" aria-label="Layer color"></div>
+      </div>
+
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="9" cy="18" r="2.6"/><circle cx="18.5" cy="17.5" r="1.8"/><path d="M8.3 7.2 15.5 7.8M7.2 8.4l1 7M11.5 17.2l5.2-.1M16.8 10.4l1.2 5.3" stroke-dasharray="2.5 2.5"/></svg><span data-i18n="mesh"></span></h2>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn small" id="meshToggleBtn" type="button" aria-pressed="false"><span id="meshToggleLabel"></span></button>
+          <button class="btn small" id="addPointBtn" type="button"><span data-i18n="addPoint"></span></button>
+          <button class="btn small" id="removePointBtn" type="button"><span data-i18n="removePoint"></span></button>
+          <button class="btn small" id="resetMeshBtn" type="button"><span data-i18n="resetMesh"></span></button>
+        </div>
+        <p class="hint" data-i18n="meshHint"></p>
+        <div class="slider-row">
+          <label for="meshPointColor" data-i18n="pointColor"></label>
+          <input type="color" class="point-color" id="meshPointColor" value="#ff2e88">
+          <output id="meshPointHex">#FF2E88</output>
+        </div>
+        <div id="meshSliders"></div>
       </div>
 
       <div class="group">
@@ -227,7 +271,15 @@
       <div class="group">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="textOverlay"></span></h2>
         <input class="text-input" type="text" id="textInput" maxlength="60" autocomplete="off">
+        <p class="mini-label" data-i18n="textFont"></p>
+        <div class="seg-wrap"><div class="segmented" id="textFontSeg" role="group" aria-label="Font"></div></div>
+        <div id="textSliders"></div>
+        <p class="mini-label" data-i18n="textWeight"></p>
+        <div class="seg-wrap"><div class="segmented" id="textWeightSeg" role="group" aria-label="Weight"></div></div>
+        <p class="mini-label" data-i18n="textAlign"></p>
+        <div class="seg-wrap"><div class="segmented" id="textAlignSeg" role="group" aria-label="Alignment"></div></div>
         <div class="segmented text-pos" id="textPosSeg" role="group" aria-label="Text position"></div>
+        <p class="hint" data-i18n="arcNote"></p>
       </div>
 
       <div class="group">
@@ -268,6 +320,11 @@
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></svg><span data-i18n="recent"></span><span class="count" id="recentCount"></span></h2>
         <div class="thumb-strip" id="rollHistory"></div>
       </div>
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3M16 5l4 4-4 4"/></svg><span data-i18n="editHistory"></span><span class="count" id="editHistoryCount"></span></h2>
+        <div class="hist-list" id="editHistoryList"></div>
+      </div>
+
       <div class="group">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="library"></span></h2>
         <div class="btn-row" style="margin-top:0">
