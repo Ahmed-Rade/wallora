@@ -1,10 +1,10 @@
-# Wallpaper Forge — AI-Test
+# Wallora
 
 A professional, browser-based wallpaper generator. Design a wallpaper that's
 actually yours: pick a generative engine, tune it, and download it at full
 resolution — no uploads, no tracking, everything runs locally in your browser.
 
-**Live site:** https://ahmed-rade.github.io/Ai-Test/
+**Live site:** https://ahmed-rade.github.io/wallora/
 
 ## Features
 
@@ -35,7 +35,7 @@ resolution — no uploads, no tracking, everything runs locally in your browser.
 
 ## Usage
 
-Open the [live site](https://ahmed-rade.github.io/Ai-Test/), or download
+Open the [live site](https://ahmed-rade.github.io/wallora/), or download
 `index.html` and open it in any modern browser. No build step, no server.
 
 Keyboard: `Space`/`R` randomize · `S` surprise me · `D` download ·
