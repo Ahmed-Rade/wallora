@@ -1,5 +1,31 @@
 # Changelog
 
+## v2.0.3 — 2026-12-22
+- New: "Surprise me" is now a recipe engine, not uniform random. 16
+  curated archetypes (Neon Noir, Polar Calm, Eightfold Gold, Mesh Dream,
+  …) each define harmonizing engine + palette families, tuned
+  complexity/glow/grain/vignette and engine-param ranges, overlay-layer
+  probability/pattern/opacity/scale correlated with engine busyness, and
+  gradient-mesh probability. Weighted pick, never repeats the last
+  archetype/engine/palette, ~10% wild card crosses archetypes inside the
+  same guardrails. A toast names the archetype (EN/AR). Surprise also
+  turns photo mode off (it hid the new design; undo restores) and keeps
+  user text.
+- Fix: overlay layer now joins randomization. "Randomize" stays
+  seed-focused and never toggles the layer, but if the layer is on it
+  re-rolls pattern/opacity/scale/blend/color with the new seed —
+  opacity/scale are forced to move visibly, sliders sync. Randomize also
+  marks batch variations stale like other design changes.
+- Fix: mesh point dragging actually moves the wallpaper now. Root cause:
+  ensureState() replaced mesh points with clones on every render, so the
+  drag handler mutated an orphaned object. ensureState now sanitizes in
+  place; drag uses pointer capture + pointercancel cleanup, grab offset
+  (no jump), fresh rect per move, live preview. Mesh hint copy clarified
+  EN/AR (mesh replaces engine art; drag glow centers; off restores).
+- Version strings bumped to 2.0.3 (footer, JSON-LD, backup
+  appVersion); service worker cache v10. seenVersion stays 2.0.0 so
+  What's New doesn't re-pop.
+
 ## v2.0.2 — 2026-12-22
 - Performance: animation caches the static engine base frame instead of
   re-rendering the full engine every frame; thumbnails truly lazy (no
