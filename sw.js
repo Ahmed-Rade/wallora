@@ -1,5 +1,7 @@
-const CACHE = 'wallora-v7';
-const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'manifest.webmanifest', 'assets/images/favicon.svg'];
+const CACHE = 'wallora-v9';
+const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js',
+  'manifest.webmanifest', 'assets/images/favicon.svg',
+  'assets/images/icon-192.png', 'assets/images/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -8,11 +10,22 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return; // fonts etc: browser cache handles it
+  if (e.request.mode === 'navigate' || /\.(?:js|css)$/.test(url.pathname)) {
+    // network-first for page/JS/CSS so updates land immediately, cache fallback offline
+    e.respondWith(fetch(e.request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request.mode === 'navigate' ? 'index.html' : e.request, copy)); }
       return res;
-    }).catch(() => caches.match(e.request))
-  );
+    }).catch(() => caches.match(e.request.mode === 'navigate' ? 'index.html' : e.request)));
+    return;
+  }
+  // cache-first for static assets (versioned by CACHE bump), refresh in background
+  e.respondWith(caches.match(e.request).then(hit => {
+    const net = fetch(e.request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => hit);
+    return hit || net;
+  }));
 });

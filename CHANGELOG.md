@@ -1,5 +1,32 @@
 # Changelog
 
+## v2.0.2 — 2026-12-22
+- Performance: animation caches the static engine base frame instead of
+  re-rendering the full engine every frame; thumbnails truly lazy (no
+  idle fallback rendering off-screen cards); trimmed unused font weights;
+  removed duplicate inline favicon.
+- Fix: batch variations no longer go stale after engine/palette/design
+  changes (marked stale, regenerated when visible — still no off-screen
+  rendering); remix banner clears when daily/gallery/other designs load;
+  batch aria labels follow EN/AR switch; Arabic header toggle spacing.
+- Service worker v9: same-origin only, network-first page/JS/CSS,
+  cache-first images/manifest, icons precached, no caching of errors.
+- Fix: lock-screen clock no longer writes DOM while overlay hidden;
+  version strings synced.
+- Live-test fixes: sticky preview column bounded to viewport with
+  internal scroll (bottom actions reachable; mobile stays static);
+  theme toggle unified through one setTheme path (attribute,
+  color-scheme, theme-color meta, label/icon/aria always in sync);
+  batch style names carry a dedicated class so EN/AR switch refreshes
+  them reliably; palette-name row wraps instead of truncating the
+  placeholder; size list capped at 55dvh with overscroll containment
+  so it can't trap touch scrolling.
+- Audit fixes: apple-touch-icon + manifest id/theme; real install
+  prompt when Chrome offers it; dvh viewport units; 44px touch targets
+  and hit areas; no sticky hover lift on touch; seed sanitization on
+  shared links; photo object-URL cleanup + image type guard; backup
+  import size caps.
+
 ## v2.0.1 — 2026-12-21
 - Fix PWA installability: removed duplicate inline manifest that shadowed
   the real manifest (browsers only read the first), which blocked
