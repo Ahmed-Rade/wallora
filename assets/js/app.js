@@ -199,7 +199,7 @@ var I18N = {
       layerOpacity:"Opacity", layerScale:"Scale", layerBlend:"Blend mode", layerColor:"Color from palette",
       blendNormal:"Normal", blendMultiply:"Multiply", blendScreen:"Screen", blendOverlay:"Overlay",
       mesh:"Gradient mesh", meshOn:"Mesh on", meshOff:"Mesh off",
-      meshHint:"An alternative background of blended color points. Drag the handles on the preview (or focus one and use arrow keys), tap a point to select it, then recolor or resize it.",
+      meshHint:"Mesh replaces the engine art with soft blended color glows. Turn it on, then drag the points on the preview to move each glow center (or focus a point and use arrow keys). Tap a point to select it, then recolor or resize it. Turn mesh off to bring the engine art back.",
       addPoint:"Add point", removePoint:"Remove point", resetMesh:"Reset points",
       pointColor:"Point color", pointRadius:"Point radius", meshPoint:"Mesh point",
       toastMeshOn:"Gradient mesh background on — drag the points", toastMeshOff:"Gradient mesh off",
@@ -268,6 +268,7 @@ var I18N = {
       startFresh:"Start fresh", dismiss:"Dismiss",
       toastRemix:"Remix mode — the design is yours to change",
       toastFresh:"Fresh canvas — surprise design rolled",
+      toastSurprise:"Surprise — {name}", toastWild:"Wild card — {name}",
       actDaily:"Daily design", actGallery:"Gallery design", actRemix:"Remix", actCollection:"Collection design",
       whatsNew:"What's new", whatsNewTitle:"What's new in Wallora 2.0",
       whatsNewIntro:"The polish & launch release — faster to open, easier for everyone to use, and ready to share.",
@@ -347,7 +348,7 @@ var I18N = {
       layerOpacity:"الشفافية", layerScale:"المقياس", layerBlend:"وضع المزج", layerColor:"لون من اللوحة",
       blendNormal:"عادي", blendMultiply:"ضرب", blendScreen:"شاشة", blendOverlay:"تراكب",
       mesh:"شبكة تدرّج", meshOn:"الشبكة مفعّلة", meshOff:"الشبكة متوقفة",
-      meshHint:"خلفية بديلة من نقاط لونية ممزوجة. اسحب المقابض على المعاينة (أو ركّز على واحدة واستخدم الأسهم)، واضغط نقطة لتحديدها ثم غيّر لونها أو حجمها.",
+      meshHint:"التدرّج يستبدل فنّ المحرك بتوهّجات لونية ناعمة ممزوجة. فعّله ثم اسحب النقاط على المعاينة لتحريك مركز كل توهّج (أو ركّز على نقطة واستخدم الأسهم). اضغط نقطة لتحديدها ثم غيّر لونها أو حجمها. أوقف التدرّج ليعود فنّ المحرك.",
       addPoint:"إضافة نقطة", removePoint:"حذف نقطة", resetMesh:"إعادة النقاط",
       pointColor:"لون النقطة", pointRadius:"نصف قطر النقطة", meshPoint:"نقطة تدرّج",
       toastMeshOn:"خلفية شبكة التدرّج مفعّلة — اسحب النقاط", toastMeshOff:"أُوقفت شبكة التدرّج",
@@ -416,6 +417,7 @@ var I18N = {
       startFresh:"ابدأ من جديد", dismiss:"إغلاق",
       toastRemix:"وضع إعادة المزج — التصميم لك لتغيّره",
       toastFresh:"لوحة جديدة — تصميم مفاجئ جاهز",
+      toastSurprise:"مفاجأة — {name}", toastWild:"ورقة جامحة — {name}",
       actDaily:"تصميم اليوم", actGallery:"تصميم المعرض", actRemix:"إعادة مزج", actCollection:"تصميم من المجموعة",
       whatsNew:"ما الجديد", whatsNewTitle:"ما الجديد في والورا 2.0",
       whatsNewIntro:"إصدار الصقل والإطلاق — أسرع في الفتح، وأسهل للجميع، وجاهز للمشاركة.",
@@ -598,51 +600,56 @@ function ep(p,i){ /* per-engine param 0..100, default 50 */
 }
 function pf(p,i,min,max){ return min+(ep(p,i)/100)*(max-min); }
 function ensureState(){
+  /* Sanitize IN PLACE, preserving object identity. ensureState runs on
+     every render/settingsCode call; replacing state.mesh.points (etc.)
+     with clones orphaned closures captured by drag/key handlers, so mesh
+     dragging mutated a dead object and the wallpaper never moved. */
   if(!state.engineParams||typeof state.engineParams!=="object"||Array.isArray(state.engineParams))state.engineParams={};
   STYLES.forEach(function(st){
     var defs=ENGINE_PARAMS[st.id]||[];
     var arr=Array.isArray(state.engineParams[st.id])?state.engineParams[st.id]:[];
-    state.engineParams[st.id]=defs.map(function(_,i){ return clampNum(arr[i],50,0,100); });
+    arr.length=defs.length;
+    for(var i=0;i<defs.length;i++)arr[i]=clampNum(arr[i],50,0,100);
+    state.engineParams[st.id]=arr;
   });
   if(state.exportSS!==2)state.exportSS=1;
   state.dither=state.dither!==false;
   /* Phase 4 creation tools: sanitize layer / text style / mesh */
-  var L=(state.layer&&typeof state.layer==="object")?state.layer:{};
-  state.layer={
-    on:!!L.on,
-    type:["dots","grid","diag","star","noise","frame","arches"].indexOf(L.type)>=0?L.type:"dots",
-    opacity:clampNum(L.opacity,38,0,100), scale:clampNum(L.scale,50,0,100),
-    blend:["normal","multiply","screen","overlay"].indexOf(L.blend)>=0?L.blend:"screen",
-    colorIdx:clampNum(L.colorIdx,3,0,4)
-  };
-  var T=(state.textStyle&&typeof state.textStyle==="object")?state.textStyle:{};
+  if(!state.layer||typeof state.layer!=="object")state.layer={};
+  var L=state.layer;
+  L.on=!!L.on;
+  if(["dots","grid","diag","star","noise","frame","arches"].indexOf(L.type)<0)L.type="dots";
+  L.opacity=clampNum(L.opacity,38,0,100); L.scale=clampNum(L.scale,50,0,100);
+  if(["normal","multiply","screen","overlay"].indexOf(L.blend)<0)L.blend="screen";
+  L.colorIdx=clampNum(L.colorIdx,3,0,4);
+  if(!state.textStyle||typeof state.textStyle!=="object")state.textStyle={};
+  var T=state.textStyle;
   var legacyY=state.textPos==="top"?13:(state.textPos==="center"?50:87);
-  state.textStyle={
-    font:["serif","sans","display","cairo","amiri"].indexOf(T.font)>=0?T.font:"serif",
-    size:clampNum(T.size,100,40,220),
-    weight:[400,600,800].indexOf(Number(T.weight))>=0?Number(T.weight):600,
-    spacing:clampNum(T.spacing,0,0,40), stroke:clampNum(T.stroke,0,0,100),
-    glow:clampNum(T.glow,35,0,100), arc:clampNum(T.arc,0,-70,70),
-    y:clampNum(T.y,legacyY,4,96),
-    align:["left","center","right"].indexOf(T.align)>=0?T.align:"center"
-  };
-  var M=(state.mesh&&typeof state.mesh==="object")?state.mesh:{};
-  var pts=Array.isArray(M.points)?M.points:[];
-  pts=pts.filter(function(pt){return pt&&typeof pt==="object"}).slice(0,8).map(function(pt){
-    return {
-      x:Math.max(0,Math.min(1,Number(pt.x)||0)),
-      y:Math.max(0,Math.min(1,Number(pt.y)||0)),
-      c:/^#[0-9a-fA-F]{6}$/.test(pt.c||"")?pt.c:"#ff2e88",
-      r:clampNum(pt.r,66,18,130)
-    };
+  if(["serif","sans","display","cairo","amiri"].indexOf(T.font)<0)T.font="serif";
+  T.size=clampNum(T.size,100,40,220);
+  if([400,600,800].indexOf(Number(T.weight))<0)T.weight=600; else T.weight=Number(T.weight);
+  T.spacing=clampNum(T.spacing,0,0,40); T.stroke=clampNum(T.stroke,0,0,100);
+  T.glow=clampNum(T.glow,35,0,100); T.arc=clampNum(T.arc,0,-70,70);
+  T.y=clampNum(T.y,legacyY,4,96);
+  if(["left","center","right"].indexOf(T.align)<0)T.align="center";
+  if(!state.mesh||typeof state.mesh!=="object")state.mesh={on:false,points:[]};
+  var M=state.mesh;
+  M.on=!!M.on;
+  if(!Array.isArray(M.points))M.points=[];
+  for(var j=M.points.length-1;j>=0;j--)
+    if(!M.points[j]||typeof M.points[j]!=="object")M.points.splice(j,1);
+  if(M.points.length>8)M.points.length=8;
+  M.points.forEach(function(pt){
+    pt.x=Math.max(0,Math.min(1,Number(pt.x)||0));
+    pt.y=Math.max(0,Math.min(1,Number(pt.y)||0));
+    if(!/^#[0-9a-fA-F]{6}$/.test(pt.c||""))pt.c="#ff2e88";
+    pt.r=clampNum(pt.r,66,18,130);
   });
-  if(pts.length<2)pts=[{x:.22,y:.24,c:"#ff2e88",r:72},{x:.82,y:.30,c:"#ff7a18",r:66},
+  if(M.points.length<2)M.points=[{x:.22,y:.24,c:"#ff2e88",r:72},{x:.82,y:.30,c:"#ff7a18",r:66},
                        {x:.30,y:.82,c:"#7c4dff",r:78},{x:.85,y:.85,c:"#ffd166",r:54}];
-  state.mesh={on:!!M.on,points:pts};
-  if(meshSel>=pts.length)meshSel=pts.length-1;
+  if(meshSel>=M.points.length)meshSel=M.points.length-1;
   if(meshSel<0)meshSel=0;
 }
-
 /* ============================== drawing primitives ============================== */
 function bgGradient(ctx,w,h,c){
   var g=ctx.createLinearGradient(0,0,w*.35,h);
@@ -2481,42 +2488,58 @@ function buildMeshHandles(){
       if(meshSel!==idx){ meshSel=idx; buildMesh(); }
     });
     b.addEventListener("keydown",function(e){
+      var p=state.mesh.points[idx]; if(!p)return;
       var step=e.shiftKey?.05:.01, moved=true;
-      if(e.key==="ArrowLeft")pt.x=Math.max(0,pt.x-step);
-      else if(e.key==="ArrowRight")pt.x=Math.min(1,pt.x+step);
-      else if(e.key==="ArrowUp")pt.y=Math.max(0,pt.y-step);
-      else if(e.key==="ArrowDown")pt.y=Math.min(1,pt.y+step);
+      if(e.key==="ArrowLeft")p.x=Math.max(0,p.x-step);
+      else if(e.key==="ArrowRight")p.x=Math.min(1,p.x+step);
+      else if(e.key==="ArrowUp")p.y=Math.max(0,p.y-step);
+      else if(e.key==="ArrowDown")p.y=Math.min(1,p.y+step);
       else moved=false;
       if(moved){
         e.preventDefault();
         if(!b.dataset.ck){ b.dataset.ck="1"; pushUndo("actMesh"); }
-        b.style.left=(pt.x*100)+"%"; b.style.top=(pt.y*100)+"%";
+        b.style.left=(p.x*100)+"%"; b.style.top=(p.y*100)+"%";
         renderPreview();
       }
     });
     b.addEventListener("keyup",function(){ delete b.dataset.ck; });
     b.addEventListener("pointerdown",function(e){
+      if(e.button!==undefined&&e.button>0)return;
       e.preventDefault();
+      var p=state.mesh.points[idx]; if(!p)return;
       meshSel=idx;
       pushUndo("actMesh");
-      buildMeshHandles();
-      var handle=wrap.children[idx];
-      if(handle)handle.focus();
+      /* Select in place — rebuilding handles here would destroy the
+         element being dragged (and its pointer capture). Full buildMesh
+         sync (radius slider etc.) happens on release. */
+      Array.prototype.forEach.call(wrap.children,function(el,i){
+        el.classList.toggle("sel",i===idx);
+      });
+      $("meshPointColor").value=p.c;
+      $("meshPointHex").textContent=p.c.toUpperCase();
+      b.focus();
+      /* Grab offset: point follows the finger without jumping to it. */
       var rect=$("canvasWrap").getBoundingClientRect();
+      var offX=p.x-(e.clientX-rect.left)/rect.width;
+      var offY=p.y-(e.clientY-rect.top)/rect.height;
+      try{ b.setPointerCapture(e.pointerId); }catch(err){}
       function move(ev){
-        pt.x=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
-        pt.y=Math.max(0,Math.min(1,(ev.clientY-rect.top)/rect.height));
-        if(handle){ handle.style.left=(pt.x*100)+"%"; handle.style.top=(pt.y*100)+"%"; }
-        renderPreview();
+        var cur=state.mesh.points[idx]; if(!cur)return;
+        var r=$("canvasWrap").getBoundingClientRect(); /* fresh: scroll/layout safe */
+        cur.x=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width+offX));
+        cur.y=Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height+offY));
+        b.style.left=(cur.x*100)+"%"; b.style.top=(cur.y*100)+"%";
+        renderPreview(); /* rAF-queued; anim base key includes meshCode */
       }
-      function up(){
-        window.removeEventListener("pointermove",move);
-        window.removeEventListener("pointerup",up);
+      function done(){
+        b.removeEventListener("pointermove",move);
+        b.removeEventListener("pointerup",done);
+        b.removeEventListener("pointercancel",done);
         buildMesh();
       }
-      window.addEventListener("pointermove",move);
-      window.addEventListener("pointerup",up);
-      move(e);
+      b.addEventListener("pointermove",move);
+      b.addEventListener("pointerup",done);
+      b.addEventListener("pointercancel",done);
     });
     wrap.appendChild(b);
   });
@@ -2933,6 +2956,23 @@ function newSeed(){
   var word=SEED_WORDS[Math.floor(Math.random()*SEED_WORDS.length)];
   return word+"-"+Math.floor(1000+Math.random()*9000);
 }
+/* Roll fresh overlay-layer params (daily-style ranges). Caller decides
+   on/off; avoidType forces a visibly different pattern than current,
+   and opacity/scale are forced to move visibly from prev when given. */
+function rollLayerParams(avoidType,prev){
+  var types=LAYER_TYPES.map(function(lt){return lt[0]})
+    .filter(function(id){return id!==avoidType});
+  var blends=["screen","screen","overlay","normal"];
+  state.layer.type=types[Math.floor(Math.random()*types.length)];
+  for(var i=0;i<8;i++){
+    state.layer.opacity=Math.round(18+Math.random()*38);
+    state.layer.scale=Math.round(30+Math.random()*55);
+    if(!prev||Math.abs(state.layer.opacity-prev.opacity)>=6||
+       Math.abs(state.layer.scale-prev.scale)>=8)break;
+  }
+  state.layer.blend=blends[Math.floor(Math.random()*blends.length)];
+  state.layer.colorIdx=1+Math.floor(Math.random()*4);
+}
 function randomize(){
   pushUndo("actRandom");
   state.seed=newSeed();
@@ -2944,26 +2984,206 @@ function randomize(){
     });
     buildMesh();
   }
+  /* Seed-focused, but a live layer re-rolls with the seed so the design
+     actually feels fresh. Never toggles the layer on/off. buildLayer()
+     rebuilds the opacity/scale sliders from state, so UI stays in sync. */
+  if(state.layer.on){
+    rollLayerParams(state.layer.type,
+      {opacity:state.layer.opacity,scale:state.layer.scale});
+    buildLayer();
+  }
   $("seedInput").value=state.seed;
-  renderPreview(); pushHistory();
+  renderPreview(); pushHistory(); markBatchStale();
 }
-function surprise(){
+
+/* ============================== surprise engine ==============================
+   Surprise is a recipe system, not uniform random. Each archetype is a
+   designed composition: engine family + palette mood that harmonize,
+   slider/param ranges tuned to the mood, layer probability/types/opacity
+   correlated with engine busyness, occasional gradient-mesh composition.
+   Weighted pick, never repeats the last archetype, ~10% wild card crosses
+   one archetype's engine with another's palette inside the same guardrails.
+   Fields: w weight · eng/pal weighted [id,weight] · cx/glow/grain/vig and
+   prm (3 engine-param ranges) · lp layer probability · lay types ·
+   lop/lsc layer opacity/scale ranges · lbl blends · lci colorIdx choices ·
+   mp mesh probability · seed flavor words. */
+var ENGINE_BUSY={vice:2,aurora:1,islamic:3,waves:1,dunes:1,geometric:3,
+  facets:2,bloom:2,particles:2,topo:3,synthcity:3,marble:2,bauhaus:2,
+  fractal:3,borealis:1,calligraphy:2};
+var SURPRISE_ARCHETYPES=[
+ {id:"neon-noir",en:"Neon Noir",ar:"نيون ليلي",w:10,
+  eng:[["vice",3],["synthcity",2]],pal:[["vice",3],["violet",2],["crimson",1]],
+  cx:[60,78],glow:[70,88],grain:[10,20],vig:[28,42],
+  prm:[[55,85],[45,80],[30,75]],lp:.35,lay:["dots","diag","grid"],
+  lop:[14,30],lsc:[35,70],lbl:["screen","overlay"],lci:[2,3,4],mp:0,
+  seed:["LEONIDA","NEON","MIRAGE","ECHO"]},
+ {id:"polar-calm",en:"Polar Calm",ar:"هدوء قطبي",w:10,
+  eng:[["borealis",3],["aurora",2]],pal:[["aurora",3],["ocean",2]],
+  cx:[45,65],glow:[65,85],grain:[4,12],vig:[20,34],
+  prm:[[50,80],[45,75],[40,75]],lp:.25,lay:["noise","frame","dots"],
+  lop:[10,24],lsc:[40,75],lbl:["screen"],lci:[3,4],mp:.1,
+  seed:["LUNAR","NOOR","ZEPHYR","TIDE"]},
+ {id:"eightfold-gold",en:"Eightfold Gold",ar:"ذهب ثماني",w:10,
+  eng:[["islamic",3],["calligraphy",1]],pal:[["emerald",3],["desert",2]],
+  cx:[55,72],glow:[48,68],grain:[4,12],vig:[26,40],
+  prm:[[45,75],[55,85],[45,80]],lp:.55,lay:["star","arches"],
+  lop:[18,36],lsc:[40,70],lbl:["screen","overlay"],lci:[3],mp:0,
+  seed:["OASIS","NOOR","ATLAS","SAHRA"]},
+ {id:"sahra-dawn",en:"Sahra Dawn",ar:"فجر الصحراء",w:9,
+  eng:[["dunes",3],["bloom",1]],pal:[["desert",3],["peach",2]],
+  cx:[48,66],glow:[45,65],grain:[12,24],vig:[30,46],
+  prm:[[50,78],[55,82],[35,65]],lp:.3,lay:["arches","dots","noise"],
+  lop:[16,32],lsc:[45,80],lbl:["screen","overlay"],lci:[2,3],mp:.12,
+  seed:["DUNE","SAHRA","SOLAR","EMBER"]},
+ {id:"moon-tide",en:"Moon Tide",ar:"مدّ القمر",w:9,
+  eng:[["waves",3],["topo",1]],pal:[["ocean",3],["aurora",1]],
+  cx:[55,75],glow:[40,62],grain:[6,16],vig:[24,38],
+  prm:[[55,82],[45,72],[45,78]],lp:.35,lay:["dots","grid","noise"],
+  lop:[12,28],lsc:[40,75],lbl:["screen"],lci:[3,4],mp:.08,
+  seed:["TIDE","LUNAR","WAVE","ECHO"]},
+ {id:"poster-pop",en:"Poster Pop",ar:"ملصق صارخ",w:8,
+  eng:[["bauhaus",3],["geometric",2]],pal:[["crimson",2],["peach",2],["cyber",1]],
+  cx:[42,60],glow:[30,52],grain:[14,26],vig:[14,28],
+  prm:[[50,82],[35,70],[25,70]],lp:.45,lay:["grid","diag","frame"],
+  lop:[20,40],lsc:[40,80],lbl:["normal","overlay"],lci:[2,3,4],mp:0,
+  seed:["PRISM","ORBIT","ECHO","ATLAS"]},
+ {id:"ink-flow",en:"Ink Flow",ar:"انسياب الحبر",w:9,
+  eng:[["marble",3],["calligraphy",2]],pal:[["sakura",2],["mono",2],["emerald",1]],
+  cx:[58,78],glow:[38,60],grain:[8,18],vig:[24,38],
+  prm:[[55,82],[50,80],[45,85]],lp:.2,lay:["noise","frame"],
+  lop:[10,22],lsc:[45,85],lbl:["screen","overlay"],lci:[3,4],mp:.08,
+  seed:["VELVET","NOOR","MIRAGE","WAVE"]},
+ {id:"ember-bloom",en:"Ember Bloom",ar:"تفتّح الجمر",w:9,
+  eng:[["fractal",3],["bloom",2]],pal:[["crimson",3],["desert",2],["vice",1]],
+  cx:[62,82],glow:[65,88],grain:[6,16],vig:[30,46],
+  prm:[[55,85],[45,75],[40,75]],lp:.15,lay:["noise","dots"],
+  lop:[8,18],lsc:[35,70],lbl:["screen"],lci:[3,4],mp:0,
+  seed:["EMBER","SOLAR","PRISM","VELVET"]},
+ {id:"nebula-deep",en:"Nebula Deep",ar:"عمق السديم",w:9,
+  eng:[["particles",3],["borealis",1]],pal:[["violet",3],["aurora",2],["mono",1]],
+  cx:[55,78],glow:[60,85],grain:[4,12],vig:[30,48],
+  prm:[[55,88],[50,85],[30,68]],lp:.3,lay:["dots","noise"],
+  lop:[12,26],lsc:[30,65],lbl:["screen"],lci:[3,4],mp:.08,
+  seed:["COMET","LUNAR","ORBIT","ECHO"]},
+ {id:"contour-country",en:"Contour Country",ar:"بلاد الكنتور",w:8,
+  eng:[["topo",3],["facets",1]],pal:[["forest",3],["desert",2],["ocean",1]],
+  cx:[60,80],glow:[35,58],grain:[8,18],vig:[22,36],
+  prm:[[55,85],[50,80],[35,70]],lp:.25,lay:["grid","frame"],
+  lop:[10,24],lsc:[45,85],lbl:["screen","overlay"],lci:[3,4],mp:0,
+  seed:["ATLAS","DUNE","TIDE","ORBIT"]},
+ {id:"sakura-soft",en:"Sakura Soft",ar:"ساكورا ناعمة",w:9,
+  eng:[["bloom",3],["aurora",2],["facets",1]],pal:[["sakura",3],["peach",2]],
+  cx:[45,65],glow:[45,68],grain:[6,16],vig:[18,32],
+  prm:[[48,75],[48,78],[40,75]],lp:.4,lay:["dots","arches","noise"],
+  lop:[16,34],lsc:[45,85],lbl:["screen","overlay"],lci:[2,3,4],mp:.18,
+  seed:["VELVET","ZEPHYR","NOOR","WAVE"]},
+ {id:"mono-minimal",en:"Mono Minimal",ar:"أحادي بسيط",w:7,
+  eng:[["geometric",2],["facets",2],["topo",1]],pal:[["mono",3]],
+  cx:[38,58],glow:[25,48],grain:[10,22],vig:[16,30],
+  prm:[[40,70],[40,75],[30,65]],lp:.5,lay:["grid","frame","dots"],
+  lop:[16,36],lsc:[45,90],lbl:["normal","screen"],lci:[3,4],mp:.1,
+  seed:["ECHO","ORBIT","ATLAS","PRISM"]},
+ {id:"cyber-grid",en:"Cyber Grid",ar:"شبكة سيبرانية",w:8,
+  eng:[["synthcity",2],["geometric",2]],pal:[["cyber",3],["violet",1]],
+  cx:[58,78],glow:[60,85],grain:[8,18],vig:[26,40],
+  prm:[[50,82],[50,88],[35,70]],lp:.4,lay:["grid","diag"],
+  lop:[14,30],lsc:[35,70],lbl:["screen","overlay"],lci:[2,3],mp:0,
+  seed:["NEON","GRID","PRISM","ECHO"]},
+ {id:"forest-mist",en:"Forest Mist",ar:"ضباب الغابة",w:8,
+  eng:[["waves",2],["borealis",2],["topo",1]],pal:[["forest",3],["emerald",2]],
+  cx:[48,68],glow:[42,66],grain:[8,20],vig:[28,44],
+  prm:[[50,78],[45,75],[40,72]],lp:.3,lay:["noise","arches","dots"],
+  lop:[12,28],lsc:[45,85],lbl:["screen"],lci:[3,4],mp:.15,
+  seed:["OASIS","ZEPHYR","TIDE","NOOR"]},
+ {id:"mesh-dream",en:"Mesh Dream",ar:"حلم التدرّج",w:7,
+  eng:[["aurora",2],["waves",1]],pal:[["violet",2],["sakura",2],["ocean",2],["peach",1],["aurora",1]],
+  cx:[40,60],glow:[55,80],grain:[6,16],vig:[20,36],
+  prm:[[45,75],[45,75],[40,70]],lp:.5,lay:["dots","frame","noise"],
+  lop:[14,32],lsc:[45,90],lbl:["screen","overlay"],lci:[3,4],mp:.85,
+  seed:["MIRAGE","VELVET","ZEPHYR","NOOR"]},
+ {id:"calligraphy-noor",en:"Calligraphy Noor",ar:"نور الخط",w:9,
+  eng:[["calligraphy",3],["islamic",1]],pal:[["emerald",2],["violet",2],["desert",1]],
+  cx:[52,72],glow:[52,75],grain:[6,14],vig:[28,42],
+  prm:[[52,80],[55,85],[40,75]],lp:.4,lay:["star","arches","dots"],
+  lop:[16,32],lsc:[40,75],lbl:["screen","overlay"],lci:[3,4],mp:.06,
+  seed:["NOOR","OASIS","SAHRA","VELVET"]}
+];
+var lastSurprise={arch:"",style:"",palette:""};
+function pickWeighted(pairs,excludeId){
+  var pool=pairs.filter(function(p){return p[0]!==excludeId});
+  if(!pool.length)pool=pairs;
+  var total=0,i; for(i=0;i<pool.length;i++)total+=pool[i][1];
+  var r=Math.random()*total;
+  for(i=0;i<pool.length;i++){ r-=pool[i][1]; if(r<=0)return pool[i][0]; }
+  return pool[pool.length-1][0];
+}
+function rollRange(range){ return Math.round(range[0]+Math.random()*(range[1]-range[0])); }
+function pickOne(list){ return list[Math.floor(Math.random()*list.length)]; }
+function surprise(showToast){
   pushUndo("actSurprise");
-  state.style=STYLES[Math.floor(Math.random()*STYLES.length)].id;
-  var p=PALETTES[Math.floor(Math.random()*PALETTES.length)];
+  /* Weighted archetype, never the same one twice in a row. */
+  var archId=pickWeighted(
+    SURPRISE_ARCHETYPES.map(function(a){return [a.id,a.w]}),lastSurprise.arch);
+  var arch=SURPRISE_ARCHETYPES.filter(function(a){return a.id===archId})[0];
+  /* ~10% wild card: this archetype's composition, another's palette.
+     Guardrails (ranges, layer rules, busyness cap) still apply. */
+  var wild=Math.random()<.1, palArch=arch;
+  if(wild){
+    var otherId=pickWeighted(
+      SURPRISE_ARCHETYPES.map(function(a){return [a.id,a.w]}),arch.id);
+    palArch=SURPRISE_ARCHETYPES.filter(function(a){return a.id===otherId})[0];
+  }
+  state.style=pickWeighted(arch.eng,
+    arch.eng.length>1?lastSurprise.style:"");
+  var palId=pickWeighted(palArch.pal,
+    palArch.pal.length>1?lastSurprise.palette:"");
+  var p=paletteObj(palId)||PALETTES[0];
   state.palette=p.id;
   state.custom=[p.colors[0],p.colors[1],p.colors[2],p.colors[3]];
-  state.seed=newSeed();
-  state.complexity=Math.round(35+Math.random()*60);
-  state.glow=Math.round(25+Math.random()*70);
-  state.grain=Math.round(Math.random()*32);
-  state.vignette=Math.round(10+Math.random()*45);
+  state.seed=pickOne(arch.seed)+"-"+Math.floor(1000+Math.random()*9000);
+  state.complexity=rollRange(arch.cx);
+  state.glow=rollRange(arch.glow);
+  state.grain=rollRange(arch.grain);
+  state.vignette=rollRange(arch.vig);
   ensureState();
-  state.mesh.on=false;
-  state.engineParams[state.style]=(ENGINE_PARAMS[state.style]||[]).map(function(){
-    return Math.round(20+Math.random()*65);
-  });
+  state.engineParams[state.style]=(ENGINE_PARAMS[state.style]||[])
+    .map(function(_,i){ return rollRange(arch.prm[i]||[35,80]); });
+  /* Photo base would hide the new composition entirely; undo restores it.
+     User text is kept — surprise changes the wallpaper, not their words. */
+  state.photoOn=false;
+  /* Gradient mesh is its own composition (it replaces the engine base),
+     so it only appears where the recipe calls for it, colored from the
+     palette so it harmonizes instead of clashing. */
+  if(Math.random()<arch.mp){
+    state.mesh.on=true;
+    state.mesh.points=[0,1,2,3].map(function(i){
+      return {x:.14+Math.random()*.72,y:.14+Math.random()*.72,
+              c:p.colors[1+(i%4)],r:Math.round(48+Math.random()*52)};
+    });
+  }else{
+    state.mesh.on=false;
+  }
+  /* Layer correlated with busyness: busy engine + high complexity gets a
+     rarer, subtler layer; calm compositions can carry a bolder one. */
+  var busy=(ENGINE_BUSY[state.style]||2)+(state.complexity>70?1:0);
+  var lp=arch.lp, lopHi=arch.lop[1];
+  if(busy>=4){ lp*=.45; lopHi=Math.min(lopHi,22); }
+  else if(busy<=1){ lp=Math.min(.75,lp*1.25); }
+  if(Math.random()<lp){
+    state.layer.on=true;
+    state.layer.type=pickOne(arch.lay);
+    state.layer.opacity=rollRange([arch.lop[0],Math.max(arch.lop[0],lopHi)]);
+    state.layer.scale=rollRange(arch.lsc);
+    state.layer.blend=pickOne(arch.lbl);
+    state.layer.colorIdx=pickOne(arch.lci);
+  }else{
+    state.layer.on=false; /* params kept for toggle-back */
+  }
+  lastSurprise={arch:arch.id,style:state.style,palette:state.palette};
   syncAll(); pushHistory(); clearRemix(); markBatchStale();
+  if(showToast!==false)
+    toast(t(wild?"toastWild":"toastSurprise")
+      .replace("{name}",arch[lang]||arch.en));
 }
 function copyText(text,msg){
   function done(){toast(msg)}
@@ -3279,7 +3499,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.0.2 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.0.3 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4110,7 +4330,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.0.2", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.0.3", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -4294,7 +4514,7 @@ $("remixCloseBtn").addEventListener("click",function(){
 });
 $("startFreshBtn").addEventListener("click",function(){
   remixSource=null; updateRemixBanner();
-  surprise(); toast(t("toastFresh")); scrollToPreview();
+  surprise(false); toast(t("toastFresh")); scrollToPreview();
 });
 
 /* ---------- daily wallpaper: same design for everyone, seeded by UTC date ---------- */
