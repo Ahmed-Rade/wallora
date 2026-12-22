@@ -247,10 +247,11 @@
   .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
   .btn-row .btn{flex:1 1 auto}
   label.btn{cursor:pointer}
-  .mesh-handles{position:absolute;inset:0;border-radius:14px;z-index:3}
+  .mesh-handles{position:absolute;inset:0;border-radius:14px;z-index:3;touch-action:none}
   .mesh-handles[hidden]{display:none}
   .mesh-point{position:absolute;width:1.9rem;height:1.9rem;min-height:0;border-radius:50%;
     transform:translate(-50%,-50%);border:2.5px solid #fff;padding:0;cursor:grab;touch-action:none;
+    user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
     box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.25)}
   .mesh-point:active{cursor:grabbing}
   .mesh-point.sel{outline:3px solid var(--a1);outline-offset:2px}
