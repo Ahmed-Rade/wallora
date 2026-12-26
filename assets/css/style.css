@@ -82,7 +82,7 @@
   .btn svg{width:1.15rem;height:1.15rem;flex-shrink:0}
   .btn:hover{transform:translateY(-1px)}
   .btn:active{transform:scale(.96)}
-  .btn.primary{background:linear-gradient(120deg,color-mix(in srgb,var(--a1) 80%,black),color-mix(in srgb,var(--a2) 80%,black));color:#fff;border-color:transparent;
+  .btn.primary{background:linear-gradient(120deg,var(--b1,#b8205f),var(--b2,#a34e0f));color:#fff;border-color:transparent;
     box-shadow:0 12px 28px color-mix(in srgb,var(--a1) 45%,transparent);flex:1 1 11rem}
   .btn.small{padding:.5rem .85rem;font-size:.88rem;min-height:2.75rem}
   .btn.small svg{width:1rem;height:1rem}
@@ -96,7 +96,7 @@
   .segmented button{border:0;background:transparent;border-radius:999px;padding:.38rem .85rem;min-height:2.75rem;
     font-weight:600;font-size:.88rem;color:var(--muted);transition:background .2s ease,color .2s ease,transform .2s var(--spring)}
   .segmented button:active{transform:scale(.95)}
-  .segmented button[aria-pressed="true"]{background:linear-gradient(120deg,color-mix(in srgb,var(--a1) 80%,black),color-mix(in srgb,var(--a2) 80%,black));color:#fff;
+  .segmented button[aria-pressed="true"]{background:linear-gradient(120deg,var(--b1,#b8205f),var(--b2,#a34e0f));color:#fff;
     box-shadow:0 6px 16px color-mix(in srgb,var(--a1) 40%,transparent)}
   .hint{color:var(--muted);font-size:.85rem;margin:.7rem .15rem 0;line-height:1.5}
   kbd{font-family:inherit;font-size:.78em;padding:.08em .45em;border-radius:.4em;
@@ -315,7 +315,7 @@
   .cat-seg button{border:1.5px solid var(--border);background:color-mix(in srgb,var(--surface) 55%,transparent);
     border-radius:999px;padding:.38rem .8rem;min-height:2.75rem;font-weight:600;font-size:.86rem;color:var(--muted);
     transition:background .2s ease,color .2s ease,border-color .2s ease}
-  .cat-seg button[aria-pressed="true"]{background:linear-gradient(120deg,color-mix(in srgb,var(--a1) 80%,black),color-mix(in srgb,var(--a2) 80%,black));color:#fff;border-color:transparent}
+  .cat-seg button[aria-pressed="true"]{background:linear-gradient(120deg,var(--b1,#b8205f),var(--b2,#a34e0f));color:#fff;border-color:transparent}
   .style-grid .pick{flex-direction:column;align-items:stretch;padding:.45rem;gap:.45rem}
   .style-grid .pick canvas.thumb{display:block;width:100%;height:3.6rem;object-fit:cover;border-radius:10px}
   .pick-label{display:flex;align-items:center;gap:.5rem;min-width:0;padding:0 .2rem .15rem}
@@ -538,3 +538,7 @@ html.no-keys #shortcutsBtn,html.no-keys #shortcutHint,html.no-keys #shortcutsDia
 /* v2.7 touch targets */
 .stop-row .mini{width:2.75rem;height:2.75rem}
 footer a{display:inline-block;padding:14px 4px}
+
+  h1 em{background-image:linear-gradient(92deg,color-mix(in srgb,var(--a1) 55%,black),color-mix(in srgb,var(--a2) 55%,black))}
+  [data-theme="dark"] h1 em{background-image:linear-gradient(92deg,color-mix(in srgb,var(--a1) 40%,white),color-mix(in srgb,var(--a2) 40%,white))}
+  .this-device{width:100%;grid-column:1/-1}
