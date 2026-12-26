@@ -23,7 +23,7 @@
     transition:background .3s ease,color .3s ease;
     overflow-x:hidden;
   }
-  [dir="rtl"] body, [dir="rtl"] button, [dir="rtl"] input{font-family:"Cairo","Work Sans",system-ui,sans-serif}
+  [dir="rtl"] body, [dir="rtl"] button, [dir="rtl"] input{font-family:"Cairo","Noto Sans Arabic","Geeza Pro","Segoe UI","Work Sans",system-ui,sans-serif}
   body::before{
     content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
@@ -542,3 +542,4 @@ footer a{display:inline-block;padding:14px 4px}
   h1 em{background-image:linear-gradient(92deg,color-mix(in srgb,var(--a1) 55%,black),color-mix(in srgb,var(--a2) 55%,black))}
   [data-theme="dark"] h1 em{background-image:linear-gradient(92deg,color-mix(in srgb,var(--a1) 40%,white),color-mix(in srgb,var(--a2) 40%,white))}
   .this-device{width:100%;grid-column:1/-1}
+  .btn.toggle-on>span{color:color-mix(in srgb,var(--a1) 45%,var(--ink))}
