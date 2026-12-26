@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.6.0 — 2026-12-26
+- Engine search shows the real engine count (EN/AR).
+- Text overlay: three system fonts (Serif, Sans, Mono).
+- Screen detection snaps to phone presets within 4px.
+- 2x supersampling limited to sizes that fit mobile canvas limits.
+- Manifest screenshots; README placeholders removed. Android 1.5; cache v17.
+
 ## v2.5.1 — 2026-12-26
 - Nine engines now appear in their categories; picker count follows the filter.
 - Shortcut help hidden on touch devices and in the Android app. Android 1.4; cache v16.

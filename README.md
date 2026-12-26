@@ -1,13 +1,8 @@
-<p align="center">
-  <!-- PLACEHOLDER: owner-generated image -->
-  <img src="assets/images/readme-hero.png" alt="Wallora wallpapers on phone screens" width="100%">
-</p>
-
 <h1 align="center">Wallora</h1>
 <p align="center"><b>Your next wallpaper is one tap away.</b><br>Generative wallpapers at your screen’s exact size. On the web and on Android.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5.0-7c4dff" alt="Version 2.5.0">
+  <img src="https://img.shields.io/badge/version-2.6.0-7c4dff" alt="Version 2.6.0">
   <img src="https://img.shields.io/badge/PWA-offline-0f766e" alt="Offline PWA">
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
@@ -21,16 +16,8 @@
 2. **Roll colors** to keep the design and change the palette, or **Randomize** for a new variation.
 3. **Set wallpaper** or download it at your screen’s size.
 
-## Screenshots
-<!-- PLACEHOLDERS: replace with real screenshots -->
-| Web | Android |
-|:---:|:---:|
-| <img src="assets/images/readme-web.png" alt="Wallora web app" width="100%"> | <img src="assets/images/readme-app.png" alt="Wallora Android app" width="100%"> |
-| Design in any modern browser | Set Home, Lock or both |
-
-<img src="assets/images/readme-engines.png" alt="Samples of Wallora engines" width="100%">
-
-*Engine styles (promotional artwork)*
+## Screenshot
+<img src="assets/images/readme-web.png" alt="Wallora web app" width="300">
 
 ## Features
 - **25 engines**, 12 palettes and 25 Surprise recipes
@@ -83,7 +70,6 @@ HTML, CSS, JavaScript and Canvas with no runtime libraries. The Android shell is
 ## Roadmap
 - [ ] Publish the APK
 - [ ] Google Play release
-- [ ] Bundled fonts for consistent text overlays
 
 ## Contributing
 Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
