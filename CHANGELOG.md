@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.4.0 — 2026-12-26
+- One source for web and Android; build.sh syncs web assets.
+- No blur on touch devices, queued thumbnails, lighter slider preview, press feedback, transitions.
+- P added to shortcut help. Android 1.2; cache v14.
+
+## v2.3.0 — 2026-12-26
+- Roll colors (P): new palette, same design; undo, history, crossfade.
+- Android 1.1; cache v13.
+
+## v2.2.0 — 2026-12-26
+- New engines: Silk Mesh, Quiet Dunes, Deep Nebula (with Surprise recipes).
+- Darker clock area on busy engines.
+- Set wallpaper sheet, file sharing, Android bridge hook.
+- JPG/WebP quality .95; cache v12.
+
+## v2.1.0 — 2026-12-26
+- Simpler first screen; advanced controls under Customize.
+- Hidden: daily, gallery, collection, batch, ZIP pack, WebM, QR, onboarding.
+- Calmer Surprise; screen-size detection; Honor X9d; cache v11.
+
 ## v2.0.3 — 2026-12-22
 - New: "Surprise me" is now a recipe engine, not uniform random. 16
   curated archetypes (Neon Noir, Polar Calm, Eightfold Gold, Mesh Dream,

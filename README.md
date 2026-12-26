@@ -1,37 +1,15 @@
 # Wallora
 
-A professional, browser-based wallpaper generator. Design a wallpaper that's
-actually yours: pick a generative engine, tune it, and download it at full
-resolution — no uploads, no tracking, everything runs locally in your browser.
+Beautiful wallpapers in seconds: tap Surprise me, then download at your exact screen size. English and Arabic, works offline.
 
 **Live site:** https://ahmed-rade.github.io/wallora/
 
 ## Features
 
-- **16 generative engines** — Vice Sunset, Aurora Mesh, Islamic eight-point
-  star, Layered Waves, Geometric, Starfield, Topographic, Desert Dunes,
-  Low Poly, and Bloom
-- **12 curated palettes** plus custom colors, and 6 one-click presets
-- **Fine control** — complexity, glow, grain, and vignette sliders; seeded
-  generation so any design can be recreated exactly
-- **Exact sizes** — phone, story, tablet, desktop, ultrawide, 4K, square,
-  or custom dimensions, downloaded as PNG, JPG, or WebP
-- **Text overlay** with position control
-- **Animated wallpapers** — per-engine motion with play/pause and 4-second
-  WebM video export (Chrome/Edge-class browsers)
-- **Batch mode** — 9 variations at once, click to load, download one or all
-- **Palette studio** — gradient editor with reorderable color stops,
-  harmonious palette generator, and palette extraction from any image
-- **Photo mode** — turn your own photos into wallpapers with duotone,
-  gradient overlay, blur, and tint (processed locally, never uploaded)
-- **Lock-screen preview** — phone mockup with live clock and safe-area
-  guides, so you can check readability before downloading
-- **Favorites & history timeline** saved locally, undo, JSON backup
-  export/import, and shareable links that encode the full design in the URL
-- **Bilingual** English/Arabic interface with full RTL mirroring,
-  dark/light themes, glassmorphism UI, keyboard shortcuts (press `?`)
-- **Private by design** — a single self-contained HTML file; the only
-  external request is Google Fonts, with system-font fallbacks
+- Surprise me (curated recipes) with undo
+- Engine, palette and size picks; exact-size PNG, JPG, WebP
+- Customize panel for fine tuning, photo, text and mesh
+- Favorites, share links, EN/AR, dark/light, offline PWA
 
 ## Usage
 
