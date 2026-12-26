@@ -185,7 +185,7 @@ var I18N = {
       toastInstall:"Use your browser menu → Add to Home Screen / Install app",
       toastCleared:"History cleared", toastAnimOn:"Animation on", toastAnimOff:"Animation paused",
       toastMaxStops:"Six stops is the max", toastMinStops:"Keep at least two stops",
-      searchStyles:"Search 16 engines…", catAll:"All", catNature:"Nature", catGeometric:"Geometric",
+      searchStyles:"Search {n} engines…", catAll:"All", catNature:"Nature", catGeometric:"Geometric",
       catAbstract:"Abstract", catNeon:"Neon", noStyles:"No engine matches — clear the search or pick another category.",
       engineTune:"Engine tune", resetParams:"Reset", toastParamsReset:"Engine sliders reset",
       exportQuality:"Export quality", dither:"Dither", ss1:"1×", ss2:"2× supersample",
@@ -205,7 +205,7 @@ var I18N = {
       pointColor:"Point color", pointRadius:"Point radius", meshPoint:"Mesh point",
       toastMeshOn:"Gradient mesh background on — drag the points", toastMeshOff:"Gradient mesh off",
       toastMaxPoints:"Eight points is the max", toastMinPoints:"Keep at least two points",
-      textFont:"Font", fontSerif:"Serif", fontSans:"Sans", fontDisplay:"Display", fontCairo:"Cairo", fontAmiri:"Amiri",
+      textFont:"Font", fontSerif:"Serif", fontSans:"Sans", fontDisplay:"Mono", fontCairo:"Cairo", fontAmiri:"Amiri",
       textSize:"Text size", textWeight:"Weight", textSpacing:"Letter spacing", textStroke:"Outline",
       textGlow:"Glow / shadow", textArc:"Arc curve", textY:"Vertical position", textAlign:"Alignment",
       alignLeft:"Left", alignCenter:"Center", alignRight:"Right",
@@ -334,7 +334,7 @@ var I18N = {
       toastInstall:"من قائمة المتصفح ← إضافة إلى الشاشة الرئيسية / تثبيت التطبيق",
       toastCleared:"مُسح السجل", toastAnimOn:"الحركة مفعّلة", toastAnimOff:"أُوقفت الحركة",
       toastMaxStops:"ستة ألوان هو الحد الأقصى", toastMinStops:"أبقِ لونين على الأقل",
-      searchStyles:"ابحث في 16 محركًا…", catAll:"الكل", catNature:"طبيعة", catGeometric:"هندسي",
+      searchStyles:"ابحث في {n} محركًا…", catAll:"الكل", catNature:"طبيعة", catGeometric:"هندسي",
       catAbstract:"مجرّد", catNeon:"نيون", noStyles:"لا محرك يطابق — امسح البحث أو اختر فئة أخرى.",
       engineTune:"ضبط المحرك", resetParams:"إعادة", toastParamsReset:"أُعيدت منزلقات المحرك",
       exportQuality:"جودة التصدير", dither:"تنقيط", ss1:"1×", ss2:"2× فائق",
@@ -354,7 +354,7 @@ var I18N = {
       pointColor:"لون النقطة", pointRadius:"نصف قطر النقطة", meshPoint:"نقطة تدرّج",
       toastMeshOn:"خلفية شبكة التدرّج مفعّلة — اسحب النقاط", toastMeshOff:"أُوقفت شبكة التدرّج",
       toastMaxPoints:"ثماني نقاط هو الحد الأقصى", toastMinPoints:"أبقِ نقطتين على الأقل",
-      textFont:"الخط", fontSerif:"سيريف", fontSans:"سانس", fontDisplay:"عرضي", fontCairo:"القاهرة", fontAmiri:"أميري",
+      textFont:"الخط", fontSerif:"سيريف", fontSans:"سانس", fontDisplay:"أحادي", fontCairo:"القاهرة", fontAmiri:"أميري",
       textSize:"حجم النص", textWeight:"الوزن", textSpacing:"تباعد الحروف", textStroke:"الحدود",
       textGlow:"التوهّج / الظل", textArc:"انحناء القوس", textY:"الموضع العمودي", textAlign:"المحاذاة",
       alignLeft:"يسار", alignCenter:"وسط", alignRight:"يمين",
@@ -490,7 +490,7 @@ function persist(){
 }
 
 function $(id){return document.getElementById(id)}
-function t(k){return I18N[lang][k]}
+function t(k){var v=I18N[lang][k];return k==="searchStyles"?v.replace("{n}",STYLES.length):v}
 function styleObj(id){return STYLES.filter(function(s){return s.id===id})[0]}
 function paletteObj(id){return PALETTES.filter(function(p){return p.id===id})[0]}
 
@@ -1795,12 +1795,11 @@ function makeGrain(){
   g.putImageData(img,0,0);
 }
 var TEXT_FONTS={
-  serif:'"Cormorant Garamond",Georgia,serif',
-  sans:'"Work Sans","Cairo",system-ui,sans-serif',
-  display:'"Cinzel","Cormorant Garamond",Georgia,serif',
-  cairo:'"Cairo","Work Sans",sans-serif',
-  amiri:'"Amiri","Cairo",serif'
+  serif:'Georgia,"Noto Serif","Noto Naskh Arabic",serif',
+  sans:'system-ui,Roboto,sans-serif',
+  display:'ui-monospace,"Droid Sans Mono",Menlo,Consolas,monospace'
 };
+TEXT_FONTS.cairo=TEXT_FONTS.sans; TEXT_FONTS.amiri=TEXT_FONTS.serif;
 function drawTextOverlay(ctx,w,h,c){
   var text=(state.text||"").trim();
   if(!text)return;
@@ -2310,7 +2309,7 @@ function buildEngineSliders(){
 }
 function effectiveSS(size){
   if(state.exportSS!==2)return 1;
-  return (size.w*size.h<=16000000)?2:1;
+  return (size.w*size.h*4<=16777216)?2:1;
 }
 function buildExportQuality(){
   ensureState();
@@ -2635,9 +2634,8 @@ function buildTextStudio(){
   var T=state.textStyle;
   makeSeg($("textFontSeg"),
     [["serif",t("fontSerif"),TEXT_FONTS.serif],["sans",t("fontSans"),TEXT_FONTS.sans],
-     ["display",t("fontDisplay"),TEXT_FONTS.display],["cairo",t("fontCairo"),TEXT_FONTS.cairo],
-     ["amiri",t("fontAmiri"),TEXT_FONTS.amiri]],
-    T.font,function(v){
+     ["display",t("fontDisplay"),TEXT_FONTS.display]],
+    T.font==="cairo"?"sans":T.font==="amiri"?"serif":T.font,function(v){
       pushUndo("actText"); state.textStyle.font=v; buildTextStudio(); renderPreview();
     });
   var box=$("textSliders"); box.innerHTML="";
@@ -3576,7 +3574,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.5.1 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.6.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4411,7 +4409,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.5.1", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.6.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5306,7 +5304,7 @@ document.querySelectorAll("label.btn[for]").forEach(function(label){
     var d=window.devicePixelRatio||1, a=Math.round(screen.width*d), b=Math.round(screen.height*d);
     if(window.matchMedia("(pointer:coarse)").matches){
       var w=Math.min(a,b), hh=Math.max(a,b);
-      var hit=SIZES.filter(function(s){return s.cat==="phones"&&s.w===w&&s.h===hh})[0];
+      var hit=SIZES.filter(function(s){return s.cat==="phones"&&Math.abs(s.w-w)<=4&&Math.abs(s.h-hh)<=4})[0];
       a=w; b=hh; if(hit)state.size=hit.id;
       else{state.size="custom";state.customW=a;state.customH=b;}
     }else{state.size="custom";state.customW=a;state.customH=b;}
@@ -5431,7 +5429,7 @@ document.addEventListener("click",function(e){var x=e.target.closest("button");
   if(x&&x.id!=="rollBtn"&&window.WalloraBridge&&window.WalloraBridge.haptic)window.WalloraBridge.haptic()},true);
 })();
 
-/* ---- v2.5.1: no keyboard-shortcut UI on touch devices or in the app ---- */
+/* ---- v2.6.0: no keyboard-shortcut UI on touch devices or in the app ---- */
 (function(){
 var touch=window.matchMedia("(pointer: coarse)"),open=openShortcuts;
 function none(){return !!window.WalloraBridge||touch.matches}
