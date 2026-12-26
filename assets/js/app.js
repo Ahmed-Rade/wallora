@@ -1742,12 +1742,42 @@ function drawRidge(x,w,h,r,c){q2bg(x,w,h,"#0d0c18",c[0]);q2blob(x,w*(.3+r()*.4),
   x.beginPath();x.moveTo(0,h);for(var j=0;j<=60;j++)x.lineTo(w*j/60,y+Math.sin(p+j/60*f*3.14)*a);x.lineTo(w,h);
   x.fillStyle=c[1+i%2];x.fill();x.fillStyle="rgba(8,6,16,"+(.15+.6*i/n)+")";x.fill()}}
 function drawNebula(x,w,h,r,c){q2bg(x,w,h,"#04040a","#0a0814");x.save();x.globalCompositeOperation="screen";
-  var y0=h*(.55+r()*.12);for(var i=0;i<26;i++){var u=r();q2blob(x,w*u,y0+(u-.5)*h*.3+(r()-.5)*h*.14,w*(.14+r()*.3),c[i%4],.36+q2()*.3)}x.restore();
+  var y0=h*(.55+r()*.12);for(var i=0;i<26;i++){var u=r();q2blob(x,w*u,y0+(u-.5)*h*.3+(r()-.5)*h*.14,w*(.14+r()*.3),c[i%4],.6+q2()*.35)}x.restore();
   for(var j=0;j<220;j++){var s=w/1200*(.6+r()*r()*3);x.fillStyle="rgba(255,255,255,"+(.2+r()*.6)+")";x.fillRect(r()*w,r()*h,s,s)}}
 [["silk","Silk Mesh","حرير متدرج",drawSilk,"abstract","Softness","النعومة"],
  ["ridge","Quiet Dunes","كثبان هادئة",drawRidge,"nature","Layers","الطبقات"],
  ["nebula","Deep Nebula","سديم عميق",drawNebula,"nature","Density","الكثافة"]].forEach(function(e){
-  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة"});
+  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",icon:'<circle cx="12" cy="12" r="7"/>'});
+  STYLE_CATS[e[0]]=e[4];ENGINE_PARAMS[e[0]]=[{en:e[5],ar:e[6]}];});
+
+/* ---- v2.5 engines ---- */
+function wav(x,w,h,y,a,f,p){x.beginPath();x.moveTo(0,h);for(var j=0;j<=80;j++){var u=j/80;x.lineTo(w*u,y+Math.sin(p+u*f)*a+Math.sin(p*2+u*f*2.3)*a*.35)}x.lineTo(w,h);x.closePath()}
+function drawChrome(x,w,h,r,c){q2bg(x,w,h,"#07070d","#141426");var n=4+Math.round(q2()*4);for(var i=0;i<n;i++){var y=h*(.42+i*.55/n),g=x.createLinearGradient(0,y-h*.05,w,y+h*.14);
+  [c[1],"#ffffff",c[2],"#08080f",c[3],"#0a0a12"].forEach(function(k,j){g.addColorStop(j/5,k)});wav(x,w,h,y,h*.035,3+r()*3,r()*6);x.fillStyle=g;x.fill()}}
+function drawMist(x,w,h,r,c){q2bg(x,w,h,"#080c12",c[1]);for(var i=0;i<5;i++){var y=h*(.55+i*.1),s=w*(.07+i*.025);x.fillStyle=mix(c[1],"#05070a",.25+i*.17);x.fillRect(0,y,w,h-y);
+  for(var X=0;X<w+s;X+=s*(.35+r()*.35)){var t=s*(1+r()*1.8);x.beginPath();x.moveTo(X-s*.4,y+2);x.lineTo(X,y-t);x.lineTo(X+s*.4,y+2);x.fill()}
+  var g=x.createLinearGradient(0,y-h*.04,0,y+h*.09);g.addColorStop(0,"rgba(220,235,240,0)");g.addColorStop(.6,"rgba(220,235,240,"+(.04+q2()*.14)+")");g.addColorStop(1,"rgba(220,235,240,0)");x.fillStyle=g;x.fillRect(0,y-h*.04,w,h*.13)}}
+function drawRings(x,w,h,r,c){q2bg(x,w,h,"#05050c","#100d1e");for(var i=0;i<140;i++){x.fillStyle="rgba(255,255,255,"+r()*.6+")";x.fillRect(r()*w,r()*h,w/500,w/500)}
+  var X=w*(.4+r()*.2),Y=h*.66,R=w*(.2+r()*.08),a=-.45+r()*.3,n=5+Math.round(q2()*9);
+  function ring(from,to){for(var i=0;i<n;i++){x.strokeStyle=c[1+i%3];x.globalAlpha=.85-i/n*.6;x.lineWidth=w*.009;x.beginPath();x.ellipse(X,Y,R*(1.35+i*.09),R*(.38+i*.025),a,from,to);x.stroke()}x.globalAlpha=1}
+  ring(Math.PI,Math.PI*2);var g=x.createRadialGradient(X-R*.4,Y-R*.4,R*.1,X,Y,R);g.addColorStop(0,c[3]);g.addColorStop(.55,c[1]);g.addColorStop(1,"#090710");x.fillStyle=g;x.beginPath();x.arc(X,Y,R,0,7);x.fill();ring(0,Math.PI)}
+function drawPaper(x,w,h,r,c){q2bg(x,w,h,mix(c[0],"#000000",.2),c[0]);var n=4+Math.round(q2()*3);x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=w*.04;x.shadowOffsetY=-w*.012;
+  for(var i=0;i<n;i++){wav(x,w,h,h*(.45+i*.52/n),h*.035,2+r()*4,r()*6);x.fillStyle=mix(c[1+i%3],c[0],.45-.35*i/n);x.fill()}x.restore()}
+function drawVein(x,w,h,r,c){q2bg(x,w,h,"#0a0a0d",mix(c[0],"#141418",.5));for(var i=0;i<14;i++)q2blob(x,r()*w,r()*h,w*(.2+r()*.3),c[1],.1);
+  var n=3+Math.round(q2()*4);x.lineCap="round";for(var v=0;v<n;v++){var X=-w*.05,Y=h*(.4+r()*.65),d=-.5+r()*.5;for(var k=0;k<70&&X<w*1.05;k++){var nx=X+Math.cos(d)*w*.025,ny=Y+Math.sin(d)*w*.025;
+  x.strokeStyle=c[3];x.globalAlpha=(Y<h*.35?.25:.9);x.lineWidth=w*(.001+r()*.005);x.beginPath();x.moveTo(X,Y);x.lineTo(nx,ny);x.stroke();if(r()<.08){x.lineWidth=w*.001;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w*.1*r(),Y+w*(r()-.5)*.2);x.stroke()}X=nx;Y=ny;d+=(r()-.5)*.7;d*=.9}}x.globalAlpha=1}
+function drawOcean(x,w,h,r,c){q2bg(x,w,h,"#03070f",mix(c[1],"#020409",.55));for(var i=0;i<6;i++){wav(x,w,h,h*(.48+i*.09),h*.022,3+r()*4,r()*6);x.fillStyle=mix(c[1+i%2],"#02050b",.3+i*.11);x.globalAlpha=.8;x.fill()}
+  x.globalAlpha=1;x.strokeStyle=c[3];var n=Math.round(10+q2()*50);for(var j=0;j<n;j++){x.globalAlpha=.15+r()*.45;x.lineWidth=w/600;x.beginPath();x.arc(r()*w,h*(.45+r()*.55),w*(.003+r()*r()*.018),0,7);x.stroke()}x.globalAlpha=1}
+/* calmer Bauhaus: dark ground, a few large forms below the clock */
+ENGINES.bauhaus=function(x,w,h,r,c){var v=state.engineParams.bauhaus||[50,50,50];q2bg(x,w,h,mix(c[0],"#101014",.5),c[0]);
+  var s=w/3,top=h-s*4,k=.7+v[0]/100*.3;for(var row=0;row<4;row++)for(var col=0;col<3;col++){var X=col*s+s/2,Y=top+row*s+s/2,t=Math.floor(r()*5);
+  x.save();x.translate(X,Y);x.rotate(Math.floor(r()*4)*Math.PI/2*(v[2]/50));x.fillStyle=mix(c[1+Math.floor(r()*3)],c[0],.18);var q=s/2*k;x.beginPath();
+  if(t===0)x.arc(0,0,q,0,7);else if(t===1){x.moveTo(-q,q);x.arc(-q,q,q*2,-Math.PI/2,0)}else if(t===2)x.arc(0,0,q,0,Math.PI);else if(t===3)x.rect(-q,-q,q*2,q*2);
+  if(row||t<2)x.fill();x.restore();x.fillStyle="rgba(255,255,255,"+v[1]/250+")";x.fillRect(X-s/2,Y-s/2,w/250,w/250)}};
+[["chrome","Liquid Chrome","كروم سائل",drawChrome,"abstract","Folds","الطيّات"],["mist","Forest Mist","ضباب الغابة",drawMist,"nature","Fog","الضباب"],
+ ["rings","Cosmic Rings","حلقات كونية",drawRings,"nature","Rings","الحلقات"],["paper","Paper Cut","طبقات ورقية",drawPaper,"abstract","Layers","الطبقات"],
+ ["goldvein","Gold Vein","عروق ذهبية",drawVein,"abstract","Veins","العروق"],["ocean","Ocean Depth","أعماق المحيط",drawOcean,"nature","Bubbles","الفقاعات"]].forEach(function(e){
+  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",icon:'<path d="M3 16c4-6 6 2 10-3s6-1 8-3"/>'});
   STYLE_CATS[e[0]]=e[4];ENGINE_PARAMS[e[0]]=[{en:e[5],ar:e[6]}];});
 
 /* ============================== overlays + render ============================== */
@@ -1987,7 +2017,7 @@ function render(ctx,w,h){
     renderBase(ctx,w,h,c);
   }
   if(animActive)drawAnimOverlay(ctx,w,h,c,animT);
-  var calm={aurora:.4,islamic:.42,waves:.2,geometric:.4,facets:.45,particles:.3,topo:.3,marble:.45,bauhaus:.18,borealis:.35,calligraphy:.4,bloom:.15}[state.style];
+  var calm={aurora:.4,islamic:.42,waves:.2,geometric:.4,facets:.45,particles:.3,topo:.3,marble:.45,borealis:.35,calligraphy:.4,bloom:.15}[state.style];
   if(calm&&!state.photoOn&&!(state.mesh&&state.mesh.on)){var tg=ctx.createLinearGradient(0,0,0,h*.45);tg.addColorStop(0,"rgba(8,6,18,"+calm+")");tg.addColorStop(.6,"rgba(8,6,18,"+calm*.7+")");tg.addColorStop(1,"rgba(8,6,18,0)");ctx.fillStyle=tg;ctx.fillRect(0,0,w,h*.45);}
   drawLayer(ctx,w,h,c);
   if(state.grain>0){
@@ -2021,7 +2051,8 @@ function renderPreview(){
     var t0=performance.now();
     previewQueued=false;
     var size=sizeObj(state.size);
-    var cap=sliding?440:(window.innerWidth<640?820:1050);
+    var heavy=/^(borealis|fractal|marble)$/.test(state.style);
+    var cap=sliding?(heavy?340:440):(window.innerWidth<640?(heavy?640:820):1050);
     var scale=Math.min(1,cap/Math.max(size.w,size.h));
     var canvas=$("preview");
     canvas.width=Math.round(size.w*scale);
@@ -3161,6 +3192,10 @@ function pickOne(list){ return list[Math.floor(Math.random()*list.length)]; }
   SURPRISE_ARCHETYPES.push({id:"q2-"+e[0],en:e[1],ar:e[2],w:9,eng:[[e[0],1]],pal:[[["violet",2],["ocean",2]],[["desert",2],["sakura",1]],[["violet",2],["aurora",1]]][i],
   cx:[35,60],glow:[35,55],grain:[6,12],vig:[24,34],prm:[[35,75]],lp:0,lay:["dots"],lop:[10,14],lsc:[40,60],lbl:["overlay"],lci:[2],mp:0,seed:["CALM","HUSH","DRIFT"]});
 });
+;[["chrome","Chrome Tide","مدّ الكروم","violet","ocean"],["mist","Misty Pines","صنوبر الضباب","emerald","ocean"],["rings","Ring World","عالم الحلقات","violet","desert"],
+ ["paper","Paper Hills","تلال ورقية","sakura","desert"],["goldvein","Gilded Stone","حجر مذهّب","emerald","desert"],["ocean","Deep Blue","الأزرق العميق","ocean","aurora"]].forEach(function(e){
+  ENGINE_BUSY[e[0]]=1;SURPRISE_ARCHETYPES.push({id:"v25-"+e[0],en:e[1],ar:e[2],w:9,eng:[[e[0],1]],pal:[[e[3],2],[e[4],1]],cx:[40,60],glow:[35,55],grain:[6,12],vig:[24,32],prm:[[30,75]],lp:0,lay:["dots"],lop:[10,14],lsc:[40,60],lbl:["overlay"],lci:[2],mp:0,seed:["CALM","HUSH","TIDE","ATLAS"]});
+});
 function surprise(showToast){
   pushUndo("actSurprise");
   /* Weighted archetype, never the same one twice in a row. */
@@ -3541,7 +3576,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.4.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.5.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4376,7 +4411,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.4.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.5.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5363,8 +5398,8 @@ b.onclick=function(){
 /* ---- Android shell (bundled copy only) ---- */
 (function(){
 var N=window.WalloraBridge;if(!N)return;
-var M={en:{set:"Wallpaper set",saved:"Saved to gallery",permission:"Allow storage access, then tap again",error:"That didn’t work",save:"Save to gallery",share:"Share",file:"Not available in the app"},
-ar:{set:"تم تعيين الخلفية",saved:"حُفظت في المعرض",permission:"اسمح بالوصول للتخزين ثم أعد المحاولة",error:"لم تنجح العملية",save:"حفظ في المعرض",share:"مشاركة",file:"غير متاح في التطبيق"}};
+var M={en:{set:"Wallpaper set",saved:"Saved to gallery",permission:"Allow storage access, then tap again",blocked:"This device doesn’t allow changing the wallpaper",error:"That didn’t work",save:"Save to gallery",share:"Share",file:"Not available in the app"},
+ar:{set:"تم تعيين الخلفية",saved:"حُفظت في المعرض",permission:"اسمح بالوصول للتخزين ثم أعد المحاولة",blocked:"هذا الجهاز لا يسمح بتغيير الخلفية",error:"لم تنجح العملية",save:"حفظ في المعرض",share:"مشاركة",file:"غير متاح في التطبيق"}};
 window.WalloraBridgeResult=function(ok,msg){if(msg==="shared")return;toast(M[lang][msg]||M[lang].error,!ok);if(ok)N.haptic()};
 window.saveBlob=saveBlob=function(blob,name){if(!/^image\//.test(blob.type)){toast(M[lang].file,true);return}
   var r=new FileReader();r.onload=function(){N.saveToGallery(r.result,name)};r.readAsDataURL(blob)};
