@@ -163,7 +163,7 @@ var I18N = {
       toastFav:"Saved to favorites", toastUnfav:"Removed from favorites", toastUndo:"Undone",
       toastPreset:"Preset applied", toastDims:"Custom size applied",
       custom:"Custom", rendering:"Rendering…",
-      animate:"Animate", pause:"Pause", exportWebm:"WebM video", lockPreview:"Lock screen", guides:"Safe areas",
+      animate:"Animate", pause:"Pause", lockPreview:"Lock screen", guides:"Safe areas",
       guideClock:"Clock zone", guideDock:"Dock / shortcuts",
       addStop:"Add stop", randomPalette:"Random palette", extractImage:"From image",
       moveUp:"Move stop up", moveDown:"Move stop down", colorStop:"Color stop",
@@ -179,7 +179,7 @@ var I18N = {
       toastBatch:"Fresh batch of 9 ready", toastBatchDone:"Batch saved — all 9 in one ZIP",
       toastPalette:"New harmonious palette", toastExtract:"Palette extracted from image",
       toastPhoto:"Photo mode on", toastPhotoOff:"Photo removed",
-      toastWebm:"Video wallpaper saved", toastWebmFail:"WebM recording isn't supported in this browser — try Chrome or Edge",
+      
       toastRecording:"Recording your video wallpaper…",
       toastExport:"Backup JSON downloaded", toastImport:"Backup restored", toastImportFail:"That file isn't a Wallora backup",
       toastInstall:"Use your browser menu → Add to Home Screen / Install app",
@@ -231,12 +231,12 @@ var I18N = {
       packBtn:"Download pack ({n} sizes)", packBtnOne:"Download pack (1 size)", packBtnNone:"Tick a size above first",
       packCount:"{n} ticked", toastPackNone:"Tick at least one size in the device list first",
       toastPackDone:"Export pack saved \u2014 {n} sizes in one ZIP", toastPackFail:"Pack export hit a snag \u2014 try fewer or smaller sizes",
-      queuePack:"Rendering pack", queueBatch:"Rendering batch", queueWebm:"Recording video",
+      queuePack:"Rendering pack", queueBatch:"Rendering batch", 
       queueItem:"{label} \u00b7 {done}/{total}",
       animatedExport:"Animated export", animDuration:"Duration", animFps:"Frame rate",
       seconds:"{n}s", fpsUnit:"{n} fps", loopPerfect:"Loop-perfect",
       loopHint:"Loop-perfect quantizes the motion to whole cycles, so the last frame flows straight back into the first.",
-      gifNote:"GIF isn't offered: encoding it well in the browser needs a large encoder and produces huge, banded files. WebM is smaller, smoother and loops cleanly \u2014 use that instead.",
+      
       toastLoopOn:"Loop-perfect on \u2014 seamless repeats", toastLoopOff:"Loop-perfect off",
       daily:"Wallpaper of the day", dailyHint:"One design for everyone, seeded by the date — the same wallpaper greets every visitor today. Browse back through previous days, use it as-is, or remix it into your own.",
       dailyToday:"Today", dailyYesterday:"Yesterday", dailyDaysAgo:"{n} days ago",
@@ -258,10 +258,10 @@ var I18N = {
       collectionEmpty:"Nothing here yet — favorite a design you love or roll a few seeds, and they'll collect here.",
       collectionNoMatch:"No design matches — clear the search or pick another filter.",
       removeDesign:"Remove from collection", toastCollectionRemoved:"Removed from your collection",
-      share:"Share", qrCode:"QR code", qrTitle:"Scan to open this design",
-      qrHint:"Point a phone camera at the code — it opens this exact design in Wallora, ready to remix.",
-      qrTooLong:"This design link is too long for a QR code — copy the link instead.",
-      downloadQr:"Download QR PNG",
+      share:"Share", 
+      
+      
+      
       shareText:"I made this wallpaper in Wallora — {style}, seed {seed}. Remix it:",
       remixBanner:"You're remixing a shared design — make it yours, or start fresh.",
       remixBannerNamed:"You're remixing “{name}” — make it yours, or start fresh.",
@@ -312,7 +312,7 @@ var I18N = {
       toastFav:"حُفظ في المفضّلة", toastUnfav:"أُزيل من المفضّلة", toastUndo:"تم التراجع",
       toastPreset:"طُبّق التصميم الجاهز", toastDims:"طُبّق المقاس المخصّص",
       custom:"مخصّصة", rendering:"جارٍ الرسم…",
-      animate:"حرّكها", pause:"إيقاف", exportWebm:"فيديو WebM", lockPreview:"شاشة القفل", guides:"مناطق الأمان",
+      animate:"حرّكها", pause:"إيقاف", lockPreview:"شاشة القفل", guides:"مناطق الأمان",
       guideClock:"منطقة الساعة", guideDock:"الأزرار السفلية",
       addStop:"إضافة لون", randomPalette:"لوحة عشوائية", extractImage:"من صورة",
       moveUp:"نقل اللون لأعلى", moveDown:"نقل اللون لأسفل", colorStop:"لون",
@@ -328,7 +328,7 @@ var I18N = {
       toastBatch:"دفعة جديدة من 9 جاهزة", toastBatchDone:"حُفظت الدفعة — التسعة في ZIP واحد",
       toastPalette:"لوحة متناسقة جديدة", toastExtract:"استُخرجت اللوحة من الصورة",
       toastPhoto:"وضع الصورة مفعّل", toastPhotoOff:"أُزيلت الصورة",
-      toastWebm:"حُفظت الخلفية المتحركة", toastWebmFail:"تسجيل WebM غير مدعوم في هذا المتصفح — جرّب Chrome أو Edge",
+      
       toastRecording:"نسجّل خلفيتك المتحركة…",
       toastExport:"حُمّل ملف النسخ الاحتياطي", toastImport:"استُعيدت النسخة الاحتياطية", toastImportFail:"هذا الملف ليس نسخة احتياطية من والورا",
       toastInstall:"من قائمة المتصفح ← إضافة إلى الشاشة الرئيسية / تثبيت التطبيق",
@@ -380,12 +380,12 @@ var I18N = {
       packBtn:"تحميل الحزمة ({n} مقاسات)", packBtnOne:"تحميل الحزمة (مقاس واحد)", packBtnNone:"علّم مقاسًا بالأعلى أولًا",
       packCount:"{n} معلّمة", toastPackNone:"علّم مقاسًا واحدًا على الأقل في قائمة الأجهزة أولًا",
       toastPackDone:"حُفظت حزمة التصدير \u2014 {n} مقاسات في ZIP واحد", toastPackFail:"تعثّر تصدير الحزمة \u2014 جرّب مقاسات أقل أو أصغر",
-      queuePack:"رسم الحزمة", queueBatch:"رسم الدفعة", queueWebm:"تسجيل الفيديو",
+      queuePack:"رسم الحزمة", queueBatch:"رسم الدفعة", 
       queueItem:"{label} \u00b7 {done}/{total}",
       animatedExport:"تصدير متحرك", animDuration:"المدة", animFps:"معدل الإطارات",
       seconds:"{n} ث", fpsUnit:"{n} إطار/ث", loopPerfect:"حلقة مثالية",
       loopHint:"الحلقة المثالية تضبط الحركة على دورات كاملة، فينساب آخر إطار عائدًا إلى الأول بلا قفزة.",
-      gifNote:"GIF غير متاح: ترميزه جيدًا داخل المتصفح يحتاج مرمّزًا كبيرًا وينتج ملفات ضخمة متكسّرة الألوان. WebM أصغر وأنعم ويتكرر بنظافة \u2014 استخدمه بدلًا منه.",
+      
       toastLoopOn:"الحلقة المثالية مفعّلة \u2014 تكرار سلس", toastLoopOff:"أُوقفت الحلقة المثالية",
       daily:"خلفية اليوم", dailyHint:"تصميم واحد للجميع، بذرته هي التاريخ — نفس الخلفية تستقبل كل زائر اليوم. تصفّح الأيام السابقة، أو استخدمه كما هو، أو أعد مزجه ليصبح تصميمك.",
       dailyToday:"اليوم", dailyYesterday:"أمس", dailyDaysAgo:"قبل {n} أيام",
@@ -407,10 +407,10 @@ var I18N = {
       collectionEmpty:"لا شيء هنا بعد — فضّل تصميمًا يعجبك أو جرّب بضع بذور، وستتجمع هنا.",
       collectionNoMatch:"لا تصميم يطابق — امسح البحث أو اختر مرشّحًا آخر.",
       removeDesign:"إزالة من المجموعة", toastCollectionRemoved:"أُزيل من مجموعتك",
-      share:"شارك", qrCode:"رمز QR", qrTitle:"امسح لفتح هذا التصميم",
-      qrHint:"وجّه كاميرا هاتفك إلى الرمز — سيفتح هذا التصميم بالضبط في والورا، جاهزًا لإعادة المزج.",
-      qrTooLong:"رابط هذا التصميم أطول من أن يسعه رمز QR — انسخ الرابط بدلًا من ذلك.",
-      downloadQr:"تحميل QR بصيغة PNG",
+      share:"شارك", 
+      
+      
+      
       shareText:"صنعت هذه الخلفية في والورا — {style}، البذرة {seed}. أعد مزجها:",
       remixBanner:"أنت تعيد مزج تصميم مشترك — اجعله لك، أو ابدأ من جديد.",
       remixBannerNamed:"أنت تعيد مزج «{name}» — اجعله لك، أو ابدأ من جديد.",
@@ -3597,7 +3597,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.8.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.9.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -3976,75 +3976,6 @@ if("IntersectionObserver" in window){
   },{threshold:.05}).observe($("preview"));
 }
 $("animateBtn").addEventListener("click",toggleAnimate);
-
-/* ---------- WebM video wallpaper export ---------- */
-var webmBusy=false;
-function exportWebM(){
-  if(webmBusy)return;
-  var btns=[$("webmBtn"),$("webmBtn2")];
-  var probe=document.createElement("canvas");
-  var mime="";
-  if(window.MediaRecorder&&probe.captureStream){
-    ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].forEach(function(m){
-      if(!mime&&MediaRecorder.isTypeSupported(m))mime=m;
-    });
-  }
-  if(!mime){ toast(t("toastWebmFail"),true); return; }
-  webmBusy=true;
-  var wasAnimating=animating;
-  if(animating)toggleAnimate();
-  var size=sizeObj(state.size);
-  var scale=Math.min(1,1600/Math.max(size.w,size.h));
-  var canvas=document.createElement("canvas");
-  canvas.width=Math.max(2,Math.round(size.w*scale/2)*2);
-  canvas.height=Math.max(2,Math.round(size.h*scale/2)*2);
-  var ctx=canvas.getContext("2d");
-  var stream=canvas.captureStream(animFps);
-  var bitrate=Math.round(Math.min(24000000,Math.max(4000000,
-    canvas.width*canvas.height*animFps*.55)));
-  var rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate});
-  var chunks=[];
-  rec.ondataavailable=function(e){ if(e.data.size)chunks.push(e.data); };
-  rec.onstop=function(){
-    animActive=false; webmBusy=false;
-    btns.forEach(function(b){
-      b.disabled=false; setBusy(b,false); b.classList.remove("recording");
-      var sp=b.querySelector("span"); if(sp)sp.textContent=t("exportWebm");
-    });
-    hideQueue(1200);
-    var blob=new Blob(chunks,{type:"video/webm"});
-    saveBlob(blob,fileNameFor(state,size,"webm").replace(/(\.webm)$/i,"-animated$1"));
-    renderPreview();
-    if(wasAnimating)toggleAnimate();
-    toast(t("toastWebm"));
-  };
-  btns.forEach(function(b){ b.disabled=true; setBusy(b,true); b.classList.add("recording"); });
-  toast(t("toastRecording"));
-  var DURATION=animDuration*1000, start=performance.now();
-  var frameMs=1000/animFps, lastDraw=-Infinity, totalFrames=Math.round(animDuration*animFps);
-  showQueue(t("queueWebm"),0,totalFrames);
-  rec.start(200);
-  (function frame(now){
-    var elapsed=now-start;
-    if(elapsed-lastDraw>=frameMs-1||elapsed>=DURATION){
-      lastDraw=elapsed;
-      /* loop-perfect: sample the final instant as t=D, which the overlay
-         wraps to exactly frame 0 */
-      animT=Math.min(elapsed,DURATION)/1000; animActive=true;
-      render(ctx,canvas.width,canvas.height);
-      var done=Math.min(totalFrames,Math.round(elapsed/1000*animFps));
-      showQueue(t("queueWebm"),done,totalFrames);
-      btns.forEach(function(b){
-        var sp=b.querySelector("span");
-        if(sp)sp.textContent=Math.min(100,Math.round(elapsed/DURATION*100))+"%";
-      });
-    }
-    if(elapsed<DURATION)requestAnimationFrame(frame);
-    else rec.stop();
-  })(start);
-}
-$("webmBtn").addEventListener("click",exportWebM);
-$("webmBtn2").addEventListener("click",exportWebM);
 
 /* ---------- lock-screen mockup + safe-area guides ---------- */
 function updateClock(){
@@ -4437,7 +4368,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.8.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.9.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5002,215 +4933,7 @@ function updateShareLinks(){
    fixed mask 0). Written from the QR specification: Reed-Solomon over
    GF(256), block interleaving, format/version BCH codes. Returns
    {size, modules} or null when the text is too long. */
-var QR_EC_PER_BLOCK=[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,30];
-var QR_NUM_BLOCKS=[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8];
-function qrRawBits(ver){
-  var result=(16*ver+128)*ver+64;
-  if(ver>=2){
-    var numAlign=Math.floor(ver/7)+2;
-    result-=(25*numAlign-10)*numAlign-55;
-    if(ver>=7)result-=36;
-  }
-  return result;
-}
-function qrDataCodewords(ver){
-  return Math.floor(qrRawBits(ver)/8)-QR_EC_PER_BLOCK[ver]*QR_NUM_BLOCKS[ver];
-}
-function qrGfMultiply(x,y){
-  var z=0;
-  for(var i=7;i>=0;i--){
-    z=(z<<1)^((z>>>7)*0x11D);
-    if(((y>>>i)&1)!==0)z^=x;
-  }
-  return z;
-}
-function qrRsDivisor(degree){
-  var result=[];
-  for(var i=0;i<degree-1;i++)result.push(0);
-  result.push(1);
-  var root=1;
-  for(var j=0;j<degree;j++){
-    for(var k=0;k<result.length;k++){
-      result[k]=qrGfMultiply(result[k],root);
-      if(k+1<result.length)result[k]^=result[k+1];
-    }
-    root=qrGfMultiply(root,0x02);
-  }
-  return result;
-}
-function qrRsRemainder(data,divisor){
-  var result=divisor.map(function(){return 0});
-  data.forEach(function(b){
-    var factor=b^result.shift();
-    result.push(0);
-    divisor.forEach(function(coef,i){
-      result[i]^=qrGfMultiply(coef,factor);
-    });
-  });
-  return result;
-}
-function qrEncode(text){
-  var bytes=Array.from(new TextEncoder().encode(text));
-  var ver=0;
-  for(var v=1;v<=20;v++){
-    var countBits=v<=9?8:16;
-    if(4+countBits+bytes.length*8<=qrDataCodewords(v)*8){ ver=v; break; }
-  }
-  if(!ver)return null;
-  /* bitstream: mode 0100, length, data, terminator, byte-align, pad */
-  var bits=[];
-  function pushBits(val,len){
-    for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1);
-  }
-  pushBits(0x4,4);
-  pushBits(bytes.length,ver<=9?8:16);
-  bytes.forEach(function(b){ pushBits(b,8); });
-  var capacity=qrDataCodewords(ver)*8;
-  pushBits(0,Math.min(4,capacity-bits.length));
-  pushBits(0,(8-bits.length%8)%8);
-  for(var pad=0xEC;bits.length<capacity;pad^=0xEC^0x11)pushBits(pad,8);
-  var dataCw=[];
-  for(var i=0;i<bits.length;i+=8){
-    var byte=0;
-    for(var j=0;j<8;j++)byte=(byte<<1)|bits[i+j];
-    dataCw.push(byte);
-  }
-  /* split into blocks, compute ECC, interleave */
-  var numBlocks=QR_NUM_BLOCKS[ver], ecLen=QR_EC_PER_BLOCK[ver];
-  var rawCw=Math.floor(qrRawBits(ver)/8);
-  var numShort=numBlocks-rawCw%numBlocks;
-  var shortLen=Math.floor(rawCw/numBlocks);
-  var divisor=qrRsDivisor(ecLen);
-  var blocks=[], k=0;
-  for(var bi=0;bi<numBlocks;bi++){
-    var datLen=shortLen-ecLen+(bi>=numShort?1:0);
-    var dat=dataCw.slice(k,k+datLen); k+=datLen;
-    blocks.push({dat:dat,ecc:qrRsRemainder(dat,divisor)});
-  }
-  var resultBits=[];
-  function pushByte(b){ for(var i2=7;i2>=0;i2--)resultBits.push((b>>>i2)&1); }
-  var maxDat=Math.max.apply(null,blocks.map(function(b){return b.dat.length}));
-  for(var di=0;di<maxDat;di++)
-    blocks.forEach(function(b){ if(di<b.dat.length)pushByte(b.dat[di]); });
-  for(var ei=0;ei<ecLen;ei++)
-    blocks.forEach(function(b){ pushByte(b.ecc[ei]); });
-  /* draw function patterns */
-  var size=ver*4+17;
-  var modules=[], isFunc=[];
-  for(var y=0;y<size;y++){
-    modules.push(new Array(size).fill(0));
-    isFunc.push(new Array(size).fill(false));
-  }
-  function set(x,y,dark){
-    if(0<=x&&x<size&&0<=y&&y<size){
-      modules[y][x]=dark?1:0; isFunc[y][x]=true;
-    }
-  }
-  function getBit(x,i){ return ((x>>>i)&1)!==0; }
-  for(var ti=0;ti<size;ti++){
-    set(6,ti,ti%2===0); set(ti,6,ti%2===0);
-  }
-  function finder(cx,cy){
-    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
-      var dist=Math.max(Math.abs(dx),Math.abs(dy));
-      set(cx+dx,cy+dy,dist!==2&&dist!==4);
-    }
-  }
-  finder(3,3); finder(size-4,3); finder(3,size-4);
-  if(ver>=2){
-    var numAlign=Math.floor(ver/7)+2;
-    var step=ver===32?26:Math.floor((ver*4+numAlign*2+1)/(numAlign*2-2))*2;
-    var pos=[6];
-    for(var ai=0,pp=size-7;ai<numAlign-1;ai++,pp-=step)pos.splice(1,0,pp);
-    pos.forEach(function(ax){
-      pos.forEach(function(ay){
-        var corner=(ax===pos[0]&&ay===pos[0])||
-                   (ax===pos[0]&&ay===pos[pos.length-1])||
-                   (ax===pos[pos.length-1]&&ay===pos[0]);
-        if(corner)return;
-        for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
-          set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
-      });
-    });
-  }
-  function drawFormat(mask){
-    var data=(1<<3)|mask; /* level L format bits = 1 */
-    var rem=data;
-    for(var i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
-    var fbits=((data<<10)|rem)^0x5412;
-    for(var i2=0;i2<=5;i2++)set(8,i2,getBit(fbits,i2));
-    set(8,7,getBit(fbits,6));
-    set(8,8,getBit(fbits,7));
-    set(7,8,getBit(fbits,8));
-    for(var i3=9;i3<15;i3++)set(14-i3,8,getBit(fbits,i3));
-    for(var i4=0;i4<8;i4++)set(size-1-i4,8,getBit(fbits,i4));
-    for(var i5=8;i5<15;i5++)set(8,size-15+i5,getBit(fbits,i5));
-    set(8,size-8,true);
-  }
-  drawFormat(0);
-  if(ver>=7){
-    var vrem=ver;
-    for(var vi=0;vi<12;vi++)vrem=(vrem<<1)^((vrem>>>11)*0x1F25);
-    var vbits=(ver<<12)|vrem;
-    for(var vj=0;vj<18;vj++){
-      var bit=getBit(vbits,vj);
-      set(size-11+vj%3,Math.floor(vj/3),bit);
-      set(Math.floor(vj/3),size-11+vj%3,bit);
-    }
-  }
-  /* place data bits in zigzag, mask 0: flip when (x+y) even */
-  var bitIdx=0;
-  for(var right=size-1;right>=1;right-=2){
-    if(right===6)right=5;
-    for(var vert=0;vert<size;vert++){
-      for(var jj=0;jj<2;jj++){
-        var x=right-jj;
-        var upward=((right+1)&2)===0;
-        var yy=upward?size-1-vert:vert;
-        if(!isFunc[yy][x]){
-          var bit2=bitIdx<resultBits.length?resultBits[bitIdx]:0;
-          bitIdx++;
-          if((x+yy)%2===0)bit2^=1;
-          modules[yy][x]=bit2;
-        }
-      }
-    }
-  }
-  return {size:size,modules:modules,version:ver};
-}
-function openQr(){
-  var link=SITE_URL+"#w="+settingsCode();
-  var qr=qrEncode(link);
-  if(!qr){ toast(t("qrTooLong"),true); return; }
-  var canvas=$("qrCanvas"), quiet=4;
-  var scale=Math.max(2,Math.floor(288/(qr.size+quiet*2)));
-  canvas.width=canvas.height=(qr.size+quiet*2)*scale;
-  var ctx=canvas.getContext("2d");
-  ctx.fillStyle="#ffffff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle="#14092b";
-  for(var y=0;y<qr.size;y++)for(var x=0;x<qr.size;x++){
-    if(qr.modules[y][x])
-      ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
-  }
-  canvas.setAttribute("aria-label",t("qrTitle")+" — "+state.seed);
-  $("qrLink").textContent=link;
-  openModal("qrDialog",$("qrCloseBtn"));
-}
-$("qrBtn").addEventListener("click",openQr);
-$("qrCloseBtn").addEventListener("click",function(){ closeModal("qrDialog"); });
-$("qrDialog").addEventListener("click",function(e){
-  if(e.target===this)closeModal("qrDialog");
-});
-$("qrCopyBtn").addEventListener("click",function(){
-  copyText(shareLink(),t("toastLink"));
-});
-$("qrDownloadBtn").addEventListener("click",function(){
-  $("qrCanvas").toBlob(function(blob){
-    if(blob){ saveBlob(blob,"wallora-qr-"+slugify(state.seed)+".png"); toast(t("toastDownload")); }
-    else toast(t("toastDownloadFail"),true);
-  },"image/png");
-});
+
 
 
 /* ============================== Phase 7: modals, onboarding, what's new ============================== */
@@ -5469,7 +5192,7 @@ apply();
 
 /* ---- v2.8: Arabic accessible names for static controls ---- */
 (function(){
-var AR={"Wallpaper preview":"معاينة الخلفية","Generated wallpaper preview":"معاينة الخلفية المولّدة","Download format":"صيغة التنزيل","Supersampling":"تنعيم فائق","Share on WhatsApp":"مشاركة عبر واتساب","Share on X":"مشاركة عبر X","Share on Telegram":"مشاركة عبر تيليجرام","Wallpaper controls":"عناصر التحكم بالخلفية","Engine category":"فئة المحرّك","Style":"الأسلوب","Palette":"لوحة الألوان","Device category":"فئة الجهاز","Size":"المقاس","Layer pattern":"نقش الطبقة","Blend mode":"وضع المزج","Layer color":"لون الطبقة","Photo mode":"وضع الصورة","Font":"الخط","Weight":"وزن الخط","Alignment":"المحاذاة","Text position":"موضع النص","Duration":"المدة","Frames per second":"إطارات في الثانية","Seed":"البذرة","Gallery category":"فئة المعرض","Collection filter":"تصفية المجموعة","QR code":"رمز QR"};
+var AR={"Wallpaper preview":"معاينة الخلفية","Generated wallpaper preview":"معاينة الخلفية المولّدة","Download format":"صيغة التنزيل","Supersampling":"تنعيم فائق","Share on WhatsApp":"مشاركة عبر واتساب","Share on X":"مشاركة عبر X","Share on Telegram":"مشاركة عبر تيليجرام","Wallpaper controls":"عناصر التحكم بالخلفية","Engine category":"فئة المحرّك","Style":"الأسلوب","Palette":"لوحة الألوان","Device category":"فئة الجهاز","Size":"المقاس","Layer pattern":"نقش الطبقة","Blend mode":"وضع المزج","Layer color":"لون الطبقة","Photo mode":"وضع الصورة","Font":"الخط","Weight":"وزن الخط","Alignment":"المحاذاة","Text position":"موضع النص","Duration":"المدة","Frames per second":"إطارات في الثانية","Seed":"البذرة","Gallery category":"فئة المعرض","Collection filter":"تصفية المجموعة"};
 var els=[].filter.call(document.querySelectorAll("[aria-label]"),function(e){var v=e.getAttribute("aria-label");if(!AR[v])return false;e.dataset.enLabel=v;return true});
 function apply(){els.forEach(function(e){var en=e.dataset.enLabel;e.setAttribute("aria-label",lang==="ar"?AR[en]:en)})}
 new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});apply();
