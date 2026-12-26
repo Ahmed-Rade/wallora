@@ -1742,7 +1742,8 @@ function drawRidge(x,w,h,r,c){q2bg(x,w,h,"#0d0c18",c[0]);q2blob(x,w*(.3+r()*.4),
   x.beginPath();x.moveTo(0,h);for(var j=0;j<=60;j++)x.lineTo(w*j/60,y+Math.sin(p+j/60*f*3.14)*a);x.lineTo(w,h);
   x.fillStyle=c[1+i%2];x.fill();x.fillStyle="rgba(8,6,16,"+(.15+.6*i/n)+")";x.fill()}}
 function drawNebula(x,w,h,r,c){q2bg(x,w,h,"#04040a","#0a0814");x.save();x.globalCompositeOperation="screen";
-  var y0=h*(.55+r()*.12);for(var i=0;i<26;i++){var u=r();q2blob(x,w*u,y0+(u-.5)*h*.3+(r()-.5)*h*.14,w*(.14+r()*.3),c[i%4],.6+q2()*.35)}x.restore();
+  var y0=h*(.55+r()*.12);for(var i=0;i<26;i++){var u=r();q2blob(x,w*u,y0+(u-.5)*h*.3+(r()-.5)*h*.14,w*(.14+r()*.3),c[i%4],.45+q2()*.3)}x.restore();
+  for(var m=0;m<14;m++){var v=r();q2blob(x,w*v,y0+(v-.5)*h*.3+(r()-.5)*h*.1,w*(.05+r()*.12),"#04040a",.55)}
   for(var j=0;j<220;j++){var s=w/1200*(.6+r()*r()*3);x.fillStyle="rgba(255,255,255,"+(.2+r()*.6)+")";x.fillRect(r()*w,r()*h,s,s)}}
 [["silk","Silk Mesh","حرير متدرج",drawSilk,"abstract","Softness","النعومة"],
  ["ridge","Quiet Dunes","كثبان هادئة",drawRidge,"nature","Layers","الطبقات"],
@@ -1765,7 +1766,7 @@ function drawPaper(x,w,h,r,c){q2bg(x,w,h,mix(c[0],"#000000",.2),c[0]);var n=4+Ma
   for(var i=0;i<n;i++){wav(x,w,h,h*(.45+i*.52/n),h*.035,2+r()*4,r()*6);x.fillStyle=mix(c[1+i%3],c[0],.45-.35*i/n);x.fill()}x.restore()}
 function drawVein(x,w,h,r,c){q2bg(x,w,h,"#0a0a0d",mix(c[0],"#141418",.5));for(var i=0;i<14;i++)q2blob(x,r()*w,r()*h,w*(.2+r()*.3),c[1],.1);
   var n=3+Math.round(q2()*4);x.lineCap="round";for(var v=0;v<n;v++){var X=-w*.05,Y=h*(.4+r()*.65),d=-.5+r()*.5;for(var k=0;k<70&&X<w*1.05;k++){var nx=X+Math.cos(d)*w*.025,ny=Y+Math.sin(d)*w*.025;
-  x.strokeStyle=c[3];x.globalAlpha=(Y<h*.35?.25:.9);x.lineWidth=w*(.001+r()*.005);x.beginPath();x.moveTo(X,Y);x.lineTo(nx,ny);x.stroke();if(r()<.08){x.lineWidth=w*.001;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w*.1*r(),Y+w*(r()-.5)*.2);x.stroke()}X=nx;Y=ny;d+=(r()-.5)*.7;d*=.9}}x.globalAlpha=1}
+  var a=Y<h*.35?.3:1,lw=w*(.004+r()*.008);x.strokeStyle=c[3];x.beginPath();x.moveTo(X,Y);x.lineTo(nx,ny);x.globalAlpha=a*.12;x.lineWidth=lw*5;x.stroke();x.globalAlpha=a*.95;x.lineWidth=lw;x.stroke();if(r()<.08){x.lineWidth=w*.001;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w*.1*r(),Y+w*(r()-.5)*.2);x.stroke()}X=nx;Y=ny;d+=(r()-.5)*.7;d*=.9}}x.globalAlpha=1}
 function drawOcean(x,w,h,r,c){q2bg(x,w,h,"#03070f",mix(c[1],"#020409",.55));for(var i=0;i<6;i++){wav(x,w,h,h*(.48+i*.09),h*.022,3+r()*4,r()*6);x.fillStyle=mix(c[1+i%2],"#02050b",.3+i*.11);x.globalAlpha=.8;x.fill()}
   x.globalAlpha=1;x.strokeStyle=c[3];var n=Math.round(10+q2()*50);for(var j=0;j<n;j++){x.globalAlpha=.15+r()*.45;x.lineWidth=w/600;x.beginPath();x.arc(r()*w,h*(.45+r()*.55),w*(.003+r()*r()*.018),0,7);x.stroke()}x.globalAlpha=1}
 /* calmer Bauhaus: dark ground, a few large forms below the clock */
@@ -3546,6 +3547,7 @@ function buildKeys(){
   });
 }
 function applyLang(){
+  [["shareWa","WhatsApp"],["shareX","X"],["shareTg","Telegram"]].forEach(function(s){var el=$(s[0]);if(el)el.setAttribute("aria-label",(lang==="ar"?"مشاركة عبر ":"Share on ")+s[1]);});
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
   $("brand").textContent=t("brand");
@@ -3574,7 +3576,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.6.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.7.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4123,7 +4125,12 @@ function loadImageFile(file,cb){
   if(file.type&&file.type.indexOf("image/")!==0){ toast(t("toastBadCode"),true); return; }
   var url=URL.createObjectURL(file);
   var img=new Image();
-  img.onload=function(){ cb(img,file.name,url); };
+  img.onload=function(){
+    var k=4096/Math.max(img.naturalWidth,img.naturalHeight), out=img;
+    if(k<1){ out=document.createElement("canvas"); out.width=Math.round(img.naturalWidth*k); out.height=Math.round(img.naturalHeight*k);
+      out.getContext("2d").drawImage(img,0,0,out.width,out.height); out.naturalWidth=out.width; out.naturalHeight=out.height; }
+    cb(out,file.name,url);
+  };
   img.onerror=function(){ URL.revokeObjectURL(url); toast(t("toastBadCode")); };
   img.src=url;
 }
@@ -4409,7 +4416,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.6.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.7.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5429,7 +5436,7 @@ document.addEventListener("click",function(e){var x=e.target.closest("button");
   if(x&&x.id!=="rollBtn"&&window.WalloraBridge&&window.WalloraBridge.haptic)window.WalloraBridge.haptic()},true);
 })();
 
-/* ---- v2.6.0: no keyboard-shortcut UI on touch devices or in the app ---- */
+/* ---- v2.7.0: no keyboard-shortcut UI on touch devices or in the app ---- */
 (function(){
 var touch=window.matchMedia("(pointer: coarse)"),open=openShortcuts;
 function none(){return !!window.WalloraBridge||touch.matches}
