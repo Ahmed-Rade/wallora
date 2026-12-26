@@ -79,6 +79,7 @@ var SIZES = [
   {id:"galaxys24ultra",cat:"phones",en:"Galaxy S24 Ultra",ar:"Galaxy S24 Ultra",w:1440,h:3120,ratio:"19.5:9",icon:ICON_PHONE},
   {id:"pixel9",cat:"phones",en:"Pixel 9",ar:"Pixel 9",w:1080,h:2424,ratio:"20.2:9",icon:ICON_PHONE},
   {id:"pixel9pro",cat:"phones",en:"Pixel 9 Pro",ar:"Pixel 9 Pro",w:1280,h:2856,ratio:"20:9",icon:ICON_PHONE},
+  {id:"honorx9d",cat:"phones",en:"Honor X9d",ar:"Honor X9d",w:1200,h:2640,ratio:"19.8:9",icon:ICON_PHONE},
   {id:"phone",cat:"phones",en:"Generic Android",ar:"أندرويد عام",w:1440,h:2560,ratio:"9:16",icon:ICON_PHONE},
   {id:"ipad",cat:"tablets",en:"iPad",ar:"iPad",w:1640,h:2360,ratio:"~3:4",icon:ICON_TABLET},
   {id:"ipadpro",cat:"tablets",en:"iPad Pro 13\u2033",ar:"iPad Pro 13\u2033",w:2064,h:2752,ratio:"3:4",icon:ICON_TABLET},
@@ -140,10 +141,10 @@ var PRESETS = [
 ];
 var I18N = {
   en:{brand:"Wallora", headline:'Make a wallpaper that\'s <em>actually yours.</em>',
-      subtitle:"Sixteen generative engines, a daily wallpaper, a community gallery to remix, overlay layers, a text studio, gradient mesh, animated previews, batch variations, a palette library, photo duotone and a device library with ZIP export packs — one seed, endless wallpapers. Share by link or QR, download at full resolution, all in your browser.",
+      subtitle:"Tap Surprise me, then download at your screen size.",
       seed:"Seed", randomize:"Randomize", surprise:"Surprise me", download:"Download", copySettings:"Copy settings",
       copyLink:"Copy design link", copyImage:"Copy image", favorite:"Favorite", undo:"Undo", format:"Format",
-      presets:"Curated presets", style:"Style", palette:"Palette", tune:"Tune it", size:"Size", seedGroup:"Seed",
+      customize:"Customize", presets:"Curated presets", style:"Style", palette:"Palette", tune:"Tune it", size:"Size", seedGroup:"Seed",
       width:"Width (px)", height:"Height (px)", applyDims:"Apply custom size", applySeed:"Apply seed", copySeed:"Copy seed",
       textOverlay:"Text overlay", textPlaceholder:"Optional caption — e.g. your name or a motto",
       posTop:"Top", posCenter:"Center", posBottom:"Bottom",
@@ -285,14 +286,14 @@ var I18N = {
       toastDownloadFail:"Download hit a snag — try a smaller size or another format",
       toastCopyFail:"Copy didn't work here — your browser blocked it, try again or copy manually",
       galleryEmpty:"No showcase design in this category yet — try another filter.",
-      keys:[["Space / R","New seed"],["S","Surprise me"],["D","Download"],["F","Favorite / unfavorite"],
+      keys:[["P","Roll colors"],["Space / R","New seed"],["S","Surprise me"],["D","Download"],["F","Favorite / unfavorite"],
             ["C","Copy share link"],["U or Ctrl+Z","Undo"],["Ctrl+Shift+Z","Redo"],["L","Switch language"],["T","Toggle theme"],
             ["A","Animate / pause"],["B","New batch of 9"],["G","Safe-area guides"],["?","This shortcuts panel"],["Esc","Close panel"]]},
   ar:{brand:"والورا", headline:'اصنع خلفية <em>تشبهك فعلًا.</em>',
-      subtitle:"ستة عشر محركًا توليديًا وخلفية يومية ومعرض مجتمع تعيد مزج تصاميمه وطبقات فوقية واستوديو نص وشبكة تدرّج ومعاينة متحركة ودفعات تنويعات ومكتبة ألوان وصور ثنائية اللون — بذرة واحدة وخلفيات لا تنتهي. شارك برابط أو رمز QR وحمّل بدقة كاملة، كل ذلك داخل متصفحك.",
+      subtitle:"اضغط «فاجئني» ثم حمّل بمقاس شاشتك.",
       seed:"البذرة", randomize:"عشوائي", surprise:"فاجئني", download:"تحميل", copySettings:"نسخ الإعدادات",
       copyLink:"نسخ رابط التصميم", copyImage:"نسخ الصورة", favorite:"مفضّلة", undo:"تراجع", format:"الصيغة",
-      presets:"تصاميم جاهزة", style:"الأسلوب", palette:"لوحة الألوان", tune:"اضبطها", size:"المقاس", seedGroup:"البذرة",
+      customize:"تخصيص", presets:"تصاميم جاهزة", style:"الأسلوب", palette:"لوحة الألوان", tune:"اضبطها", size:"المقاس", seedGroup:"البذرة",
       width:"العرض (بكسل)", height:"الارتفاع (بكسل)", applyDims:"تطبيق المقاس المخصّص", applySeed:"تطبيق البذرة", copySeed:"نسخ البذرة",
       textOverlay:"نص فوق الخلفية", textPlaceholder:"نص اختياري — اسمك أو شعارك مثلًا",
       posTop:"أعلى", posCenter:"وسط", posBottom:"أسفل",
@@ -434,7 +435,7 @@ var I18N = {
       toastDownloadFail:"تعثّر التحميل — جرّب مقاسًا أصغر أو صيغة أخرى",
       toastCopyFail:"لم يعمل النسخ هنا — متصفحك منعه، حاول مجددًا أو انسخ يدويًا",
       galleryEmpty:"لا تصميم في هذه الفئة بعد — جرّب مرشّحًا آخر.",
-      keys:[["Space / R","بذرة جديدة"],["S","فاجئني"],["D","تحميل"],["F","مفضّلة / إلغاء"],
+      keys:[["P","ألوان جديدة"],["Space / R","بذرة جديدة"],["S","فاجئني"],["D","تحميل"],["F","مفضّلة / إلغاء"],
             ["C","نسخ رابط المشاركة"],["U أو Ctrl+Z","تراجع"],["Ctrl+Shift+Z","إعادة"],["L","تبديل اللغة"],["T","تبديل المظهر"],
             ["A","حركة / إيقاف"],["B","دفعة جديدة من 9"],["G","مناطق الأمان"],["?","لوحة الاختصارات هذه"],["Esc","إغلاق اللوحة"]]}
 };
@@ -445,7 +446,7 @@ var state = {
   style:"vice", palette:"vice",
   custom:["#1a0533","#ff2e88","#ff7a18","#ffd166"],
   seed:"LEONIDA-4821",
-  complexity:65, glow:60, grain:16, vignette:34,
+  complexity:60, glow:65, grain:9, vignette:34,
   size:"phone", customW:1600, customH:1200,
   format:"png", text:"", textPos:"bottom",
   photoOn:false, photoMode:"duotone", photoBlur:0, photoTint:55,
@@ -513,9 +514,17 @@ function setBusy(el,on){
    viewport. At init this defers the 12 gallery + 9 batch renders (and any
    off-screen preset/engine thumbs) instead of painting ~45 canvases up front. */
 var lazyObserver=null;
+
+/* ---- v2.3 smoothness ---- */
+var lastScrollAt=0,thumbQ=[],thumbBusy=false;
+document.addEventListener("scroll",function(){lastScrollAt=Date.now()},{passive:true,capture:true});
+/* one thumbnail per task, and none while a scroll is in progress */
+function pumpThumbs(){if(thumbBusy||!thumbQ.length)return;thumbBusy=true;
+  setTimeout(function(){thumbBusy=false;if(Date.now()-lastScrollAt>150)thumbQ.shift()();pumpThumbs()},Date.now()-lastScrollAt>150?16:160)}
 function lazyRender(el,draw){
   el.classList.add("lazy-thumb");
-  function run(){
+  function run(){ thumbQ.push(paint); pumpThumbs(); }
+  function paint(){
     try{ draw(); }catch(e){ /* a failed thumb must never break the grid */ }
     el.classList.add("thumb-ready");
   }
@@ -1722,6 +1731,25 @@ var ENGINES={vice:drawVice,aurora:drawAurora,islamic:drawIslamic,waves:drawWaves
              particles:drawParticles,topo:drawTopo,synthcity:drawSynthCity,marble:drawMarble,
              bauhaus:drawBauhaus,fractal:drawFractal,borealis:drawBorealis,calligraphy:drawCalligraphy};
 
+/* ---- v2.2 engines: calm top third by construction ---- */
+function q2(){var v=state.engineParams[state.style];return (v&&v[0]!=null?v[0]:50)/100}
+function q2bg(x,w,h,a,b){var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)}
+function q2blob(x,X,Y,r,col,a){var g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,col);g.addColorStop(1,"transparent");x.save();x.globalAlpha=a;x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2);x.restore()}
+function drawSilk(x,w,h,r,c){var m=Math.max(w,h),k=q2();q2bg(x,w,h,"#0b0a12",c[0]);x.fillStyle="rgba(8,7,16,.3)";x.fillRect(0,0,w,h);
+  for(var i=0;i<4;i++)q2blob(x,w*r(),h*(.45+r()*.55),m*(.25+k*.3),c[i],.8)}
+function drawRidge(x,w,h,r,c){q2bg(x,w,h,"#0d0c18",c[0]);q2blob(x,w*(.3+r()*.4),h*.47,w*.5,c[3],.7);
+  var n=3+Math.round(q2()*3);for(var i=0;i<n;i++){var y=h*(.52+i*.42/n),a=h*.05,p=r()*6,f=1+r();
+  x.beginPath();x.moveTo(0,h);for(var j=0;j<=60;j++)x.lineTo(w*j/60,y+Math.sin(p+j/60*f*3.14)*a);x.lineTo(w,h);
+  x.fillStyle=c[1+i%2];x.fill();x.fillStyle="rgba(8,6,16,"+(.15+.6*i/n)+")";x.fill()}}
+function drawNebula(x,w,h,r,c){q2bg(x,w,h,"#04040a","#0a0814");x.save();x.globalCompositeOperation="screen";
+  var y0=h*(.55+r()*.12);for(var i=0;i<26;i++){var u=r();q2blob(x,w*u,y0+(u-.5)*h*.3+(r()-.5)*h*.14,w*(.14+r()*.3),c[i%4],.36+q2()*.3)}x.restore();
+  for(var j=0;j<220;j++){var s=w/1200*(.6+r()*r()*3);x.fillStyle="rgba(255,255,255,"+(.2+r()*.6)+")";x.fillRect(r()*w,r()*h,s,s)}}
+[["silk","Silk Mesh","حرير متدرج",drawSilk,"abstract","Softness","النعومة"],
+ ["ridge","Quiet Dunes","كثبان هادئة",drawRidge,"nature","Layers","الطبقات"],
+ ["nebula","Deep Nebula","سديم عميق",drawNebula,"nature","Density","الكثافة"]].forEach(function(e){
+  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة"});
+  STYLE_CATS[e[0]]=e[4];ENGINE_PARAMS[e[0]]=[{en:e[5],ar:e[6]}];});
+
 /* ============================== overlays + render ============================== */
 var grainCanvas=null;
 function makeGrain(){
@@ -1959,6 +1987,8 @@ function render(ctx,w,h){
     renderBase(ctx,w,h,c);
   }
   if(animActive)drawAnimOverlay(ctx,w,h,c,animT);
+  var calm={aurora:.4,islamic:.42,waves:.2,geometric:.4,facets:.45,particles:.3,topo:.3,marble:.45,bauhaus:.18,borealis:.35,calligraphy:.4,bloom:.15}[state.style];
+  if(calm&&!state.photoOn&&!(state.mesh&&state.mesh.on)){var tg=ctx.createLinearGradient(0,0,0,h*.45);tg.addColorStop(0,"rgba(8,6,18,"+calm+")");tg.addColorStop(.6,"rgba(8,6,18,"+calm*.7+")");tg.addColorStop(1,"rgba(8,6,18,0)");ctx.fillStyle=tg;ctx.fillRect(0,0,w,h*.45);}
   drawLayer(ctx,w,h,c);
   if(state.grain>0){
     if(!grainCanvas)makeGrain();
@@ -1979,21 +2009,27 @@ function render(ctx,w,h){
   drawTextOverlay(ctx,w,h,c);
 }
 var previewQueued=false, hashTimer=null;
+var previewCost=0,sliding=false;
+/* draft resolution while a slider is held, full preview on release */
+document.addEventListener("input",function(e){if(e.target.type==="range")sliding=true},true);
+["change","pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(sliding){sliding=false;renderPreview()}},true)});
 function renderPreview(){
   if(animating){ updateMeta(); scheduleHash(); return; }
   if(previewQueued)return;
   previewQueued=true;
-  requestAnimationFrame(function(){
+  setTimeout(function(){requestAnimationFrame(function(){
+    var t0=performance.now();
     previewQueued=false;
     var size=sizeObj(state.size);
-    var cap=window.innerWidth<640?820:1050;
+    var cap=sliding?440:(window.innerWidth<640?820:1050);
     var scale=Math.min(1,cap/Math.max(size.w,size.h));
     var canvas=$("preview");
     canvas.width=Math.round(size.w*scale);
     canvas.height=Math.round(size.h*scale);
     render(canvas.getContext("2d"),canvas.width,canvas.height);
     updateMeta();
-  });
+    previewCost=performance.now()-t0;
+  })},previewCost>40?80:0);
   scheduleHash();
 }
 function scheduleHash(){
@@ -2822,6 +2858,7 @@ function snapshotThumb(){
 }
 function pushHistory(){
   requestAnimationFrame(function(){
+    if(previewQueued){ pushHistory(); return; }
     var code=settingsCode();
     if(rollHistory.length&&rollHistory[0].code===code)return;
     rollHistory.unshift({state:clone(state),code:code,thumb:snapshotThumb(),at:Date.now()});
@@ -3119,6 +3156,11 @@ function pickWeighted(pairs,excludeId){
 }
 function rollRange(range){ return Math.round(range[0]+Math.random()*(range[1]-range[0])); }
 function pickOne(list){ return list[Math.floor(Math.random()*list.length)]; }
+;[["silk","Silk Calm","حرير هادئ"],["ridge","Dune Hush","سكون الكثبان"],["nebula","Nebula Night","ليل السديم"]].forEach(function(e,i){
+  ENGINE_BUSY[e[0]]=1;
+  SURPRISE_ARCHETYPES.push({id:"q2-"+e[0],en:e[1],ar:e[2],w:9,eng:[[e[0],1]],pal:[[["violet",2],["ocean",2]],[["desert",2],["sakura",1]],[["violet",2],["aurora",1]]][i],
+  cx:[35,60],glow:[35,55],grain:[6,12],vig:[24,34],prm:[[35,75]],lp:0,lay:["dots"],lop:[10,14],lsc:[40,60],lbl:["overlay"],lci:[2],mp:0,seed:["CALM","HUSH","DRIFT"]});
+});
 function surprise(showToast){
   pushUndo("actSurprise");
   /* Weighted archetype, never the same one twice in a row. */
@@ -3127,7 +3169,7 @@ function surprise(showToast){
   var arch=SURPRISE_ARCHETYPES.filter(function(a){return a.id===archId})[0];
   /* ~10% wild card: this archetype's composition, another's palette.
      Guardrails (ranges, layer rules, busyness cap) still apply. */
-  var wild=Math.random()<.1, palArch=arch;
+  var wild=false, palArch=arch;
   if(wild){
     var otherId=pickWeighted(
       SURPRISE_ARCHETYPES.map(function(a){return [a.id,a.w]}),arch.id);
@@ -3143,8 +3185,8 @@ function surprise(showToast){
   state.seed=pickOne(arch.seed)+"-"+Math.floor(1000+Math.random()*9000);
   state.complexity=rollRange(arch.cx);
   state.glow=rollRange(arch.glow);
-  state.grain=rollRange(arch.grain);
-  state.vignette=rollRange(arch.vig);
+  state.grain=Math.round(rollRange(arch.grain)*.65);
+  state.vignette=Math.max(24,rollRange(arch.vig));
   ensureState();
   state.engineParams[state.style]=(ENGINE_PARAMS[state.style]||[])
     .map(function(_,i){ return rollRange(arch.prm[i]||[35,80]); });
@@ -3154,7 +3196,7 @@ function surprise(showToast){
   /* Gradient mesh is its own composition (it replaces the engine base),
      so it only appears where the recipe calls for it, colored from the
      palette so it harmonizes instead of clashing. */
-  if(Math.random()<arch.mp){
+  if(Math.random()<arch.mp*.5){
     state.mesh.on=true;
     state.mesh.points=[0,1,2,3].map(function(i){
       return {x:.14+Math.random()*.72,y:.14+Math.random()*.72,
@@ -3166,9 +3208,9 @@ function surprise(showToast){
   /* Layer correlated with busyness: busy engine + high complexity gets a
      rarer, subtler layer; calm compositions can carry a bolder one. */
   var busy=(ENGINE_BUSY[state.style]||2)+(state.complexity>70?1:0);
-  var lp=arch.lp, lopHi=arch.lop[1];
+  var lp=arch.lp*.4, lopHi=Math.min(arch.lop[1],24);
   if(busy>=4){ lp*=.45; lopHi=Math.min(lopHi,22); }
-  else if(busy<=1){ lp=Math.min(.75,lp*1.25); }
+  else if(busy<=1){ lp=Math.min(.3,lp*1.25); }
   if(Math.random()<lp){
     state.layer.on=true;
     state.layer.type=pickOne(arch.lay);
@@ -3355,7 +3397,7 @@ function makeZip(files){ /* files: [{name, data:Uint8Array}] -> Blob */
 }
 function canvasBlob(canvas,mime){
   return new Promise(function(resolve){
-    canvas.toBlob(function(blob){resolve(blob)},mime,.92);
+    canvas.toBlob(function(blob){resolve(blob)},mime,.95);
   });
 }
 function mimeFor(fmt){return fmt==="jpg"?"image/jpeg":(fmt==="webp"?"image/webp":"image/png");}
@@ -3499,7 +3541,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.0.3 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.4.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -3515,7 +3557,11 @@ function applyLang(){
 
 /* ============================== wiring ============================== */
 $("randomBtn").addEventListener("click",randomize);
-$("surpriseBtn").addEventListener("click",surprise);
+var lastTap=0;
+$("surpriseBtn").addEventListener("click",function(){
+  if(Date.now()-lastTap<450)return;
+  lastTap=Date.now(); surprise();
+});
 $("downloadBtn").addEventListener("click",download);
 $("sizeSearch").addEventListener("input",debounce(function(){
   sizeQuery=this.value; buildSizes();
@@ -4330,7 +4376,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.0.3", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.4.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5221,13 +5267,131 @@ document.querySelectorAll("label.btn[for]").forEach(function(label){
     }catch(e){ restored=false; }
   }
   if(restored)remixSource={name:"",style:state.style,seed:state.seed};
+  if(!restored){
+    var d=window.devicePixelRatio||1, a=Math.round(screen.width*d), b=Math.round(screen.height*d);
+    if(window.matchMedia("(pointer:coarse)").matches){
+      var w=Math.min(a,b), hh=Math.max(a,b);
+      var hit=SIZES.filter(function(s){return s.cat==="phones"&&s.w===w&&s.h===hh})[0];
+      a=w; b=hh; if(hit)state.size=hit.id;
+      else{state.size="custom";state.customW=a;state.customH=b;}
+    }else{state.size="custom";state.customW=a;state.customH=b;}
+  }
   applyLang();
-  generateBatch(false);
   startClock();
   if(document.fonts&&document.fonts.ready)
     document.fonts.ready.then(function(){ renderPreview(); });
-  if(!saved){ onboardVisible=true; updateOnboarding(); }
-  else if(seenVersion!=="2.0.0")openWhatsNew();
   if(restored)toast(t("toastRestored"));
   else if(!rollHistory.length)pushHistory();
+})();
+
+/* ---- v2.3 Roll colors: palette only; seed, engine and layout untouched ---- */
+I18N.en.roll="Roll colors";I18N.ar.roll="ألوان جديدة";I18N.en.actRoll="Roll colors";I18N.ar.actRoll="تغيير الألوان";
+var rollRecent=[];
+function hsl(x){var n=parseInt(x.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2,h=0;
+  if(d)h=60*(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4);return[h,d?d/(1-Math.abs(2*l-1)):0,l]}
+function hex(h,s,l){function f(n){var k=(n+h/30)%12,v=l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1));return("0"+Math.round(v*255).toString(16)).slice(-2)}return"#"+f(0)+f(8)+f(4)}
+function rollPool(){var out=[];PALETTES.forEach(function(p){
+  [0,30,-30,60,-60,150,180,210].forEach(function(turn){
+    var muddy=false,col=p.colors.slice(0,4).map(function(x,i){var v=hsl(x),h=(v[0]+turn+360)%360;
+      if(turn&&i&&v[1]>.3&&h>45&&h<105&&v[2]<.6)muddy=true;
+      return turn?hex(h,v[1],i?v[2]:Math.min(v[2],.1)):x});
+    if(!muddy&&hsl(col[0])[2]<=.2)out.push({id:turn?"custom":p.id,key:p.id+turn,c:col});
+  })});return out}
+function rollColors(){
+  var cur=colors(),a=hsl(cur[1]);
+  var pool=rollPool().filter(function(q){var b=hsl(q.c[1]),d=Math.abs(a[0]-b[0]);return rollRecent.indexOf(q.key)<0&&Math.min(d,360-d)>25});
+  if(!pool.length)return;
+  var q=pickOne(pool);rollRecent=[q.key].concat(rollRecent).slice(0,8);
+  var cv=$("preview"),old=null;
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var prev=$("rollFade");if(prev)prev.remove();
+    old=document.createElement("canvas");old.id="rollFade";old.width=cv.width;old.height=cv.height;old.getContext("2d").drawImage(cv,0,0);
+    old.style.cssText="position:absolute;pointer-events:none;transition:opacity .3s;left:"+cv.offsetLeft+"px;top:"+cv.offsetTop+"px;width:"+cv.offsetWidth+"px;height:"+cv.offsetHeight+"px;border-radius:"+getComputedStyle(cv).borderRadius;
+    cv.parentNode.insertBefore(old,cv.nextSibling);
+  }
+  pushUndo("actRoll");
+  state.palette=q.id;state.custom=q.c.slice();
+  if(state.mesh&&state.mesh.points)state.mesh.points.forEach(function(p,i){p.color=q.c[(i+1)%4]});
+  syncAll();pushHistory();clearRemix();markBatchStale();
+  if(old)setTimeout(function(){old.style.opacity=0;setTimeout(function(){old.remove()},350)},60);
+  if(window.WalloraBridge&&window.WalloraBridge.haptic)window.WalloraBridge.haptic();
+}
+$("rollBtn").querySelector("span").textContent=t("roll");
+$("rollBtn").addEventListener("click",rollColors);
+document.addEventListener("keydown",function(e){
+  if((e.key==="p"||e.key==="P")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!document.querySelector("dialog[open]"))rollColors();
+});
+
+/* ---- v2.2 Set wallpaper ---- */
+(function(){
+var T={en:{btn:"Set wallpaper",save:"Save image",share:"Share / Set via…",close:"Close",home:"Home",lock:"Lock",both:"Both",fail:"Couldn’t do that. Try Save image.",
+ android:"1. Save the image.\n2. Open it in Gallery or Photos.\n3. Tap ⋮, then Set as wallpaper (names vary by phone).",
+ ios:"1. Tap Share, then Save Image.\n2. In Photos, open it and tap Share.\n3. Choose Use as Wallpaper.",
+ mac:"Save, then right-click the file in Finder and choose Set Desktop Picture.",win:"Save, then right-click the file and choose Set as desktop background.",other:"Save, then choose the image in your system’s wallpaper settings."},
+ar:{btn:"تعيين كخلفية",save:"حفظ الصورة",share:"مشاركة / تعيين عبر…",close:"إغلاق",home:"الرئيسية",lock:"القفل",both:"كلاهما",fail:"تعذّر ذلك. جرّب حفظ الصورة.",
+ android:"١. احفظ الصورة.\n٢. افتحها في المعرض أو الصور.\n٣. اضغط ⋮ ثم «تعيين كخلفية» (تختلف التسمية حسب الهاتف).",
+ ios:"١. اضغط مشاركة ثم «حفظ الصورة».\n٢. افتحها في تطبيق الصور واضغط مشاركة.\n٣. اختر «استخدام كخلفية».",
+ mac:"احفظ الملف ثم انقر عليه بالزر الأيمن في Finder واختر تعيينه كصورة لسطح المكتب.",win:"احفظ الملف ثم انقر عليه بالزر الأيمن واختر تعيينه كخلفية لسطح المكتب.",other:"احفظ الصورة ثم اخترها من إعدادات الخلفية في جهازك."}};
+var dl=$("downloadBtn"),b=document.createElement("button");b.type="button";b.className="btn primary";b.id="setWallBtn";
+dl.parentNode.insertBefore(b,dl);dl.classList.remove("primary");
+function label(){b.textContent=T[lang].btn}
+label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+var d=document.createElement("dialog");d.id="wallSheet";document.body.appendChild(d);
+function os(){var u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"win":"other"}
+function add(txt,fn){var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=txt;x.onclick=fn;d.appendChild(x);return x}
+b.onclick=function(){
+  var L=T[lang],size=sizeObj(state.size),cv;
+  try{cv=renderFullCanvas()}catch(e){toast(L.fail,true);return}
+  var br=window.WalloraBridge&&typeof window.WalloraBridge.setWallpaper==="function";
+  d.innerHTML="";d.dir=lang==="ar"?"rtl":"ltr";
+  var h=document.createElement("h2");h.textContent=L.btn;d.appendChild(h);
+  if(br){["home","lock","both"].forEach(function(k){add(L[k],function(){var me=this;me.disabled=true;me.classList.add("working");setTimeout(function(){try{window.WalloraBridge.setWallpaper(cv.toDataURL("image/png"),k);d.close()}catch(e){me.disabled=false;toast(L.fail,true)}},50)})})}
+  else{var p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent=L[os()];d.appendChild(p);
+    var name=fileNameFor(state,size,"png");
+    cv.toBlob(function(blob){if(!blob){toast(L.fail,true);return}
+      saveBlob(blob,name);
+      add(L.save,function(){saveBlob(blob,name)});
+      var f=window.File&&new File([blob],name,{type:"image/png"});
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]}))add(L.share,function(){navigator.share({files:[f]}).catch(function(e){if(e.name!=="AbortError")toast(L.fail,true)})});
+      add(L.close,function(){d.close()});
+    },"image/png")}
+  if(br)add(L.close,function(){d.close()});
+  d.showModal();
+};
+})();
+
+/* ---- Android shell (bundled copy only) ---- */
+(function(){
+var N=window.WalloraBridge;if(!N)return;
+var M={en:{set:"Wallpaper set",saved:"Saved to gallery",permission:"Allow storage access, then tap again",error:"That didn’t work",save:"Save to gallery",share:"Share",file:"Not available in the app"},
+ar:{set:"تم تعيين الخلفية",saved:"حُفظت في المعرض",permission:"اسمح بالوصول للتخزين ثم أعد المحاولة",error:"لم تنجح العملية",save:"حفظ في المعرض",share:"مشاركة",file:"غير متاح في التطبيق"}};
+window.WalloraBridgeResult=function(ok,msg){if(msg==="shared")return;toast(M[lang][msg]||M[lang].error,!ok);if(ok)N.haptic()};
+window.saveBlob=saveBlob=function(blob,name){if(!/^image\//.test(blob.type)){toast(M[lang].file,true);return}
+  var r=new FileReader();r.onload=function(){N.saveToGallery(r.result,name)};r.readAsDataURL(blob)};
+var b=$("setWallBtn"),open=b.onclick;
+b.onclick=function(){open.call(b);var d=$("wallSheet"),png=function(){return renderFullCanvas().toDataURL("image/png")};
+  [["save",function(){N.saveToGallery(png(),fileNameFor(state,sizeObj(state.size),"png"))}],["share",function(){N.shareImage(png())}]].forEach(function(a){
+    var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=M[lang][a[0]];x.onclick=a[1];d.insertBefore(x,d.lastChild)})};
+function theme(){N.setTheme(document.documentElement.getAttribute("data-theme")!=="light")}
+new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});theme();
+})();
+
+/* ---- v2.3 tap feedback + Surprise crossfade ---- */
+(function(){
+if(window.WalloraBridge||matchMedia("(pointer: coarse)").matches)document.documentElement.classList.add("lite");
+var run=surprise,pending=false;
+surprise=function(show){
+  if(pending)return;pending=true;
+  var btn=$("surpriseBtn"),cv=$("preview"),old=null;btn.classList.add("working");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    old=document.createElement("canvas");old.width=cv.width;old.height=cv.height;old.getContext("2d").drawImage(cv,0,0);
+    old.style.cssText="position:absolute;pointer-events:none;transition:opacity .22s;left:"+cv.offsetLeft+"px;top:"+cv.offsetTop+"px;width:"+cv.offsetWidth+"px;height:"+cv.offsetHeight+"px;border-radius:"+getComputedStyle(cv).borderRadius;
+    cv.parentNode.insertBefore(old,cv.nextSibling)}
+  setTimeout(function(){
+    try{run(show)}finally{pending=false;btn.classList.remove("working");
+      if(old)setTimeout(function(){old.style.opacity=0;setTimeout(function(){old.remove()},260)},60)}
+  },40);
+};
+document.addEventListener("click",function(e){var x=e.target.closest("button");
+  if(x&&x.id!=="rollBtn"&&window.WalloraBridge&&window.WalloraBridge.haptic)window.WalloraBridge.haptic()},true);
 })();
