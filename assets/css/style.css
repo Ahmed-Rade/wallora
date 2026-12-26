@@ -532,3 +532,5 @@ html.lite *,html.lite ::backdrop{backdrop-filter:none!important;-webkit-backdrop
 @keyframes q-up{from{transform:translateY(24px);opacity:0}}
 @keyframes q-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#wallSheet[open],.adv[open]>*,.lazy-thumb.thumb-ready{animation:none}.btn:active,.pick:active{transform:none}}
+
+html.no-keys #shortcutsBtn,html.no-keys #shortcutHint,html.no-keys #shortcutsDialog{display:none!important}
