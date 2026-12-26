@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.5.0 — 2026-12-26
+- Six new engines; Bauhaus redesigned; stronger Deep Nebula.
+- System fonts on web and app. Lighter preview for heavy engines.
+- Android 1.3: themed icon, safer icon margin, blocked-wallpaper message.
+
 ## v2.4.0 — 2026-12-26
 - One source for web and Android; build.sh syncs web assets.
 - No blur on touch devices, queued thumbnails, lighter slider preview, press feedback, transitions.
