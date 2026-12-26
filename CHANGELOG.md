@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.0 — 2026-12-26
+- Large photos are downscaled to 4096px.
+- Stronger Gold Vein; dust lanes in Deep Nebula.
+- Larger touch targets; Arabic share labels. Android 1.6; cache v18.
+
 ## v2.6.0 — 2026-12-26
 - Engine search shows the real engine count (EN/AR).
 - Text overlay: three system fonts (Serif, Sans, Mono).
