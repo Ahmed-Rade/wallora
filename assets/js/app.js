@@ -2080,6 +2080,8 @@ function updateMeta(){
   var c=colors();
   document.documentElement.style.setProperty("--a1",c[1]);
   document.documentElement.style.setProperty("--a2",c[2]);
+  document.documentElement.style.setProperty("--b1",readableOnWhite(c[1]));
+  document.documentElement.style.setProperty("--b2",readableOnWhite(c[2]));
   var fav=isFavorite();
   $("favBtn").classList.toggle("fav-on",fav);
   $("favBtn").setAttribute("aria-pressed",String(fav));
@@ -2189,6 +2191,14 @@ function applyCode(code){
   }
   syncAll(); pushHistory();
   return true;
+}
+
+/* Darken an accent until white text on it reaches WCAG AA (4.5:1). */
+function readableOnWhite(x){
+  var n=parseInt(x.slice(1),16),c=[n>>16,n>>8&255,n&255];
+  function lum(v){v=v.map(function(k){k/=255;return k<=.04045?k/12.92:Math.pow((k+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+  while(1.05/(lum(c)+.05)<4.5)c=c.map(function(k){return Math.floor(k*.95)});
+  return "rgb("+c.join(",")+")";
 }
 
 /* ============================== UI builders ============================== */
@@ -2730,6 +2740,17 @@ function buildSizes(){
   var grid=$("sizeGrid"); grid.innerHTML="";
   var q=sizeQuery.trim().toLowerCase();
   var shown=0;
+  if(!q&&(sizeFilter==="all"||sizeFilter==="phones")&&matchMedia("(pointer: coarse)").matches){
+    var dpr=window.devicePixelRatio||1,dw=Math.round(screen.width*dpr),dh=Math.round(screen.height*dpr),w=Math.min(dw,dh),h=Math.max(dw,dh);
+    var near=SIZES.filter(function(s){return s.cat==="phones"&&Math.abs(s.w-w)<=4&&Math.abs(s.h-h)<=4})[0];
+    var me=document.createElement("button");me.type="button";me.className="pick this-device";
+    me.setAttribute("aria-pressed",String(near?state.size===near.id:state.size==="custom"&&state.customW===w&&state.customH===h));
+    me.innerHTML=svgIcon(ICON_PHONE)+"<span>"+(lang==="ar"?"هذا الجهاز":"This device")+"</span><span class='dims'>"+(near?near.w+"×"+near.h:w+"×"+h)+"</span>";
+    me.addEventListener("click",function(){pushUndo("actSize");
+      if(near)state.size=near.id;else{state.size="custom";state.customW=w;state.customH=h}
+      buildSizes();renderPreview();updateFilenamePreview();});
+    grid.appendChild(me);
+  }
   SIZE_CATS.concat([{id:"custom",en:"Custom",ar:"مخصّص"}]).forEach(function(cat){
     if(sizeFilter!=="all"&&sizeFilter!==cat.id)return;
     var items=SIZES.filter(function(s){
@@ -3576,7 +3597,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.7.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.8.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4416,7 +4437,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.7.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.8.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5411,7 +5432,7 @@ window.saveBlob=saveBlob=function(blob,name){if(!/^image\//.test(blob.type)){toa
 var b=$("setWallBtn"),open=b.onclick;
 b.onclick=function(){open.call(b);var d=$("wallSheet"),png=function(){return renderFullCanvas().toDataURL("image/png")};
   [["save",function(){N.saveToGallery(png(),fileNameFor(state,sizeObj(state.size),"png"))}],["share",function(){N.shareImage(png())}]].forEach(function(a){
-    var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=M[lang][a[0]];x.onclick=a[1];d.insertBefore(x,d.lastChild)})};
+    var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=M[lang][a[0]];x.onclick=function(){try{a[1]()}catch(e){toast(M[lang].error,true)}};d.insertBefore(x,d.lastChild)})};
 function theme(){N.setTheme(document.documentElement.getAttribute("data-theme")!=="light")}
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});theme();
 })();
@@ -5444,4 +5465,12 @@ function apply(){document.documentElement.classList.toggle("no-keys",none())}
 openShortcuts=function(){if(!none())open.apply(this,arguments)};
 if(touch.addEventListener)touch.addEventListener("change",apply);
 apply();
+})();
+
+/* ---- v2.8: Arabic accessible names for static controls ---- */
+(function(){
+var AR={"Wallpaper preview":"معاينة الخلفية","Generated wallpaper preview":"معاينة الخلفية المولّدة","Download format":"صيغة التنزيل","Supersampling":"تنعيم فائق","Share on WhatsApp":"مشاركة عبر واتساب","Share on X":"مشاركة عبر X","Share on Telegram":"مشاركة عبر تيليجرام","Wallpaper controls":"عناصر التحكم بالخلفية","Engine category":"فئة المحرّك","Style":"الأسلوب","Palette":"لوحة الألوان","Device category":"فئة الجهاز","Size":"المقاس","Layer pattern":"نقش الطبقة","Blend mode":"وضع المزج","Layer color":"لون الطبقة","Photo mode":"وضع الصورة","Font":"الخط","Weight":"وزن الخط","Alignment":"المحاذاة","Text position":"موضع النص","Duration":"المدة","Frames per second":"إطارات في الثانية","Seed":"البذرة","Gallery category":"فئة المعرض","Collection filter":"تصفية المجموعة","QR code":"رمز QR"};
+var els=[].filter.call(document.querySelectorAll("[aria-label]"),function(e){var v=e.getAttribute("aria-label");if(!AR[v])return false;e.dataset.enLabel=v;return true});
+function apply(){els.forEach(function(e){var en=e.dataset.enLabel;e.setAttribute("aria-label",lang==="ar"?AR[en]:en)})}
+new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});apply();
 })();
