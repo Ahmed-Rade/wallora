@@ -1747,7 +1747,7 @@ function drawNebula(x,w,h,r,c){q2bg(x,w,h,"#04040a","#0a0814");x.save();x.global
 [["silk","Silk Mesh","حرير متدرج",drawSilk,"abstract","Softness","النعومة"],
  ["ridge","Quiet Dunes","كثبان هادئة",drawRidge,"nature","Layers","الطبقات"],
  ["nebula","Deep Nebula","سديم عميق",drawNebula,"nature","Density","الكثافة"]].forEach(function(e){
-  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",icon:'<circle cx="12" cy="12" r="7"/>'});
+  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",cat:e[4],icon:'<circle cx="12" cy="12" r="7"/>'});
   STYLE_CATS[e[0]]=e[4];ENGINE_PARAMS[e[0]]=[{en:e[5],ar:e[6]}];});
 
 /* ---- v2.5 engines ---- */
@@ -1777,7 +1777,7 @@ ENGINES.bauhaus=function(x,w,h,r,c){var v=state.engineParams.bauhaus||[50,50,50]
 [["chrome","Liquid Chrome","كروم سائل",drawChrome,"abstract","Folds","الطيّات"],["mist","Forest Mist","ضباب الغابة",drawMist,"nature","Fog","الضباب"],
  ["rings","Cosmic Rings","حلقات كونية",drawRings,"nature","Rings","الحلقات"],["paper","Paper Cut","طبقات ورقية",drawPaper,"abstract","Layers","الطبقات"],
  ["goldvein","Gold Vein","عروق ذهبية",drawVein,"abstract","Veins","العروق"],["ocean","Ocean Depth","أعماق المحيط",drawOcean,"nature","Bubbles","الفقاعات"]].forEach(function(e){
-  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",icon:'<path d="M3 16c4-6 6 2 10-3s6-1 8-3"/>'});
+  ENGINES[e[0]]=e[3];STYLES.push({id:e[0],en:e[1],ar:e[2],enSub:"Calm, clock-friendly",arSub:"هادئ ومناسب للساعة",cat:e[4],icon:'<path d="M3 16c4-6 6 2 10-3s6-1 8-3"/>'});
   STYLE_CATS[e[0]]=e[4];ENGINE_PARAMS[e[0]]=[{en:e[5],ar:e[6]}];});
 
 /* ============================== overlays + render ============================== */
@@ -2251,13 +2251,13 @@ function buildStyles(){
     seg.appendChild(b);
   });
   var grid=$("styleGrid"); grid.innerHTML="";
-  $("styleCount").textContent="\u00b7 "+STYLES.length;
   var q=styleQuery.trim().toLowerCase();
   var shown=STYLES.filter(function(st){
     if(styleFilter!=="all"&&st.cat!==styleFilter)return false;
     if(!q)return true;
     return (st.en+" "+st.ar+" "+st.enSub+" "+st.arSub).toLowerCase().indexOf(q)>=0;
   });
+  $("styleCount").textContent="\u00b7 "+shown.length;
   if(!shown.length){
     var empty=document.createElement("p");
     empty.className="strip-empty"; empty.textContent=t("noStyles");
@@ -3576,7 +3576,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.5.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v2.5.1 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4411,7 +4411,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.5.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"2.5.1", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -5429,4 +5429,14 @@ surprise=function(show){
 };
 document.addEventListener("click",function(e){var x=e.target.closest("button");
   if(x&&x.id!=="rollBtn"&&window.WalloraBridge&&window.WalloraBridge.haptic)window.WalloraBridge.haptic()},true);
+})();
+
+/* ---- v2.5.1: no keyboard-shortcut UI on touch devices or in the app ---- */
+(function(){
+var touch=window.matchMedia("(pointer: coarse)"),open=openShortcuts;
+function none(){return !!window.WalloraBridge||touch.matches}
+function apply(){document.documentElement.classList.toggle("no-keys",none())}
+openShortcuts=function(){if(!none())open.apply(this,arguments)};
+if(touch.addEventListener)touch.addEventListener("change",apply);
+apply();
 })();
