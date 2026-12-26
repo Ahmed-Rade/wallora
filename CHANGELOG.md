@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.9.0 — 2026-12-26
+- Removed WebM and QR code.
+- Fixed active toggle contrast; added Arabic system font fallbacks. Android 1.8; cache v20.
+
 ## v2.8.0 — 2026-12-26
 - "This device" size shown first on touch screens.
 - Readable accent buttons and headline for every palette.
