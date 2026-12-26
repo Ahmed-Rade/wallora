@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.5.1 — 2026-12-26
+- Nine engines now appear in their categories; picker count follows the filter.
+- Shortcut help hidden on touch devices and in the Android app. Android 1.4; cache v16.
+
 ## v2.5.0 — 2026-12-26
 - Six new engines; Bauhaus redesigned; stronger Deep Nebula.
 - System fonts on web and app. Lighter preview for heavy engines.
