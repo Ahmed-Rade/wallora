@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.0 — 2026-12-26
+- "This device" size shown first on touch screens.
+- Readable accent buttons and headline for every palette.
+- Arabic labels for screen readers; app Save/Share errors handled. Android 1.7; cache v19.
+
 ## v2.7.0 — 2026-12-26
 - Large photos are downscaled to 4096px.
 - Stronger Gold Vein; dust lanes in Deep Nebula.

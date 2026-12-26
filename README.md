@@ -2,7 +2,7 @@
 <p align="center"><b>Your next wallpaper is one tap away.</b><br>Generative wallpapers at your screen’s exact size. On the web and on Android.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.7.0-7c4dff" alt="Version 2.7.0">
+  <img src="https://img.shields.io/badge/version-2.8.0-7c4dff" alt="Version 2.8.0">
   <img src="https://img.shields.io/badge/PWA-offline-0f766e" alt="Offline PWA">
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
