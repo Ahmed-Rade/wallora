@@ -1,5 +1,5 @@
-const CACHE = 'wallora-v20';
-const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js',
+const CACHE = 'wallora-v31';
+const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/real.js', 'assets/photos/photos-data.js',
   'manifest.webmanifest', 'assets/images/favicon.svg',
   'assets/images/icon-192.png', 'assets/images/icon-512.png'];
 self.addEventListener('install', e => {

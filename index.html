@@ -36,7 +36,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Wallora" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Wallora","alternateName":"والورا","url":"https://ahmed-rade.github.io/wallora/","description":"Sixteen seeded generative wallpaper engines with a daily wallpaper, community gallery, remixable shared designs, layers, text studio, gradient mesh, palette library, device export packs and animated WebM export. Bilingual English/Arabic with RTL, rendered entirely in the browser.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and Canvas","softwareVersion":"2.9.0","inLanguage":["en","ar"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmed Rade","url":"https://ahmed-rade.github.io/portfolio/"},"featureList":["16 generative engines","Daily wallpaper with streaks","Community gallery and remix","Overlay layers and text studio","Gradient mesh editor","Palette library","25 device sizes with ZIP export packs","Loop-perfect animated WebM export","Share by link or QR code","English/Arabic RTL interface"]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wallora","alternateName":"والورا","url":"https://ahmed-rade.github.io/wallora/","description":"Twenty-five seeded generative wallpaper engines with a daily wallpaper, community gallery, remixable shared designs, layers, text studio, gradient mesh, palette library, device export packs and animated WebM export. Bilingual English/Arabic with RTL, rendered entirely in the browser.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and Canvas","softwareVersion":"3.4.0","inLanguage":["en","ar"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmed Rade","url":"https://ahmed-rade.github.io/portfolio/"},"featureList":["16 generative engines","Daily wallpaper with streaks","Community gallery and remix","Overlay layers and text studio","Gradient mesh editor","Palette library","25 device sizes with ZIP export packs","Loop-perfect animated WebM export","Share by link or QR code","English/Arabic RTL interface"]}
 </script>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -72,6 +72,7 @@
       </button>
     </div>
   </header>
+  
 
 
   <div class="remix-banner" id="remixBanner" hidden role="status">
@@ -119,6 +120,7 @@
   </section>
 
   <main class="workspace">
+    <div id="rxBar"></div>
     <section class="glass preview-card" id="previewSection" tabindex="-1" aria-label="Wallpaper preview">
       <div class="stage">
         <div class="canvas-wrap" id="canvasWrap">
@@ -134,29 +136,17 @@
             </div>
             <div class="lock-home"></div>
           </div>
-          <div class="mesh-handles" id="meshHandles" hidden></div>
+          <div class="gen-only mesh-handles" id="meshHandles" hidden></div>
         </div>
-      </div>
-      <div class="meta">
-        <span><b id="metaStyle"></b> · <span id="metaPalette"></span></span>
-        <span class="seed-chip"><span data-i18n="seed"></span> <b id="metaSeed"></b> · <span id="metaDims"></span></span>
       </div>
       <div class="actions">
         <button class="btn primary" id="downloadBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
           <span id="downloadLabel"></span>
         </button>
-        <button class="btn" id="randomBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.4" fill="currentColor" stroke="none"/></svg>
-          <span data-i18n="randomize"></span>
-        </button>
         <button class="btn" id="surpriseBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
           <span data-i18n="surprise"></span>
-        </button>
-        <button class="btn" id="rollBtn" type="button" aria-keyshortcuts="P">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01"/></svg>
-          <span data-i18n="roll"></span>
         </button>
         <button class="btn small" id="undoBtn" type="button" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
@@ -167,11 +157,30 @@
           <span data-i18n="favorite"></span>
         </button>
       </div>
+      <div class="edit-row">
+        <button class="btn primary gen-hide" id="enhanceBtn" type="button" aria-expanded="false"></button>
+        <button class="btn primary" id="editTextBtn" type="button" aria-controls="textPanel" aria-expanded="false"></button>
+      </div>
+      <div class="gen-only actions gen-actions">
+        <button class="gen-only btn" id="randomBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="randomize"></span>
+        </button>
+        <button class="gen-only btn" id="rollBtn" type="button" aria-keyshortcuts="P">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01"/></svg>
+          <span data-i18n="roll"></span>
+        </button>
+      </div>
+      <label class="device-pick gen-hide"><span id="deviceLabel"></span><select class="text-input" id="deviceSelect"></select></label>
+      <div class="meta">
+        <span><b id="metaStyle"></b> · <span id="metaPalette"></span></span>
+        <span class="gen-only seed-chip"><span data-i18n="seed"></span> <b id="metaSeed"></b> · <span id="metaDims"></span></span>
+      </div>
       <div class="format-row">
         <span class="flabel" data-i18n="format"></span>
         <div class="segmented" id="formatSeg" role="group" aria-label="Download format"></div>
       </div>
-      <div class="export-row">
+      <div class="gen-only export-row">
         <span class="flabel" data-i18n="exportQuality"></span>
         <div class="segmented" id="ssSeg" role="group" aria-label="Supersampling"></div>
         <button class="btn small" id="ditherBtn" type="button" aria-pressed="true">
@@ -179,7 +188,7 @@
           <span data-i18n="dither"></span>
         </button>
       </div>
-      <p class="quality-info" id="qualityInfo"></p>
+      <p class="gen-only quality-info" id="qualityInfo"></p>
       <div class="queue" id="queueBox" hidden>
         <div class="queue-label"><span id="queueLabel"></span><span id="queuePct"></span></div>
         <div class="queue-track" role="progressbar" id="queueTrack" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -188,7 +197,7 @@
       </div>
       <details class="adv"><summary data-i18n="customize">Customize</summary>
 <div class="actions secondary">
-        <button class="btn small" id="animateBtn" type="button" aria-pressed="false">
+        <button class="gen-only btn small" id="animateBtn" type="button" aria-pressed="false">
           <svg id="animateIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>
           <span id="animateLabel"></span>
         </button>
@@ -202,7 +211,7 @@
         </button>
       </div>
       <div class="actions secondary">
-        <button class="btn small" id="copyLinkBtn" type="button">
+        <button class="gen-only btn small" id="copyLinkBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
           <span data-i18n="copyLink"></span>
         </button>
@@ -210,7 +219,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></svg>
           <span data-i18n="copyImage"></span>
         </button>
-        <button class="btn small" id="copyBtn" type="button">
+        <button class="gen-only btn small" id="copyBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span data-i18n="copySettings"></span>
         </button>
@@ -220,7 +229,7 @@
         </button>
       </div>
 
-      <div class="share-row">
+      <div class="gen-only share-row">
         <span class="flabel" data-i18n="share"></span>
         <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.2c.3-.7 1.3-.7 1.7 0l.5 1c.2.4 0 .9-.3 1.2.7 1.3 1.9 2.5 3.2 3.2.3-.3.8-.5 1.2-.3l1 .5c.7.4.7 1.4 0 1.7-2.9 1.5-8.8-4.4-7.3-7.3z" fill="currentColor" stroke="none"/></svg>
@@ -240,7 +249,7 @@
     </section>
 
     <aside class="glass panel" id="controls" tabindex="-1" aria-label="Wallpaper controls">
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span data-i18n="style"></span><span class="count" id="styleCount"></span></h2>
         <div class="style-tools">
           <input class="style-search" type="search" id="styleSearch" autocomplete="off">
@@ -249,11 +258,11 @@
         <div class="style-grid" id="styleGrid" role="group" aria-label="Style"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M12 21c4 0 9-2.7 9-9"/></svg><span data-i18n="palette"></span><span class="count" id="paletteCount"></span></h2>
         <div class="palette-list" id="paletteList" role="group" aria-label="Palette"></div>
         </div>
-<div class="group">
+<div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg><span data-i18n="size"></span><span class="count" id="sizeCount"></span></h2>
         <div class="style-tools">
           <input class="style-search" type="search" id="sizeSearch" autocomplete="off">
@@ -278,8 +287,9 @@
         <div class="thumb-strip" id="favStrip"></div>
       </div>
 
+
       <details class="adv"><summary data-i18n="customize">Customize</summary>
-<div class="group">
+<div class="group gen-only">
 <div class="custom-row" id="customRow"></div>
         <div class="btn-row">
           <button class="btn small" id="addStopBtn" type="button">
@@ -306,12 +316,12 @@
         <div id="savedPalettes"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7L12 3z"/></svg><span data-i18n="presets"></span></h2>
         <div class="preset-grid" id="presetGrid"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-i18n="tune"></span></h2>
         <div class="subhead"><span><span data-i18n="engineTune"></span> · <span class="engine-name" id="engineTuneName"></span></span>
           <button class="btn small" id="resetParamsBtn" type="button"><span data-i18n="resetParams"></span></button></div>
@@ -319,7 +329,7 @@
         <div id="sliders"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span data-i18n="layers"></span></h2>
         <div class="btn-row" style="margin-top:0">
           <button class="btn small" id="layerToggleBtn" type="button" aria-pressed="false"><span id="layerToggleLabel"></span></button>
@@ -332,7 +342,7 @@
         <div class="color-dots" id="layerColorDots" role="group" aria-label="Layer color"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="9" cy="18" r="2.6"/><circle cx="18.5" cy="17.5" r="1.8"/><path d="M8.3 7.2 15.5 7.8M7.2 8.4l1 7M11.5 17.2l5.2-.1M16.8 10.4l1.2 5.3" stroke-dasharray="2.5 2.5"/></svg><span data-i18n="mesh"></span></h2>
         <div class="btn-row" style="margin-top:0">
           <button class="btn small" id="meshToggleBtn" type="button" aria-pressed="false"><span id="meshToggleLabel"></span></button>
@@ -349,7 +359,7 @@
         <div id="meshSliders"></div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></svg><span data-i18n="photoMode"></span></h2>
         <div class="btn-row" style="margin-top:0">
           <label class="btn small" for="photoInput">
@@ -379,21 +389,7 @@
         <p class="photo-status" id="photoStatus"></p>
       </div>
 
-      <div class="group">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="textOverlay"></span></h2>
-        <input class="text-input" type="text" id="textInput" maxlength="60" autocomplete="off">
-        <p class="mini-label" data-i18n="textFont"></p>
-        <div class="seg-wrap"><div class="segmented" id="textFontSeg" role="group" aria-label="Font"></div></div>
-        <div id="textSliders"></div>
-        <p class="mini-label" data-i18n="textWeight"></p>
-        <div class="seg-wrap"><div class="segmented" id="textWeightSeg" role="group" aria-label="Weight"></div></div>
-        <p class="mini-label" data-i18n="textAlign"></p>
-        <div class="seg-wrap"><div class="segmented" id="textAlignSeg" role="group" aria-label="Alignment"></div></div>
-        <div class="segmented text-pos" id="textPosSeg" role="group" aria-label="Text position"></div>
-        <p class="hint" data-i18n="arcNote"></p>
-      </div>
-
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span data-i18n="exportPack"></span><span class="count" id="packCount"></span></h2>
         <p class="hint" style="margin:0 0 .65rem" data-i18n="exportPackHint"></p>
         <label class="dim-field"><span data-i18n="designName"></span>
@@ -411,7 +407,7 @@
         </div>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg><span data-i18n="animatedExport"></span></h2>
         <p class="mini-label" data-i18n="animDuration"></p>
         <div class="seg-wrap"><div class="segmented" id="animDurSeg" role="group" aria-label="Duration"></div></div>
@@ -427,7 +423,7 @@
         <p class="hint" data-i18n="gifNote"></p>
       </div>
 
-      <div class="group">
+      <div class="group gen-only">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3.5-8-6.6-8-10.5A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.5C20 14.4 16 17.5 12 21z"/></svg><span data-i18n="seedGroup"></span></h2>
         <div class="seed-row">
           <input type="text" id="seedInput" autocomplete="off" spellcheck="false" aria-label="Seed">
@@ -533,6 +529,26 @@
   <footer id="footer"></footer>
 </div>
 
+<section class="text-sheet" id="textPanel" aria-labelledby="textPanelTitle" tabindex="-1" hidden>
+  <div class="sheet-head"><h2 id="textPanelTitle" data-i18n="textOverlay"></h2><button class="btn small primary" id="textCloseBtn" type="button"></button></div>
+      <div class="group">
+        <input class="text-input" type="text" id="textInput" maxlength="160" autocomplete="off" dir="auto">
+        <select class="text-input" id="quoteSelect" aria-label="Quotes"></select>
+        <p class="mini-label" data-i18n="textFont"></p>
+        <div class="seg-wrap"><div class="segmented" id="textFontSeg" role="group" aria-label="Font"></div></div>
+        <p class="mini-label" data-i18n="textColor"></p>
+        <div class="swatches" id="textColors" role="group" aria-label="Color"></div>
+        <div id="textSliders"></div>
+        <p class="mini-label" data-i18n="textWeight"></p>
+        <div class="seg-wrap"><div class="segmented" id="textWeightSeg" role="group" aria-label="Weight"></div></div>
+        <p class="mini-label" data-i18n="textAlign"></p>
+        <div class="seg-wrap"><div class="segmented" id="textAlignSeg" role="group" aria-label="Alignment"></div></div>
+        <div class="segmented text-pos" id="textPosSeg" role="group" aria-label="Text position"></div>
+        <p class="hint" data-i18n="dragHint"></p>
+        <p class="hint" data-i18n="arcNote"></p>
+      </div>
+</section>
+
 <input type="file" id="photoInput" accept="image/*" hidden>
 <input type="file" id="extractInput" accept="image/*" hidden>
 <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
@@ -563,7 +579,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toastText"></span></div>
 
+<script src="assets/photos/photos-data.js"></script>
 <script src="assets/js/app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<script src="assets/js/real.js"></script>
 </body>
 </html>

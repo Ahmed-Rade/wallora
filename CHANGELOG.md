@@ -1,5 +1,62 @@
 # Changelog
 
+## v3.8.0 — 2026-12-27
+- Fixed: reloading showed "You're remixing a shared design" for your own design.
+- Fixed: Set wallpaper sheet buttons were unreadable in the light theme.
+- Photo credits are separated rows, with Close pinned at the top.
+- Shorter header on desktop and landscape; large text no longer blows up the phone header.
+- Arabic wording: open variation, restored roll, reset. README updated. Cache v31.
+
+## v3.7.0 — 2026-12-27
+- Surprise me, Set wallpaper, Download, Favorite, Undo and Edit text keep one position in All, Real and Generated; the preview has a fixed height.
+- Randomize and Roll colors sit in their own row, so showing or hiding them moves no main button.
+- Footer controls are 48px. Cache v30.
+
+## v3.6.0 — 2026-12-27
+- One primary action; All/Real/Generated is a segmented control; 48px touch targets.
+- Ripple, light haptic, busy and disabled states; 150-250ms motion without bounce; reduced motion turns it off.
+- Compact header on phones and landscape, so the wallpaper shows sooner.
+- Filtered photo is cached, so dragging text no longer reruns the filters. Cache v29.
+
+## v3.5.0 — 2026-12-27
+- Fixed: the preview shrank while any slider was held (Darken and the rest).
+- Photo filters: presets (Original, Vivid, Warm, Cool, Mono, Sepia, Fade); brightness, contrast, saturation, warmth, sepia, fade, vignette, grain, background blur, AMOLED black; duotone palettes; Reset. EN/AR.
+- Filters apply to preview, download, set, share, favorites, history and backup.
+- Export dithering leaves pure black untouched. Cache v28.
+- Test: tests/filters_test.py.
+
+## v3.4.0 — 2026-12-27
+- Fixed: Animate did not run (a setting overwrote the frame function).
+- While a photo is showing, generator controls are hidden: styles, palettes, seed, tuning, layers, mesh, animation, export quality and packs.
+- Size becomes one device menu (This device first).
+- Enhance and Edit text sit under the preview; Edit text is in both modes and opens a sheet that keeps the preview visible. Cache v27.
+
+## v3.3.0 — 2026-12-27
+- Text overlay now works on real photos as well as generated designs, in preview, download, set and share.
+- Color, opacity, shadow and horizontal position; drag the text on the preview.
+- EN/AR proverbs; up to 160 characters with line wrapping; Arabic keeps joining in all three fonts.
+- 50 more candidates in tools/candidates.json (WordPress Photo Directory, StockSnap, ESO, ESA). Not downloaded or visually reviewed.
+- Fixed: photo history and favorites no longer merge different photos. Cache v26.
+
+## v3.2.1 — 2026-12-27
+- Fixed squeezed preview, oversized credit, generator title/seed on photos, Randomize showing in Real mode.
+- One-line credit with info sheet; scrolling category row.
+- tools/compress.py (1600px / 400px WebP). Android 2.3; cache v25.
+
+## v3.2.0 — 2026-12-27
+- One screen: All/Real/Generated, shared categories, favorites and history. Photos tab removed.
+- Enhance (gradient, blur, darken, tint) for photos; credit and AI label.
+- Harvest merged and filtered (see tools/REJECTED.md); AI image slot. Android 2.2; cache v23.
+
+## v3.1.0 — 2026-12-26
+- 15 licence-checked candidates and a download script; no photos bundled yet.
+- Curation writes WebP; minimum long side 1600px. Android 2.1; cache v22.
+
+## v3.0.0 — 2026-12-26
+- Photos tab (10 categories, EN/AR), photo favorites, credits view.
+- Screen-size crop, clock gradient/blur, darken, Set/Download/Share.
+- Curation script; library ships empty until licences are verified. Android 2.0; cache v21.
+
 ## v2.9.0 — 2026-12-26
 - Removed WebM and QR code.
 - Fixed active toggle contrast; added Arabic system font fallbacks. Android 1.8; cache v20.
