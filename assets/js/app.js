@@ -207,7 +207,7 @@ var I18N = {
       toastMaxPoints:"Eight points is the max", toastMinPoints:"Keep at least two points",
       textFont:"Font", fontSerif:"Serif", fontSans:"Sans", fontDisplay:"Mono", fontCairo:"Cairo", fontAmiri:"Amiri",
       textSize:"Text size", textWeight:"Weight", textSpacing:"Letter spacing", textStroke:"Outline",
-      textGlow:"Glow / shadow", textArc:"Arc curve", textY:"Vertical position", textAlign:"Alignment",
+      textGlow:"Glow", textShadow:"Shadow", textOpacity:"Opacity", textX:"Horizontal position", textColor:"Color", textAuto:"Auto", quotePick:"Add a quote…", dragHint:"Drag the text on the preview to move it.", textArc:"Arc curve", textY:"Vertical position", textAlign:"Alignment",
       alignLeft:"Left", alignCenter:"Center", alignRight:"Right",
       paletteLibrary:"Your palette library", savePalette:"Save palette",
       paletteNamePlaceholder:"Name this palette — e.g. Sunset vibes",
@@ -308,7 +308,7 @@ var I18N = {
       toastDownload:"تم الحفظ — تحقق من التحميلات", toastCopy:"نُسخت الإعدادات", toastSeed:"نُسخت البذرة",
       toastLink:"نُسخ الرابط — يفتح هذا التصميم بالضبط", toastImage:"نُسخت الصورة إلى الحافظة",
       toastImageFail:"نسخ الصورة غير متاح هنا — حمّلها بدلًا من ذلك",
-      toastRestored:"استُعيد التصميم", toastRoll:"رجعنا لتلك المحاولة", toastBadCode:"الكود غير صالح — تحقق منه وحاول مجددًا",
+      toastRestored:"استُعيد التصميم", toastRoll:"استُعيدت تلك المحاولة", toastBadCode:"الكود غير صالح — تحقق منه وحاول مجددًا",
       toastFav:"حُفظ في المفضّلة", toastUnfav:"أُزيل من المفضّلة", toastUndo:"تم التراجع",
       toastPreset:"طُبّق التصميم الجاهز", toastDims:"طُبّق المقاس المخصّص",
       custom:"مخصّصة", rendering:"جارٍ الرسم…",
@@ -321,7 +321,7 @@ var I18N = {
       photoNote:"صورتك لا تغادر جهازك أبدًا — تُعالج محليًا ولا تدخل في روابط المشاركة.",
       photoLoaded:"حُمّلت الصورة — اضبط التمويه والصبغة، أو اسرق ألوانها للوحة.",
       batch:"دفعة تنويعات", batchHint:"تسع نسخ من تصميمك الحالي — ست بذور جديدة وثلاث مفاجآت. اضغط واحدة لتحميلها، أو حمّل المجموعة كاملة.", batchStale:"تغيّر التصميم — نسخ جديدة من تصميمك الحالي في الطريق…",
-      newBatch:"دفعة جديدة", downloadAll:"تحميل التسعة (ZIP)", loadVariation:"تحميل التنويعة", downloadOne:"تحميل هذه",
+      newBatch:"دفعة جديدة", downloadAll:"تحميل التسعة (ZIP)", loadVariation:"فتح التنويعة", downloadOne:"تحميل هذه",
       library:"المكتبة والنسخ الاحتياطي", exportJson:"تصدير JSON", importJson:"استيراد JSON", installApp:"تثبيت التطبيق",
       installHint:"نصيحة: أضف والورا لشاشتك الرئيسية من قائمة المتصفح لاستوديو بملء الشاشة. تصدير JSON يحفظ تصميمك ومفضّلاتك وسجلّك.",
       clearHistory:"مسح السجل",
@@ -336,7 +336,7 @@ var I18N = {
       toastMaxStops:"ستة ألوان هو الحد الأقصى", toastMinStops:"أبقِ لونين على الأقل",
       searchStyles:"ابحث في {n} محركًا…", catAll:"الكل", catNature:"طبيعة", catGeometric:"هندسي",
       catAbstract:"مجرّد", catNeon:"نيون", noStyles:"لا محرك يطابق — امسح البحث أو اختر فئة أخرى.",
-      engineTune:"ضبط المحرك", resetParams:"إعادة", toastParamsReset:"أُعيدت منزلقات المحرك",
+      engineTune:"ضبط المحرك", resetParams:"إعادة ضبط", toastParamsReset:"أُعيدت منزلقات المحرك",
       exportQuality:"جودة التصدير", dither:"تنقيط", ss1:"1×", ss2:"2× فائق",
       qualityLine:"{dims} · {mp} ميغابكسل · {ss} · {dither} · {fmt}",
       qSs1:"رسم مباشر 1×", qSs2:"2× ثم تصغير للمقاس الدقيق", qSsCap:"2× محدود عند هذا المقاس — رسم مباشر",
@@ -356,7 +356,7 @@ var I18N = {
       toastMaxPoints:"ثماني نقاط هو الحد الأقصى", toastMinPoints:"أبقِ نقطتين على الأقل",
       textFont:"الخط", fontSerif:"سيريف", fontSans:"سانس", fontDisplay:"أحادي", fontCairo:"القاهرة", fontAmiri:"أميري",
       textSize:"حجم النص", textWeight:"الوزن", textSpacing:"تباعد الحروف", textStroke:"الحدود",
-      textGlow:"التوهّج / الظل", textArc:"انحناء القوس", textY:"الموضع العمودي", textAlign:"المحاذاة",
+      textGlow:"التوهّج", textShadow:"الظل", textOpacity:"الشفافية", textX:"الموضع الأفقي", textColor:"اللون", textAuto:"تلقائي", quotePick:"أضف اقتباساً…", dragHint:"اسحب النص على المعاينة لتحريكه.", textArc:"انحناء القوس", textY:"الموضع العمودي", textAlign:"المحاذاة",
       alignLeft:"يسار", alignCenter:"وسط", alignRight:"يمين",
       paletteLibrary:"مكتبة لوحاتك", savePalette:"حفظ اللوحة",
       paletteNamePlaceholder:"سمِّ هذه اللوحة — مثل: أجواء الغروب",
@@ -453,7 +453,7 @@ var state = {
   lockPreview:false, guides:false,
   engineParams:{}, exportSS:1, dither:true,
   layer:{on:false,type:"dots",opacity:38,scale:50,blend:"screen",colorIdx:3},
-  textStyle:{font:"serif",size:100,weight:600,spacing:0,stroke:0,glow:35,arc:0,y:87,align:"center"},
+  textStyle:{font:"serif",size:100,weight:600,spacing:0,stroke:0,glow:0,arc:0,y:87,align:"center",x:50,opacity:100,shadow:55,color:""},
   mesh:{on:false,points:[
     {x:.22,y:.24,c:"#ff2e88",r:72},{x:.82,y:.30,c:"#ff7a18",r:66},
     {x:.30,y:.82,c:"#7c4dff",r:78},{x:.85,y:.85,c:"#ffd166",r:54}]}
@@ -641,6 +641,9 @@ function ensureState(){
   T.glow=clampNum(T.glow,35,0,100); T.arc=clampNum(T.arc,0,-70,70);
   T.y=clampNum(T.y,legacyY,4,96);
   if(["left","center","right"].indexOf(T.align)<0)T.align="center";
+  T.x=clampNum(T.x,TEXT_ANCHOR[T.align],4,96);
+  T.opacity=clampNum(T.opacity,100,10,100); T.shadow=clampNum(T.shadow,55,0,100);
+  if(!/^#[0-9a-fA-F]{6}$/.test(T.color||""))T.color="";
   if(!state.mesh||typeof state.mesh!=="object")state.mesh={on:false,points:[]};
   var M=state.mesh;
   M.on=!!M.on;
@@ -1795,48 +1798,75 @@ function makeGrain(){
   }
   g.putImageData(img,0,0);
 }
+var TEXT_MAX=160;
+var TEXT_ANCHOR={left:8,center:50,right:92};
 var TEXT_FONTS={
-  serif:'Georgia,"Noto Serif","Noto Naskh Arabic",serif',
-  sans:'system-ui,Roboto,sans-serif',
-  display:'ui-monospace,"Droid Sans Mono",Menlo,Consolas,monospace'
+  serif:'Georgia,"Noto Serif","Noto Naskh Arabic","Geeza Pro",serif',
+  sans:'system-ui,Roboto,"Noto Sans Arabic","Geeza Pro",sans-serif',
+  display:'ui-monospace,"Droid Sans Mono",Menlo,Consolas,"Noto Sans Arabic","Geeza Pro",monospace'
 };
 TEXT_FONTS.cairo=TEXT_FONTS.sans; TEXT_FONTS.amiri=TEXT_FONTS.serif;
+var textBox=null; /* where the text sits on the on-screen preview, as fractions (for dragging) */
+function isRtlText(s){ var m=s.match(/[A-Za-z\u00C0-\u024F\u0590-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/); return !!m&&/[\u0590-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(m[0]); }
+function wrapText(ctx,text,maxW){
+  var lines=[],line="";
+  text.split(/\s+/).forEach(function(word){
+    var next=line?line+" "+word:word;
+    if(line&&ctx.measureText(next).width>maxW){ lines.push(line); line=word; }
+    else line=next;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
 function drawTextOverlay(ctx,w,h,c){
+  var onScreen=ctx.canvas&&ctx.canvas.id==="preview";
+  if(onScreen)textBox=null;
   var text=(state.text||"").trim();
   if(!text)return;
   ensureState();
-  var ts=state.textStyle, min=Math.min(w,h);
-  var arabic=/[\u0600-\u06FF]/.test(text);
-  /* Arabic-friendly fonts win automatically for Arabic script unless Amiri/Cairo chosen */
-  var fontKey=ts.font;
-  if(arabic&&fontKey!=="amiri"&&fontKey!=="cairo")fontKey="cairo";
-  var size=min*.052*(ts.size/100);
-  var spacing=size*ts.spacing/100*.55;
+  var ts=state.textStyle, min=Math.min(w,h), rtl=isRtlText(text);
+  /* letter spacing and per-glyph arcs break Arabic joining, so both are Latin only */
+  var joined=/[\u0600-\u08FF]/.test(text);
+  var size=min*.052*(ts.size/100), spacing=0, maxW=w*.88, lines, widths, blockW;
+  var layer=null, out=ctx;
+  if(ts.opacity<100){
+    layer=document.createElement("canvas"); layer.width=w; layer.height=h;
+    ctx=layer.getContext("2d");
+  }
   ctx.save();
-  ctx.direction=arabic?"rtl":"ltr";
+  ctx.direction=rtl?"rtl":"ltr";
   ctx.textBaseline="middle";
-  function setFont(px){ ctx.font=ts.weight+" "+px+"px "+TEXT_FONTS[fontKey]; }
-  setFont(size);
-  try{ ctx.letterSpacing=spacing+"px"; }catch(e){}
-  var maxW=w*.88, measured=ctx.measureText(text).width+spacing*Math.max(0,text.length-1);
-  if(measured>maxW){
-    size=size*maxW/measured; spacing=size*ts.spacing/100*.55;
-    setFont(size);
+  function layout(){
+    spacing=joined?0:size*ts.spacing/100*.55;
+    ctx.font=ts.weight+" "+size+"px "+TEXT_FONTS[ts.font];
     try{ ctx.letterSpacing=spacing+"px"; }catch(e){}
-    measured=ctx.measureText(text).width+spacing*Math.max(0,text.length-1);
+    lines=wrapText(ctx,text,maxW);
+    widths=lines.map(function(l){return ctx.measureText(l).width});
+    blockW=Math.max.apply(null,widths);
   }
-  var y=h*ts.y/100;
-  var cx=ts.align==="left"?w*.08:(ts.align==="right"?w*.92:w/2);
-  if(ts.glow>0){
-    ctx.shadowColor=rgba(c[1],.25+ts.glow/100*.6);
-    ctx.shadowBlur=size*(.12+ts.glow/100*.75);
-    ctx.shadowOffsetY=size*.03;
-  }else{
-    ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=size*.3; ctx.shadowOffsetY=size*.04;
-  }
-  ctx.fillStyle=rgba(mix(c[3],"#ffffff",.35),.97);
+  layout();
+  /* shrink until a long word fits the width and the block fits the height */
+  for(var i=0;i<24&&(blockW>maxW||lines.length*size*1.35>h*.7);i++){ size*=.92; layout(); }
+  var lh=size*(joined?1.6:1.3), blockH=lh*lines.length;
+  var arched=ts.arc!==0&&!joined&&lines.length===1;
+  var lift=arched?blockW*Math.abs(ts.arc)/100*.2:0;
+  /* anchor, clamped so the whole block stays on screen */
+  var off=ts.align==="left"?0:(ts.align==="right"?blockW:blockW/2);
+  var left=Math.max(w*.02,Math.min(w*.98-blockW,w*ts.x/100-off));
+  var cx=left+off;
+  var top=Math.max(h*.02,Math.min(h*.98-blockH,h*ts.y/100-blockH/2));
+  var fill=ts.color||(state.real?"#ffffff":rgba(mix(c[3],"#ffffff",.35),1));
+  ctx.fillStyle=fill;
   ctx.lineJoin="round";
   function paint(str,x,yy){
+    if(ts.glow>0){
+      ctx.shadowColor=rgba(c[1],.25+ts.glow/100*.6);
+      ctx.shadowBlur=size*(.12+ts.glow/100*.75); ctx.shadowOffsetY=0;
+      ctx.fillText(str,x,yy);
+    }
+    ctx.shadowColor="rgba(0,0,0,"+(ts.shadow/100*.9).toFixed(3)+")";
+    ctx.shadowBlur=ts.shadow?size*(.1+ts.shadow/100*.35):0;
+    ctx.shadowOffsetY=ts.shadow?size*.06*ts.shadow/100:0;
     if(ts.stroke>0){
       ctx.lineWidth=Math.max(1,size*ts.stroke/100*.16);
       ctx.strokeStyle=rgba(mix(c[0],"#000000",.35),.9);
@@ -1844,44 +1874,33 @@ function drawTextOverlay(ctx,w,h,c){
     }
     ctx.fillText(str,x,yy);
   }
-  /* Arc text: per-glyph along a curve. Skipped for Arabic so letter
-     joining/shaping stays correct — canvas fillText shapes RTL natively. */
-  if(ts.arc!==0&&!arabic){
+  if(arched){
     try{ ctx.letterSpacing="0px"; }catch(e){}
-    var chars=text.split("");
-    var widths=chars.map(function(ch){return ctx.measureText(ch).width});
-    var total=widths.reduce(function(a,b){return a+b},0)+spacing*(chars.length-1);
+    var chars=Array.from(text);
+    var cw=chars.map(function(ch){return ctx.measureText(ch).width});
+    var total=cw.reduce(function(a,b){return a+b},0)+spacing*(chars.length-1);
     var theta=Math.abs(ts.arc)/100*1.5;               /* total sweep, radians */
     var R=Math.max(total/Math.max(theta,.05),min*.4);
-    var startX=cx-(ts.align==="left"?0:(ts.align==="right"?total:total/2));
-    var centerX=startX+total/2;
-    var run=-total/2;
+    var centerX=left+blockW/2, y=top+blockH/2, run=-total/2;
     ctx.textAlign="center";
     chars.forEach(function(ch,i){
-      var mid=run+widths[i]/2;
-      var ang=mid/R;
-      var px=centerX+Math.sin(ang)*R;
-      /* +arc lifts the middle (arch), -arc drops it (smile); ends stay at y */
-      var py=y - Math.sign(ts.arc)*(Math.cos(ang)-Math.cos(theta/2))*R;
+      var ang=(run+cw[i]/2)/R;
       ctx.save();
-      ctx.translate(px,py);
+      /* +arc lifts the middle (arch), -arc drops it (smile); ends stay at y */
+      ctx.translate(centerX+Math.sin(ang)*R, y-Math.sign(ts.arc)*(Math.cos(ang)-Math.cos(theta/2))*R);
       ctx.rotate(Math.sign(ts.arc)*ang);
       paint(ch,0,0);
       ctx.restore();
-      run+=widths[i]+spacing;
+      run+=cw[i]+spacing;
     });
   }else{
     ctx.textAlign=ts.align;
-    paint(text,cx,y);
-    /* fine rule under the caption */
-    var tw=Math.min(measured,maxW);
-    var ruleX=ts.align==="left"?cx:(ts.align==="right"?cx-tw*.36:cx-tw*.18);
-    ctx.shadowBlur=0;
-    ctx.fillStyle=rgba(c[3],.75);
-    ctx.fillRect(ruleX,y+size*.78,tw*.36,Math.max(1.5,min*.0022));
+    lines.forEach(function(l,i){ paint(l,cx,top+lh*(i+.5)); });
   }
   try{ ctx.letterSpacing="0px"; }catch(e){}
   ctx.restore();
+  if(layer){ out.save(); out.globalAlpha=ts.opacity/100; out.drawImage(layer,0,0); out.restore(); }
+  if(onScreen)textBox={x0:left/w,x1:(left+blockW)/w,y0:(top-lift)/h,y1:(top+blockH+lift)/h};
 }
 function drawMesh(ctx,w,h,c){
   ensureState();
@@ -2052,12 +2071,19 @@ function renderPreview(){
     previewQueued=false;
     var size=sizeObj(state.size);
     var heavy=/^(borealis|fractal|marble)$/.test(state.style);
-    var cap=sliding?(heavy?340:440):(window.innerWidth<640?(heavy?640:820):1050);
+    var cap=window.innerWidth<640?(heavy?640:820):1050;
     var scale=Math.min(1,cap/Math.max(size.w,size.h));
     var canvas=$("preview");
     canvas.width=Math.round(size.w*scale);
     canvas.height=Math.round(size.h*scale);
-    render(canvas.getContext("2d"),canvas.width,canvas.height);
+    /* the canvas keeps one size (CSS sizes the preview from it); a draft is scaled up */
+    var k=sliding?Math.min(1,(heavy?340:440)/Math.max(canvas.width,canvas.height)):1;
+    if(k<1){
+      var draft=document.createElement("canvas");
+      draft.width=Math.round(canvas.width*k); draft.height=Math.round(canvas.height*k);
+      render(draft.getContext("2d"),draft.width,draft.height);
+      canvas.getContext("2d").drawImage(draft,0,0,canvas.width,canvas.height);
+    }else render(canvas.getContext("2d"),canvas.width,canvas.height);
     updateMeta();
     previewCost=performance.now()-t0;
   })},previewCost>40?80:0);
@@ -2066,7 +2092,7 @@ function renderPreview(){
 function scheduleHash(){
   clearTimeout(hashTimer);
   hashTimer=setTimeout(function(){
-    try{ history.replaceState(null,"","#w="+encodeURIComponent(settingsCode())); }catch(e){}
+    try{ history.replaceState({wallora:1},"","#w="+encodeURIComponent(settingsCode())); }catch(e){}
   },400);
 }
 function updateMeta(){
@@ -2102,7 +2128,7 @@ function settingsCode(){
   });
   var L=state.layer, T=state.textStyle, M=state.mesh;
   var layerCode=[L.on?1:0,L.type,L.opacity,L.scale,L.blend,L.colorIdx].join(",");
-  var textCode=[T.font,T.size,T.weight,T.spacing,T.stroke,T.glow,T.arc,T.y,T.align].join(",");
+  var textCode=[T.font,T.size,T.weight,T.spacing,T.stroke,T.glow,T.arc,T.y,T.align,T.x,T.opacity,T.shadow,T.color].join(",");
   var meshCode=(M.on?1:0)+":"+M.points.map(function(pt){
     return Math.round(pt.x*1000)+"."+Math.round(pt.y*1000)+"."+pt.r+"."+pt.c.slice(1);
   }).join(";");
@@ -2138,7 +2164,7 @@ function applyCode(code){
     state.customW=clampNum(parts[9],state.customW,200,8000);
     state.customH=clampNum(parts[10],state.customH,200,8000);
     if(["top","center","bottom"].indexOf(parts[11])>=0)state.textPos=parts[11];
-    try{ state.text=decodeURIComponent(parts[12]||"").slice(0,60); }catch(e){ state.text=""; }
+    try{ state.text=decodeURIComponent(parts[12]||"").slice(0,TEXT_MAX); }catch(e){ state.text=""; }
     if(state.palette==="custom"&&parts[13]){
       var cols=parts[13].split(",");
       if(cols.length>=2&&cols.length<=6&&cols.every(function(x){return /^#[0-9a-fA-F]{6}$/.test(x)}))state.custom=cols.slice(0,6);
@@ -2165,7 +2191,8 @@ function applyCode(code){
       state.layer={on:lc[0]==="1",type:lc[1],opacity:lc[2],scale:lc[3],blend:lc[4],colorIdx:lc[5]};
       var tc=String(parts[18]||"").split(",");
       state.textStyle={font:tc[0],size:tc[1],weight:tc[2],spacing:tc[3],stroke:tc[4],
-                       glow:tc[5],arc:tc[6],y:tc[7],align:tc[8]};
+                       glow:tc[5],arc:tc[6],y:tc[7],align:tc[8],
+                       x:tc[9],opacity:tc[10],shadow:tc[11],color:tc[12]};
       var mc=String(parts[19]||"").split(":");
       var mpts=String(mc[1]||"").split(";").filter(Boolean).map(function(en){
         var f=en.split(".");
@@ -2659,6 +2686,15 @@ function buildTextStudio(){
   makeSliderRow(box,"text-stroke",t("textStroke"),0,100,T.stroke,function(v){
     state.textStyle.stroke=v; renderPreview();
   },"actText");
+  makeSliderRow(box,"text-opacity",t("textOpacity"),10,100,T.opacity,function(v){
+    state.textStyle.opacity=v; renderPreview();
+  },"actText");
+  makeSliderRow(box,"text-shadow",t("textShadow"),0,100,T.shadow,function(v){
+    state.textStyle.shadow=v; renderPreview();
+  },"actText");
+  makeSliderRow(box,"text-x",t("textX"),4,96,T.x,function(v){
+    state.textStyle.x=v; renderPreview();
+  },"actText");
   makeSliderRow(box,"text-glow",t("textGlow"),0,100,T.glow,function(v){
     state.textStyle.glow=v; renderPreview();
   },"actText");
@@ -2675,9 +2711,71 @@ function buildTextStudio(){
   makeSeg($("textAlignSeg"),
     [["left",t("alignLeft")],["center",t("alignCenter")],["right",t("alignRight")]],
     T.align,function(v){
-      pushUndo("actText"); state.textStyle.align=v; buildTextStudio(); renderPreview();
+      pushUndo("actText"); state.textStyle.align=v; state.textStyle.x=TEXT_ANCHOR[v]; buildTextStudio(); renderPreview();
     });
+  buildTextExtras();
 }
+/* ---------- colour, quotes, drag ---------- */
+var TEXT_COLORS=["","#ffffff","#111111","#ffd166","#ff8fa3","#9ad1ff","#b8f2c2"];
+var TEXT_QUOTES={ /* traditional proverbs, no named authors */
+  en:["Still waters run deep.","Every cloud has a silver lining.","Well begun is half done.","Slow and steady wins the race.",
+      "Where there is a will, there is a way.","The darkest hour is just before the dawn.","A smooth sea never made a skilled sailor.","Little by little, one travels far."],
+  ar:["من جدّ وجد","الصبر مفتاح الفرج","تفاءلوا بالخير تجدوه","القناعة كنز لا يفنى",
+      "خير الأمور أوسطها","في التأني السلامة وفي العجلة الندامة","لكل مجتهد نصيب","العلم نور"]
+};
+function buildTextExtras(){
+  var box=$("textColors"); box.innerHTML="";
+  var cur=state.textStyle.color;
+  function pick(v){ pushUndo("actText"); state.textStyle.color=v; buildTextExtras(); renderPreview(); }
+  TEXT_COLORS.forEach(function(v){
+    var b=document.createElement("button"); b.type="button"; b.className="swatch";
+    if(v)b.style.background=v; else b.textContent=t("textAuto");
+    b.setAttribute("aria-label",v||t("textAuto")); b.setAttribute("aria-pressed",String(cur===v));
+    b.addEventListener("click",function(){pick(v)});
+    box.appendChild(b);
+  });
+  var custom=document.createElement("input");
+  custom.type="color"; custom.className="swatch"; custom.value=cur||"#ffffff";
+  custom.setAttribute("aria-label",t("textColor"));
+  custom.addEventListener("change",function(){pick(custom.value)});
+  box.appendChild(custom);
+  var sel=$("quoteSelect"); sel.innerHTML="";
+  sel.appendChild(new Option(t("quotePick"),""));
+  (lang==="ar"?["ar","en"]:["en","ar"]).forEach(function(k){
+    var g=document.createElement("optgroup"); g.label=k==="ar"?"العربية":"English";
+    TEXT_QUOTES[k].forEach(function(q){ var o=new Option(q,q); o.dir=k==="ar"?"rtl":"ltr"; g.appendChild(o); });
+    sel.appendChild(g);
+  });
+}
+$("quoteSelect").addEventListener("change",function(){
+  if(!this.value)return;
+  pushUndo("actText"); state.text=this.value; $("textInput").value=this.value; this.value=""; renderPreview();
+});
+(function(){
+  var cv=$("preview"), drag=null;
+  function at(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}; }
+  function hit(p){ var b=textBox,m=.03; return !!b&&p.x>=b.x0-m&&p.x<=b.x1+m&&p.y>=b.y0-m&&p.y<=b.y1+m; }
+  cv.addEventListener("pointerdown",function(e){
+    var p=at(e); if(!hit(p)||e.button)return;
+    var T=state.textStyle, b=textBox;
+    /* start from where the text is drawn, which may differ from the stored anchor after clamping */
+    var ax=T.align==="left"?b.x0:(T.align==="right"?b.x1:(b.x0+b.x1)/2);
+    drag={dx:ax-p.x,dy:(b.y0+b.y1)/2-p.y,moved:false,from:p};
+    cv.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  cv.addEventListener("pointermove",function(e){
+    var p=at(e);
+    if(!drag){ cv.style.cursor=hit(p)?"grab":""; return; }
+    if(!drag.moved){ if(Math.abs(p.x-drag.from.x)+Math.abs(p.y-drag.from.y)<.008)return; pushUndo("actText"); drag.moved=true; }
+    state.textStyle.x=Math.round(clampNum((p.x+drag.dx)*100,50,4,96)*10)/10;
+    state.textStyle.y=Math.round(clampNum((p.y+drag.dy)*100,50,4,96)*10)/10;
+    cv.style.cursor="grabbing"; renderPreview();
+  });
+  function end(){ if(!drag)return; var moved=drag.moved; drag=null; cv.style.cursor=""; if(moved){ buildTextPos(); buildTextStudio(); renderPreview(); } }
+  cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
+  /* stop the page scrolling only when the finger starts on the text */
+  cv.addEventListener("touchstart",function(e){ if(hit(at(e.touches[0])))e.preventDefault(); },{passive:false});
+})();
 function validSavedPalette(en){
   return en&&typeof en.name==="string"&&Array.isArray(en.colors)&&
     en.colors.length>=2&&en.colors.length<=6&&
@@ -3309,6 +3407,7 @@ function applyDither(canvas){
     for(var x=0;x<w;x++){
       var n=(row[x&3]/15-.5)*5;
       var i=base+x*4;
+      if(!(data[i]|data[i+1]|data[i+2]))continue;
       data[i]+=n; data[i+1]+=n; data[i+2]+=n;
     }
   }
@@ -3597,7 +3696,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v2.9.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v3.8.0 · '+t("builtBy")+' Ahmed Rade · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -3738,7 +3837,7 @@ $("seedInput").addEventListener("keydown",function(e){
 });
 $("textInput").addEventListener("input",function(){
   if(!this.dataset.ck){ this.dataset.ck="1"; pushUndo("actText"); }
-  state.text=$("textInput").value.slice(0,60);
+  state.text=$("textInput").value.slice(0,TEXT_MAX);
   renderPreview();
 });
 $("textInput").addEventListener("blur",function(){ delete this.dataset.ck; });
@@ -3929,14 +4028,14 @@ function drawPreviewFrame(){
   animActive=true;
   render(canvas.getContext("2d"),cw,ch);
 }
-function animLoop(now){
+function animFrame(now){
   if(!animating)return;
   if(now-lastFrame>=33){
     lastFrame=now;
     animT=(now-animStart)/1000;
     drawPreviewFrame();
   }
-  animRaf=requestAnimationFrame(animLoop);
+  animRaf=requestAnimationFrame(animFrame);
 }
 function updateMotionUI(){
   var btn=$("animateBtn");
@@ -3952,7 +4051,7 @@ function syncAnimLoop(){
   cancelAnimationFrame(animRaf);
   if(animating&&!document.hidden&&previewVisible){
     animStart=performance.now()-animT*1000; lastFrame=0;
-    animRaf=requestAnimationFrame(animLoop);
+    animRaf=requestAnimationFrame(animFrame);
   }
 }
 function toggleAnimate(){
@@ -4368,7 +4467,7 @@ $("downloadAllBtn").addEventListener("click",function(){
 /* ---------- library: JSON backup, install, clear ---------- */
 $("exportJsonBtn").addEventListener("click",function(){
   var payload={
-    app:"wallora", version:3, appVersion:"2.9.0", exportedAt:new Date().toISOString(),
+    app:"wallora", version:3, appVersion:"3.8.0", exportedAt:new Date().toISOString(),
     lang:lang, state:clone(state),
     favorites:favorites, history:rollHistory, savedPalettes:savedPalettes,
     dailyStreak:dailyStreak
@@ -4412,7 +4511,7 @@ $("importJsonInput").addEventListener("change",function(e){
       state.customW=clampNum(state.customW,1600,200,8000);
       state.customH=clampNum(state.customH,1200,200,8000);
       state.seed=String(state.seed||"LEONIDA-4821").replace(/[|\s]+/g,"-").slice(0,40);
-      state.text=String(state.text||"").slice(0,60);
+      state.text=String(state.text||"").slice(0,TEXT_MAX);
       if(["top","center","bottom"].indexOf(state.textPos)<0)state.textPos="bottom";
       if(["duotone","overlay","clean"].indexOf(state.photoMode)<0)state.photoMode="duotone";
       if(!photoImg)state.photoOn=false;
@@ -4475,7 +4574,7 @@ function baseDesignState(){
     lockPreview:false, guides:false,
     engineParams:{}, exportSS:1, dither:true,
     layer:{on:false,type:"dots",opacity:38,scale:50,blend:"screen",colorIdx:3},
-    textStyle:{font:"serif",size:100,weight:600,spacing:0,stroke:0,glow:35,arc:0,y:87,align:"center"},
+    textStyle:{font:"serif",size:100,weight:600,spacing:0,stroke:0,glow:0,arc:0,y:87,align:"center",x:50,opacity:100,shadow:55,color:""},
     mesh:{on:false,points:[
       {x:.22,y:.24,c:"#ff2e88",r:72},{x:.82,y:.30,c:"#ff7a18",r:66},
       {x:.30,y:.82,c:"#7c4dff",r:78},{x:.85,y:.85,c:"#ffd166",r:54}]}
@@ -5050,7 +5149,7 @@ document.querySelectorAll("label.btn[for]").forEach(function(label){
       undoStack=keepUndo; redoStack=keepRedo;
     }catch(e){ restored=false; }
   }
-  if(restored)remixSource={name:"",style:state.style,seed:state.seed};
+  if(restored&&!(history.state&&history.state.wallora))remixSource={name:"",style:state.style,seed:state.seed};
   if(!restored){
     var d=window.devicePixelRatio||1, a=Math.round(screen.width*d), b=Math.round(screen.height*d);
     if(window.matchMedia("(pointer:coarse)").matches){
