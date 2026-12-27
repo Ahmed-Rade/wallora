@@ -543,3 +543,143 @@ footer a{display:inline-block;padding:14px 4px}
   [data-theme="dark"] h1 em{background-image:linear-gradient(92deg,color-mix(in srgb,var(--a1) 40%,white),color-mix(in srgb,var(--a2) 40%,white))}
   .this-device{width:100%;grid-column:1/-1}
   .btn.toggle-on>span{color:color-mix(in srgb,var(--a1) 45%,var(--ink))}
+
+/* Real + Generated */
+#rxBar{grid-column:1/-1;min-width:0;text-align:center}
+#rxBar .row,#rxInfo .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0;align-items:center}
+#rxBar .row.cats{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:3px}
+#rxBar .cats .btn{flex:none;min-height:40px;padding:6px 14px;font-size:.85rem}
+#rxBar [aria-pressed="true"],#rxInfo [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#rxInfo{min-width:0}
+#rxInfo .credit{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;font-size:.75rem;color:var(--muted)}
+#rxInfo .who{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+#rxInfo .lic{flex:none;color:inherit}
+#rxInfo .credit .btn{flex:none;min-width:40px;min-height:40px;padding:0}
+#metaStyle{overflow-wrap:anywhere}
+#randomBtn[hidden],.seed-chip[hidden]{display:none}
+#rxSheet{max-width:min(440px,92vw);max-height:80dvh;border:0;border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere;font-size:.85rem}
+#rxSheet a{color:inherit}
+#previewSection .stage{display:flex;justify-content:center}
+@media (max-width:640px){canvas#preview{max-height:66vh;max-height:66dvh}}
+
+/* v3.3 text overlay */
+#quoteSelect{margin-top:.5rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.swatch{width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 25%,transparent);cursor:pointer;padding:0;font-size:.7rem;background:transparent;color:inherit}
+.swatch[aria-pressed="true"]{outline:3px solid var(--b1,#b8205f);outline-offset:2px}
+input.swatch{overflow:hidden}
+
+/* v3.4 photo mode shows photo controls only; Edit text sheet */
+body.photo-ui .gen-only,body:not(.photo-ui) .gen-hide,.group.empty{display:none!important}
+.edit-row{display:flex;gap:.55rem;margin-top:.8rem}
+.edit-row .btn{flex:1;min-height:3rem}
+.device-pick{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-weight:600;font-size:.9rem}
+.device-pick select{flex:1;min-width:0}
+body.photo-ui .format-row{margin-top:.6rem}
+.text-sheet{position:fixed;z-index:45;inset-block:0;inset-inline-end:0;width:min(380px,48vw);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg);color:var(--ink);border-inline-start:1px solid var(--border);box-shadow:0 0 30px rgba(0,0,0,.3);padding:0 1rem calc(1rem + env(safe-area-inset-bottom))}
+.text-sheet[hidden]{display:none}
+.sheet-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:.6rem 0}
+.sheet-head h2{font-size:1rem;margin:0}
+body.text-editing{padding-inline-end:min(380px,48vw)}
+@media (max-width:900px) and (orientation:portrait){
+  body.text-editing{padding-inline-end:0;padding-bottom:52dvh}
+  .text-sheet{inset:auto 0 0 0;width:auto;height:48dvh;border-inline-start:0;border-top:1px solid var(--border);border-radius:20px 20px 0 0}
+  body.text-editing canvas#preview{max-height:46dvh}
+}
+.sheet-head .btn{flex:0 0 auto;min-width:5rem}
+
+/* v3.5 photo filters: compact scrolling panel so the preview stays in view */
+.fx-panel{max-height:28dvh;min-height:160px;overflow-y:auto;overscroll-behavior:contain;margin-top:.5rem;padding:0 4px;font-size:.85rem}
+#rxInfo .fx-panel .row.chips{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:3px}
+.fx-panel .chips .btn{flex:none;min-height:44px}
+.fx-panel h3{font-size:.85rem;margin:.6rem 0 0;text-align:center}
+.fx-slider{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2.6rem;align-items:center;gap:.5rem;min-height:40px}
+.fx-slider input{width:100%}
+.fx-slider output{text-align:end;font-variant-numeric:tabular-nums}
+.fx-reset{width:100%;margin-top:.4rem}
+body.enhancing canvas#preview{max-height:42dvh}
+body.enhancing #previewSection .stage{min-height:0}
+
+/* v3.6 polish */
+:root:root{--spring:cubic-bezier(.2,0,0,1)}
+.btn,.tool-btn,.segmented button{position:relative;overflow:hidden;min-height:48px;transition:transform .18s var(--spring),background-color .2s,color .2s,box-shadow .2s}
+.ripple{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;opacity:0}
+.btn[disabled]{box-shadow:none;filter:saturate(.4)}
+.btn[aria-busy="true"]{opacity:.8}
+.btn[aria-busy="true"]::after{content:"";flex:none;width:1em;height:1em;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* one primary action (Set wallpaper): Enhance and Edit text are secondary */
+.edit-row .btn.primary{background:var(--glass-strong);color:var(--ink);border-color:var(--border);box-shadow:none}
+.edit-row .btn[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+/* mode switch reads as one control, distinct from category chips */
+#rxBar .row.mode{width:fit-content;max-width:100%;margin-inline:auto;gap:2px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--glass)}
+#rxBar .mode .btn{border-color:transparent;background:transparent}
+#rxBar .mode .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#rxBar .cats .btn,#rxInfo .credit .btn,.fx-panel .chips .btn,summary{min-height:48px}
+#rxInfo .credit .btn{min-width:48px}
+#rxBar .row.cats,.fx-panel .row.chips{mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);padding-inline:12px}
+.fx-slider{min-height:48px}.fx-slider input{height:44px}
+.fx-panel{border-block:1px solid var(--border);animation:sheet-in .22s var(--spring)}
+.text-sheet:not([hidden]){animation:sheet-in .22s var(--spring)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(12px)}}
+body.text-editing canvas#preview{cursor:grab;touch-action:none}
+body.text-editing canvas#preview:active{cursor:grabbing}
+/* small and short screens: the wallpaper comes first */
+@media (max-width:640px),(max-height:600px){
+ header{margin:0 0 .5rem;gap:.5rem;align-items:center}
+ header .sub{display:none}
+ header h1{font-size:min(1.45rem,6.4vw)}
+ header h1 br{display:none}
+ header .brand{margin-bottom:.15rem}
+}
+@media (orientation:landscape) and (max-height:600px){canvas#preview,body.enhancing canvas#preview{max-height:70dvh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.small,#rxBar .mode .btn,select.text-input,.adv>summary,#rxBar .cats .btn{min-height:48px}
+#controls button,.hist-item,footer button,.swatch{min-height:48px}
+.swatch{width:3rem;height:3rem}
+#rxBar .row.cats,#rxInfo .fx-panel .row.chips{padding-inline:12px}
+#rxBar .row.mode{flex-wrap:nowrap;border-radius:28px}
+#rxBar .mode .btn{min-width:0;padding-inline:min(1.1rem,4vw)}
+
+/* v3.7 consistency: same slot for every main button in All, Real and Generated */
+#previewSection{--ph:42dvh}
+#previewSection .stage{height:calc(var(--ph) + 2rem);min-height:0;padding:1rem;align-items:center}
+#previewSection canvas#preview,body.enhancing #previewSection canvas#preview,body.text-editing #previewSection canvas#preview{max-height:var(--ph)}
+body.enhancing #previewSection,body.text-editing #previewSection{--ph:38dvh}
+@media (orientation:landscape) and (max-height:600px){#previewSection,body.enhancing #previewSection{--ph:64dvh}}
+#previewSection .actions:not(.gen-only),body:not(.photo-ui) #previewSection .gen-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+#previewSection .actions .btn{margin:0;width:100%;height:100%}
+#surpriseBtn{order:1;grid-column:1/-1}
+#setWallBtn{order:2}
+#downloadBtn{order:3}
+#favBtn{order:4}
+#undoBtn{order:5}
+#randomBtn{order:6}
+#rollBtn{order:7}
+.edit-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#editTextBtn{order:-1}
+#footerWhatsNew,footer a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
+
+/* v3.8 */
+#wallSheet .btn{background:#ffffff1f}
+#rxSheet{width:min(440px,92vw)}
+#rxSheet .sheet-close{position:sticky;top:0;float:inline-end;margin-inline-start:12px;background:var(--bg);z-index:1}
+#rxSheet .row{padding:10px 0;border-bottom:1px solid var(--border);line-height:1.7}
+#rxSheet a{unicode-bidi:isolate;text-underline-offset:3px}
+@media (min-width:900px),(orientation:landscape) and (max-height:600px){
+ header{margin:0 0 .5rem;align-items:center}
+ header .sub{display:none}
+ header h1{font-size:1.6rem!important}
+ header h1 br{display:none}
+ header .brand{margin-bottom:.15rem}
+ #rxBar{display:flex;align-items:center;gap:12px}
+ #rxBar .row.mode{flex:none;margin:0}
+ #rxBar .row.cats{flex:1;min-width:0;margin:0}
+}
+@media (max-width:640px){
+ header h1{font-size:min(1.45rem,6.4vw)!important}
+ header .brand,header .tool-btn{font-size:min(.9rem,4.2vw)}
+}
+@media (min-width:900px),(orientation:landscape) and (max-height:600px){header h1{max-width:none}}
+#rxSheet .row a:last-child{white-space:nowrap}
