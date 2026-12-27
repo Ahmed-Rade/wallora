@@ -1,0 +1,59 @@
+name: Extract photos and tools
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract assets/photos and tools only
+        run: |
+          python3 - <<'PY'
+          import zipfile, shutil, pathlib
+          z = zipfile.ZipFile('wallora-v380-full.zip')
+          names = z.namelist()
+          print('zip entries:', len(names))
+          for n in names:
+              print(n)
+          count = 0
+          photos = 0
+          tools = 0
+          for n in names:
+              if n.endswith('/'):
+                  continue
+              parts = n.split('/')
+              rel = None
+              for i in range(len(parts) - 1):
+                  if parts[i] == 'assets' and parts[i+1] == 'photos':
+                      rel = '/'.join(parts[i:])
+                      break
+                  if parts[i] == 'tools':
+                      rel = '/'.join(parts[i:])
+                      break
+              if not rel:
+                  continue
+              dest = pathlib.Path(rel)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              with z.open(n) as src, open(dest, 'wb') as out:
+                  shutil.copyfileobj(src, out)
+              count += 1
+              if rel.startswith('assets/photos/'):
+                  photos += 1
+              if rel.startswith('tools/'):
+                  tools += 1
+          print('extracted', count, 'photos entries', photos, 'tools entries', tools)
+          if photos < 85:
+              raise SystemExit('expected at least 85 assets/photos entries')
+          if tools < 1:
+              raise SystemExit('expected tools entries')
+          PY
+          rm wallora-v380-full.zip
+          rm .github/workflows/extract-photos-tools.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets/photos tools wallora-v380-full.zip .github/workflows/extract-photos-tools.yml
+          git status --short
+          git commit -m "Wallora v3.8.0 integrated real photos filters text polish"
+          git push
