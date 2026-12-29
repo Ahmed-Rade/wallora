@@ -50,7 +50,7 @@ The same Wallora, packaged with native extras:
 - No internet permission
 - Permission: `SET_WALLPAPER`. Android 8–9 also asks for storage access to save to the gallery
 
-**Install:** download the [Pre-release 0.9.0 APK](https://github.com/Ahmed-Rade/wallora/releases/tag/v0.9.0-pre) from Releases and sideload it. Google Play release is planned; version 1.0 is reserved for Play. Older numbered releases were internal builds.
+**Install:** download the [Pre-release 0.9.0 APK](https://github.com/Ahmed-Rade/wallora/releases/tag/v0.9.0-pre) from Releases and sideload it. Google Play release is planned; version 1.0 is reserved for Play.
 
 Inside the app, `window.WalloraBridge` connects the page to Android: `setWallpaper`, `saveToGallery`, `shareImage`, `haptic` and `setTheme`.
 
