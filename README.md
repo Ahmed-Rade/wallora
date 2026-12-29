@@ -50,7 +50,7 @@ The same Wallora, packaged with native extras:
 - No internet permission
 - Permission: `SET_WALLPAPER`. Android 8–9 also asks for storage access to save to the gallery
 
-**Install:** sideload the APK from Releases when one is published. Google Play is planned.
+**Install:** download the [Pre-release 0.9.0 APK](https://github.com/Ahmed-Rade/wallora/releases/tag/v0.9.0-pre) from Releases and sideload it. Google Play release is planned; version 1.0 is reserved for Play. Older numbered releases were internal builds.
 
 Inside the app, `window.WalloraBridge` connects the page to Android: `setWallpaper`, `saveToGallery`, `shareImage`, `haptic` and `setTheme`.
 
@@ -73,8 +73,8 @@ The script copies the web files into the app, so both share one source. Set `WEB
 HTML, CSS, JavaScript and Canvas with no runtime libraries. The Android shell is plain Java with a WebView.
 
 ## Roadmap
-- [ ] Publish the APK
-- [ ] Google Play release
+- [x] Publish the APK in Releases (pre-release 0.9.0)
+- [ ] Google Play release (1.0)
 
 ## Contributing
 Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -96,7 +96,7 @@ Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Version
 
-Pre-release 0.9.0
+Current: pre-release 0.9.0 (web + Android). Version 1.0 is reserved for the Google Play release.
 
 ## License and credit
 Code: [MIT](LICENSE). Photos keep their own licenses, listed in the app’s photo credits. Built by [Ahmed Rade](https://ahmed-rade.github.io/portfolio/).
