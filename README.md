@@ -100,3 +100,8 @@ Pre-release 0.9.0
 
 ## License and credit
 Code: [MIT](LICENSE). Photos keep their own licenses, listed in the app’s photo credits. Built by [Ahmed Rade](https://ahmed-rade.github.io/portfolio/).
+
+## Contact / Support
+
+Built by Ahmed Rade. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
+
