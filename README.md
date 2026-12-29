@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/images/icon-512.png" width="96" alt="Wallora icon"></p>
+
 <h1 align="center">Wallora</h1>
 <p align="center"><b>Your next wallpaper is one tap away.</b><br>Real photos and generative art at your screen’s exact size. On the web and on Android.</p>
 
@@ -91,10 +93,6 @@ Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 **[جرّب والورا الآن](https://ahmed-rade.github.io/wallora/)**
 
 </div>
-
-## Screenshots
-
-_Screenshots coming soon._
 
 ## Version
 
