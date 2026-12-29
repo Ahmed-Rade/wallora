@@ -2,6 +2,21 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
+<script>/* Theme, language and shell classes before first paint; reveal once every script has run. */
+(function(){var r=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("wallpaper-generator-v2"))||{}}catch(e){}
+var t=s.theme==="dark"||s.theme==="light"?s.theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+r.setAttribute("data-theme",t);r.style.colorScheme=t;
+var l=s.lang==="ar"||s.lang==="en"?s.lang:/^ar(-|_|$)/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"")?"ar":"en";
+if(l==="ar"){r.lang="ar";r.dir="rtl"}
+if(window.WalloraBridge)r.classList.add("in-app");
+if(window.WalloraBridge||matchMedia("(pointer: coarse)").matches)r.classList.add("lite");
+r.classList.add("boot");
+function show(){r.classList.remove("boot")}
+document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(show)});setTimeout(show,3000)})();</script>
+<style>html{background:#f4f1fa}html[data-theme="dark"]{background:#0d0918}html.boot body{visibility:hidden}</style>
+<script>/* Hide Install inside the Android app or an installed web app. */
+(function(){var n=navigator,m=window.matchMedia;if(window.WalloraBridge||/WalloraApp/.test(n.userAgent)||location.href.indexOf("file:///android_asset/")===0||n.standalone===true||(m&&m("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches)||document.referrer.indexOf("android-app://")===0)document.documentElement.classList.add("no-install")})();</script>
+<style>html.no-install #installBtn{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>Wallora — Generative Wallpapers by Ahmed Rade</title>
@@ -195,7 +210,7 @@
           <div class="queue-bar" id="queueBar"></div>
         </div>
       </div>
-      <details class="adv"><summary data-i18n="customize">Customize</summary>
+      <details class="adv"><summary data-i18n="moreActions">More actions</summary>
 <div class="actions secondary">
         <button class="gen-only btn small" id="animateBtn" type="button" aria-pressed="false">
           <svg id="animateIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>
@@ -327,6 +342,7 @@
           <button class="btn small" id="resetParamsBtn" type="button"><span data-i18n="resetParams"></span></button></div>
         <div id="engineSliders"></div>
         <div id="sliders"></div>
+        <div id="moreSliders"></div>
       </div>
 
       <div class="group gen-only">
@@ -580,8 +596,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toastText"></span></div>
 
 <script src="assets/photos/photos-data.js"></script>
+<script src="assets/js/font-arabic.js"></script>
 <script src="assets/js/app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 <script src="assets/js/real.js"></script>
+<script src="assets/js/preview.js" defer></script>
+<script src="assets/js/tour.js" defer></script>
 </body>
 </html>
