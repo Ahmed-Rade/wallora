@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   Wallora — a generative wallpaper studio by Ahmed Rade.
+   Wallora — a generative wallpaper studio by Ahmed Radi.
    Sixteen seeded canvas engines, curated palettes, shareable designs.
    Everything renders locally; favorites/history/preferences persist in
    localStorage when available and degrade gracefully when it is not.
@@ -3847,7 +3847,7 @@ function applyLang(){
     el.textContent=t(el.getAttribute("data-i18n"));
   });
   $("footer").innerHTML=
-    '<span class="credit">'+t("brand")+'</span> v5.10.0 · '+t("builtBy")+' Ahmed Rade · '+
+    '<span class="credit">'+t("brand")+'</span> v5.10.0 · '+t("builtBy")+' Ahmed Radi · '+
     '<a href="https://ahmed-rade.github.io/portfolio/" target="_blank" rel="noopener">'+t("portfolio")+'</a> · '+
     '<a href="https://github.com/Ahmed-Rade/wallora" target="_blank" rel="noopener">'+t("source")+'</a> · '+
     '<button class="footer-link" id="footerWhatsNew" type="button">'+t("whatsNew")+'</button><br>'+
@@ -4918,14 +4918,14 @@ $("remixDailyBtn").addEventListener("click",function(){
 
 /* ---------- community gallery: curated showcase, rendered live ---------- */
 var GALLERY=[
-  {id:"afterglow",en:"Leonida Afterglow",ar:"وهج ليونيدا",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+  {id:"afterglow",en:"Leonida Afterglow",ar:"وهج ليونيدا",authorEn:"Ahmed Radi",authorAr:"Ahmed Radi",
    style:"vice",palette:"vice",seed:"AFTERGLOW-77",complexity:68,glow:76,grain:14,vignette:34,
    params:[72,60,55],layer:{on:true,type:"dots",opacity:26,scale:55,blend:"screen",colorIdx:3}},
   {id:"neonrain",en:"Neon Rain District",ar:"حيّ المطر النيوني",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
    style:"synthcity",palette:"violet",seed:"GRID-2077",complexity:72,glow:82,grain:12,vignette:30,params:[70,80,55]},
   {id:"polar",en:"Polar Silence",ar:"صمت قطبي",authorEn:"Community pick",authorAr:"اختيار المجتمع",
    style:"borealis",palette:"aurora",seed:"POLAR-1109",complexity:60,glow:74,grain:8,vignette:26,params:[68,62,70]},
-  {id:"sahra",en:"Sahra First Light",ar:"أول ضوء على الصحراء",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+  {id:"sahra",en:"Sahra First Light",ar:"أول ضوء على الصحراء",authorEn:"Ahmed Radi",authorAr:"Ahmed Radi",
    style:"dunes",palette:"desert",seed:"SAHRA-0512",complexity:58,glow:55,grain:16,vignette:38,params:[62,70,48]},
   {id:"moontide",en:"Moon Tide",ar:"مدّ القمر",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
    style:"waves",palette:"ocean",seed:"TIDE-8840",complexity:66,glow:52,grain:10,vignette:32,params:[68,58,64]},
@@ -4934,13 +4934,13 @@ var GALLERY=[
    params:[60,72,66],layer:{on:true,type:"star",opacity:30,scale:50,blend:"screen",colorIdx:3}},
   {id:"poster9",en:"Poster No. 9",ar:"ملصق رقم 9",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
    style:"bauhaus",palette:"crimson",seed:"POSTER-0909",complexity:52,glow:42,grain:18,vignette:22,params:[66,55,40]},
-  {id:"inkmotion",en:"Ink in Motion",ar:"حبر في حركة",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+  {id:"inkmotion",en:"Ink in Motion",ar:"حبر في حركة",authorEn:"Ahmed Radi",authorAr:"Ahmed Radi",
    style:"calligraphy",palette:"emerald",seed:"NOOR-3141",complexity:62,glow:60,grain:10,vignette:34,params:[66,72,58]},
   {id:"inkpetals",en:"Ink & Petals",ar:"حبر وبتلات",authorEn:"Community pick",authorAr:"اختيار المجتمع",
    style:"marble",palette:"sakura",seed:"VELVET-5512",complexity:70,glow:48,grain:12,vignette:28,params:[68,64,72]},
   {id:"emberbloom",en:"Ember Bloom",ar:"تفتّح الجمر",authorEn:"Wallora Studio",authorAr:"استوديو والورا",
    style:"fractal",palette:"crimson",seed:"EMBER-2600",complexity:74,glow:78,grain:10,vignette:36,params:[72,62,58]},
-  {id:"velvetribbons",en:"Velvet Ribbons",ar:"أشرطة مخملية",authorEn:"Ahmed Rade",authorAr:"Ahmed Rade",
+  {id:"velvetribbons",en:"Velvet Ribbons",ar:"أشرطة مخملية",authorEn:"Ahmed Radi",authorAr:"Ahmed Radi",
    style:"aurora",palette:"violet",seed:"VELVET-2210",complexity:56,glow:80,grain:8,vignette:28,params:[64,70,60]},
   {id:"contours",en:"Contour Country",ar:"بلاد الكنتور",authorEn:"Community pick",authorAr:"اختيار المجتمع",
    style:"topo",palette:"forest",seed:"ATLAS-4410",complexity:72,glow:46,grain:12,vignette:30,params:[70,62,55]}

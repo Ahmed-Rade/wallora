@@ -99,9 +99,9 @@ Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Current: pre-release 0.9.0 (web + Android). Version 1.0 is reserved for the Google Play release.
 
 ## License and credit
-Code: [MIT](LICENSE). Photos keep their own licenses, listed in the app’s photo credits. Built by [Ahmed Rade](https://ahmed-rade.github.io/portfolio/).
+Code: [MIT](LICENSE). Photos keep their own licenses, listed in the app’s photo credits. Built by [Ahmed Radi](https://ahmed-rade.github.io/portfolio/).
 
 ## Contact / Support
 
-Built by Ahmed Rade. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
+Built by Ahmed Radi. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
 
