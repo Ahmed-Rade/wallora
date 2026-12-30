@@ -258,7 +258,7 @@ var I18N = {
       collectionEmpty:"Nothing here yet — favorite a design you love or roll a few seeds, and they'll collect here.",
       collectionNoMatch:"No design matches — clear the search or pick another filter.",
       removeDesign:"Remove from collection", toastCollectionRemoved:"Removed from your collection",
-      share:"Share", 
+      share:"Share", moreCreate:"Create", morePreview:"Preview", 
       
       
       
@@ -273,7 +273,7 @@ var I18N = {
       actDaily:"Daily design", actGallery:"Gallery design", actRemix:"Remix", actCollection:"Collection design",
       whatsNew:"What's new", whatsNewTitle:"What's new in Wallora 5.3",
       whatsNewIntro:"Steadier header, gentler background work.",
-      whatsNewItems:["Language, theme and tour buttons stay in the same place in English and Arabic.","A short guided tour, replayable from the ? button.","Lock and Home previews, auto switch and the Next widget on Android.","35 engines and 90 real photos."],
+      whatsNewItems:["Language, theme and tour buttons stay in the same place in English and Arabic.","A short guided tour, replayable from the ? button.","Lock and Home previews, auto switch and the Next widget on Android.","35 engines and 131 real photos."],
       gotIt:"Got it",
       onboardTitle:"New here? Your first wallpaper takes three steps",
       onboardText:"Wallora draws everything locally in your browser — no uploads, no account. Start with today's design below, or roll your own:",
@@ -402,7 +402,7 @@ var I18N = {
       collectionEmpty:"لا شيء هنا بعد — فضّل تصميمًا يعجبك أو جرّب بضع بذور، وستتجمع هنا.",
       collectionNoMatch:"لا تصميم يطابق — امسح البحث أو اختر مرشّحًا آخر.",
       removeDesign:"إزالة من المجموعة", toastCollectionRemoved:"أُزيل من مجموعتك",
-      share:"شارك", 
+      share:"شارك", moreCreate:"إنشاء", morePreview:"معاينة", 
       
       
       
@@ -417,7 +417,7 @@ var I18N = {
       actDaily:"تصميم اليوم", actGallery:"تصميم المعرض", actRemix:"إعادة مزج", actCollection:"تصميم من المجموعة",
       whatsNew:"ما الجديد", whatsNewTitle:"ما الجديد في والورا 5.3",
       whatsNewIntro:"ترويسة أثبت وعمل أهدأ في الخلفية.",
-      whatsNewItems:["أزرار اللغة والمظهر والجولة تبقى في مكانها بالعربية والإنجليزية.","جولة قصيرة يمكن إعادتها من زر ?.","معاينة شاشة القفل والرئيسية، والتبديل التلقائي وأداة «التالي» على أندرويد.","35 محركًا و90 صورة حقيقية."],
+      whatsNewItems:["أزرار اللغة والمظهر والجولة تبقى في مكانها بالعربية والإنجليزية.","جولة قصيرة يمكن إعادتها من زر ?.","معاينة شاشة القفل والرئيسية، والتبديل التلقائي وأداة «التالي» على أندرويد.","35 محركًا و131 صورة حقيقية."],
       gotIt:"فهمت",
       onboardTitle:"جديد هنا؟ أول خلفية لك في ثلاث خطوات",
       onboardText:"والورا ترسم كل شيء محليًا داخل متصفحك — بلا رفع وبلا حساب. ابدأ بتصميم اليوم بالأسفل، أو اصنع تصميمك:",
@@ -3791,7 +3791,7 @@ function setTheme(theme){
   document.documentElement.style.colorScheme=theme;
   document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
     m.removeAttribute("media");
-    m.setAttribute("content",theme==="dark"?"#0d0918":"#f4f1fa");
+    m.setAttribute("content",theme==="dark"?"#101312":"#F7F8F7");
   });
   updateThemeLabel();
 }
@@ -5366,7 +5366,7 @@ ar:{btn:"تعيين كخلفية",save:"حفظ الصورة",share:"مشاركة
  ios:"١. اضغط مشاركة ثم «حفظ الصورة».\n٢. افتحها في تطبيق الصور واضغط مشاركة.\n٣. اختر «استخدام كخلفية».",
  mac:"احفظ الملف ثم انقر عليه بالزر الأيمن في Finder واختر تعيينه كصورة لسطح المكتب.",win:"احفظ الملف ثم انقر عليه بالزر الأيمن واختر تعيينه كخلفية لسطح المكتب.",other:"احفظ الصورة ثم اخترها من إعدادات الخلفية في جهازك."}};
 var dl=$("downloadBtn"),b=document.createElement("button");b.type="button";b.className="btn primary";b.id="setWallBtn";
-dl.parentNode.insertBefore(b,dl);dl.classList.remove("primary");
+document.querySelector(".dock-hero").appendChild(b);dl.classList.remove("primary");
 function label(){b.textContent=T[lang].btn}
 label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
 var d=document.createElement("dialog");d.id="wallSheet";document.body.appendChild(d);
@@ -5624,3 +5624,6 @@ if(window.FontFace&&window.WALLORA_ARABIC_FONT){
 }
 })();
 
+
+/* More: the dock button drives the details panel. */
+(function(){var b=document.getElementById("moreBtn"),d=document.getElementById("moreBox");if(!b||!d)return;b.onclick=function(){d.open=!d.open};d.addEventListener("toggle",function(){b.setAttribute("aria-expanded",String(d.open))})})();

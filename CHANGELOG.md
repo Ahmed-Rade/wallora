@@ -1,5 +1,117 @@
 # Changelog
 
+## Pre-release 0.9.3 — 2026-12-30
+- Flat, consistent interface chrome with a thoughtful three-row action dock under the preview.
+- Set wallpaper is the single primary action; Surprise me, Favorite, Edit text, Enhance/Roll and More keep stable positions.
+- Search, Enhance, text sheet, dialogs and toast now share the same spacing, radii and touch-target tokens.
+- More actions are grouped as Create, Preview and Share in English and Arabic.
+- Metadata corrected to 35 engines and 131 license-verified photos; service-worker cache v5105.
+
+## v5.8.0 (Android 5.1, 51)
+- Light twins for all 12 palettes; Surprise balances light, dark and AMOLED; Randomize visits light every third press.
+- Calligraphy is now scattered Arabic letters (Aref Ruqaa, OFL).
+- Round color selectors with one selected ring.
+- Ridge and the plain waves, dunes, bloom and marble recipes left out of Surprise.
+
+## v5.7.0 (Android 5.0, 50)
+- Surprise uses 103 reviewed recipes across 35 engines, with anti-repeat rotation and category/mood variety.
+- Real Surprise also rotates photo categories.
+
+## 5.6.0 (Android 4.9)
+- New compositions for 18 more engines, redesigned borealis, marble and calligraphy (new seeds only).
+- Engine sliders work on reworked compositions.
+
+## 5.5.0 (Android 4.8)
+- New seed-driven compositions on 17 engines (new seeds only; older seeds unchanged).
+
+## 5.4.0 (Android 4.7)
+- New seed-driven framing (mirror, zoom, position) on 20 engines; older seeds unchanged.
+- Surprise reaches all 35 engines; recent engines and framings are not repeated.
+
+## 5.3.1 (Android 4.6)
+- Auto switch screen redesigned to match the app (theme, language, right-to-left, large text)
+
+## 5.3.0 (Android 4.5)
+- Header buttons stay in the same place in English and Arabic
+- Unprompted rotation rendering and thumbnail prerender wait for a pause
+- What's New text updated; dialog background opaque
+- 35 engines, 90 photos, tour, Lock/Home preview, auto switch, widget
+
+## 5.2.0 (Android 4.4)
+- Tour scrolls, then moves the spotlight, then shows the card
+- Theme, language and layout ready before first paint
+
+## 5.1.0 (Android 4.3)
+- Tour: persistent spotlight that glides between steps; first run waits for load and fonts
+- Language and theme saved immediately and applied before first paint
+- Android: app theme kept natively for launch background
+
+## 5.0.0 (Android 4.2)
+- One native source for widget and auto switch, with All and photo favorites
+- Smooth animated Lock/Home preview, follows theme
+- Short first-launch tour
+- Alignment fixes
+
+## 4.9.0 (Android 4.1)
+- Richer glow on every engine
+- Lock and home screen preview
+- No tap square
+- Widget Next follows the selected source
+- Larger backup import limit
+
+## v4.8.0 — 2026-12-27
+- Fixed: SynthCity, Dunes, Calligraphy and other effects glowed less on large exports. Removed the 1400px radius cap; wide sun halos (Vice Sunset, Dunes, SynthCity) now get past the browser's 256px blur limit. 2x supersampling is skipped when it would hit that limit. The smallest phone preview can still look slightly brighter than the export on the three sun engines.
+- Fixed: grain and the noise layer now scale with the image, so they no longer nearly vanish on large exports. Exports and grain at sizes above 370px wide look different from v4.7.
+- Auto switch redraws Generated and Favorites images once, on the next Auto switch tap or app resume.
+- One flower candidate (California poppies; author and licence to be confirmed, not downloaded). Android 3.8. Not built or run on a device. Cache v42.
+- Known: Glow has no effect on Bauhaus and the 20 newer engines, in preview or export.
+
+## v4.7.0 — 2026-12-27
+- Fixed: Clear history now clears Recent, Edit history and undo/redo; opening or reloading the app no longer records an entry. Clearing is saved immediately. Favorites and saved palettes are kept. The button also appears under History and seed.
+- A pinned copy of the preview stays on screen while controls are used and the main preview is scrolled away, with slider value labels.
+- Hold for before: compares with the design before the last change.
+- Three more flower candidates (not downloaded). Android 3.7. Not run on a device. Cache v41.
+
+## v4.6.0 — 2026-12-27
+- Customize shows Looks, Complexity, Glow and two color buttons; the rest is in closed sections. Real photo filters show three sliders, then "More sliders". The preview's second "Customize" is now "More actions".
+- Smoother photo scaling; newly added photos are stored at 2400px (re-add old ones to upgrade).
+- harvest.py can add one category (`harvest.py flowers 40`); fetch_candidates.py can fetch one category. Fixed a crash on hand-added candidates without thumbnails. No photos added.
+- Android 3.6. Not run on a device. Cache v40.
+- Headless Chromium, 390px, 4x CPU throttle, median of 5 (before → after): Customize height 4411 → 784px; visible sliders 12 → 2; visible controls 69 → 10; open 56 → 30ms; load 833 → 775ms; startup long tasks 857 → 870ms; engine draw median 18 → 19ms (last three unchanged within noise).
+
+## v4.5.1 — 2026-12-27
+- Install app and its tip are hidden in the Android app and in installed web apps.
+- Fixed: Auto switch source, category, screen and interval are saved as soon as they are picked, so the widget follows them.
+- Auto switch opens at once; Generated and Favorites images render in the background at screen size. Real photos saved as favorites no longer render black. Android 3.5. Not run on a device. Cache v39.
+
+## v4.5.0 — 2026-12-27
+- Android 3.4: Export JSON and ZIP downloads open the system Save dialog; Import accepts .json files from any file app; web-only Install, share and copy-link controls are hidden. Not compiled or run on a device.
+- Fixed: cleared history came back on the next launch. Cache v38.
+
+## v4.4.0 — 2026-12-27
+- Engine thumbnails are saved between launches, drawn during idle time and shown with a shimmer while pending. Cache v37.
+- Fixed: oversized remove buttons covered favorite thumbnails.
+
+## v4.3.0 — 2026-12-27
+- Fixed: huge circles over palette names (a photo filter style hit palette buttons).
+- Palettes are one row of chips, engines a dense grid, Size is collapsed. Cache v36.
+
+## v4.2.0 — 2026-12-27
+- Widget redesigned: glass card, next icon, 2x1 and 2x2, dark/light, Arabic. Tapping it no longer clears the open app. Android 3.3. Not compiled or run on a device.
+- Redrew Silk Mesh, Deep Nebula and Star Trails (saved designs using them will look different). Cache v35.
+
+## v4.1.0 — 2026-12-27
+- Android: auto switch can use Generated or Favorites (rendered when Auto switch is tapped); home screen Next wallpaper widget. Not compiled or run on a device.
+- Auto switch button moved below the other actions; balanced headline. Cache v34.
+
+## v4.0.0 — 2026-12-27
+- 10 new engines with Surprise recipes: Bokeh Glow, Star Trails, Alpine Dawn, Quiet Arches, Retro Sunset, Moonlit Sea, Lantern Night, Firefly Meadow, Glass Orbs, Night Terrazzo. Cache v33.
+- Android: in-app Auto switch button. Not compiled or run on a device.
+
+## v3.9.0 — 2026-12-27
+- Android 2.4: auto switch for bundled real photos (every 1h, 2h, day or custom hours; category; home/lock/both; no repeats until all are shown). Long-press the app icon for Auto switch and Next wallpaper. Not yet compiled or run on a device.
+- Web: the Set wallpaper sheet explains that websites can't switch wallpapers. Cache v32.
+
 ## v3.8.0 — 2026-12-27
 - Fixed: reloading showed "You're remixing a shared design" for your own design.
 - Fixed: Set wallpaper sheet buttons were unreadable in the light theme.

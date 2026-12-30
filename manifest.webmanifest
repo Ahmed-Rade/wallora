@@ -6,8 +6,8 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#12081f",
-  "theme_color": "#0d0918",
+  "background_color": "#101312",
+  "theme_color": "#101312",
   "screenshots": [
     { "src": "assets/images/readme-web.png", "sizes": "412x900", "type": "image/png", "form_factor": "narrow" },
     { "src": "assets/images/readme-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide" }

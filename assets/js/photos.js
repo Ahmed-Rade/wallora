@@ -51,7 +51,7 @@ function open(p,from){cur=p;img=null;last=from;var d=$("phDialog");d.textContent
  var m=el("p");m.id="phMsg";m.setAttribute("role","status");row.append(fb,btn(t("close"),function(){d.close()}));d.append(row,m);d.showModal();
  load(p,function(i){if(cur===p){img=i;preview()}},function(){say(t("fail"))})}
 document.addEventListener("DOMContentLoaded",function(){
- $("phTabs").onclick=function(e){var b=e.target.closest("button");if(b){tab=b.dataset.tab;render()}};
+ $("phTabs").onclick=function(e){var b=e.target.closest("button");if(b){tab=b.dataset.tab;render();if(window.walloraPick&&tab!=="photos"&&tab!=="credits")walloraPick(tab==="favs"?"favs":localStorage.getItem("wallora-mode")||"all")}};
  $("phDialog").addEventListener("close",function(){if(tab==="favs")render();else if(last)last.focus()});
  window.addEventListener("keydown",function(e){if(tab!=="gen")e.stopPropagation()},true);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});render()});

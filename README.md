@@ -4,7 +4,7 @@
 <p align="center"><b>Your next wallpaper is one tap away.</b><br>Real photos and generative art at your screen’s exact size. On the web and on Android.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.0_pre--release-7c4dff" alt="Version 0.9.0 pre-release">
+  <img src="https://img.shields.io/badge/version-0.9.3_pre--release-7c4dff" alt="Version 0.9.3 pre-release">
   <img src="https://img.shields.io/badge/PWA-offline-0f766e" alt="Offline PWA">
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
@@ -22,6 +22,9 @@
 <img src="assets/images/readme-web.png" alt="Wallora web app" width="300">
 
 ## Features
+- **First-launch tour**: five steps, skippable and replayable from the ? button
+- **Lock/Home preview** of the wallpaper before you set it
+- **Android auto switch** and a **Next widget**
 - **131 real photos** by category, with photographer, source and license shown in the app
 - **Photo filters**: Vivid, Warm, Cool, Mono, Sepia and Fade presets; brightness, contrast, saturation, warmth, vignette, grain, background blur, AMOLED black and duotone
 - **Text**: captions and English or Arabic proverbs; drag to place, choose font, color and shadow
@@ -50,7 +53,7 @@ The same Wallora, packaged with native extras:
 - No internet permission
 - Permission: `SET_WALLPAPER`. Android 8–9 also asks for storage access to save to the gallery
 
-**Install:** download the [Pre-release 0.9.0 APK](https://github.com/Ahmed-Rade/wallora/releases/tag/v0.9.0-pre) from Releases and sideload it. Google Play release is planned; version 1.0 is reserved for Play.
+**Install:** download the [Pre-release 0.9.3 APK](https://github.com/Ahmed-Rade/wallora/releases/tag/v0.9.3-pre) from Releases and sideload it. Google Play release is planned; version 1.0 is reserved for Play.
 
 Inside the app, `window.WalloraBridge` connects the page to Android: `setWallpaper`, `saveToGallery`, `shareImage`, `haptic` and `setTheme`.
 
@@ -73,7 +76,7 @@ The script copies the web files into the app, so both share one source. Set `WEB
 HTML, CSS, JavaScript and Canvas with no runtime libraries. The Android shell is plain Java with a WebView.
 
 ## Roadmap
-- [x] Publish the APK in Releases (pre-release 0.9.0)
+- [x] Publish the APK in Releases (pre-release 0.9.3)
 - [ ] Google Play release (1.0)
 
 ## Contributing
@@ -86,6 +89,7 @@ Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - ١٣١ صورة حقيقية مع مرشّحات ونص فوق الصورة
 - ٣٥ محرّكًا فنيًا، مع «فاجئني» و«ألوان جديدة»
+- جولة تعريفية، ومعاينة شاشة القفل والرئيسية، والتبديل التلقائي وأداة «التالي» على أندرويد
 - تعيين خلفية الشاشة الرئيسية أو القفل أو كلتيهما من تطبيق أندرويد
 - واجهة عربية وإنجليزية، ووضع داكن وفاتح
 - تعمل دون إنترنت، بلا حساب ولا تتبّع
@@ -96,7 +100,7 @@ Issues and ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Version
 
-Current: pre-release 0.9.0 (web + Android). Version 1.0 is reserved for the Google Play release.
+Current: pre-release 0.9.3 (web + Android). Version 1.0 is reserved for the Google Play release.
 
 ## License and credit
 Code: [MIT](LICENSE). Photos keep their own licenses, listed in the app’s photo credits. Built by [Ahmed Radi](https://ahmed-rade.github.io/portfolio/).

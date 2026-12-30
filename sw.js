@@ -1,4 +1,4 @@
-const CACHE = 'wallora-v5102';
+const CACHE = 'wallora-v5105';
 const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/real.js', 'assets/js/font-arabic.js', 'assets/js/preview.js', 'assets/js/tour.js', 'assets/photos/photos-data.js',
   'manifest.webmanifest', 'assets/images/favicon.svg',
   'assets/images/icon-192.png', 'assets/images/icon-512.png'];
