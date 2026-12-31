@@ -40,8 +40,8 @@
 ## Engines
 | Family | Engines |
 |---|---|
-| Nature and sky | Layered Waves · Desert Dunes · Quiet Dunes · Starfield · Topographic · Aurora Borealis · Deep Nebula · Forest Mist · Cosmic Rings · Ocean Depth |
-| Abstract | Aurora Mesh · Silk Mesh · Low Poly · Bloom · Ink Marble · Fractal Flame · Liquid Chrome · Paper Cut · Gold Vein |
+| Nature and sky | Layered Waves · Desert Dunes · Quiet Dunes · Starfield · Topographic · Aurora Borealis · Deep Nebula · Forest Mist · Cosmic Rings · Ocean Depth · Star Trails · Alpine Dawn · Moonlit Sea · Firefly Meadow |
+| Abstract | Aurora Mesh · Silk Mesh · Low Poly · Bloom · Ink Marble · Fractal Flame · Liquid Chrome · Paper Cut · Gold Vein · Bokeh Glow · Quiet Arches · Retro Sunset · Lantern Night · Glass Orbs · Night Terrazzo |
 | Geometric and script | Islamic Star · Geometric · Bauhaus Poster · Calligraphy Flow |
 | Neon | Vice Sunset · Synthwave City |
 
