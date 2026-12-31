@@ -867,3 +867,39 @@ dialog:not(#tourDlg)::backdrop{background:#0009}
 .head-tools>.tool-btn,.head-tools>.btn{min-width:max-content}
 .head-tools{flex-wrap:wrap!important}
 @media (max-width:480px){#shortcutsBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* ---- visual audit pass (keep last) ---- */
+:root:root{--field:#737D78}
+:root:root[data-theme="dark"]{--field:#727E78}
+@supports (transition-timing-function:linear(0,1)){:root:root{--spring:linear(0,.033,.115,.226,.35,.474,.591,.697,.787,.862,.922,.967,1,1.023,1.036,1.044,1.046,1.045,1.041,1.036,1.03,1.025,1.019,1.014,1)}}
+.fx-panel,.text-sheet:not([hidden]){animation:move-in .3s var(--spring),q-in .18s ease-out}
+@keyframes move-in{from{transform:translateY(12px)}}
+.wp-ui{transition:opacity .25s ease,transform .35s var(--spring)}
+/* field and dock boundaries >=3:1 */
+.text-input,.style-search,#customW,#customH,#paletteNameInput,#controls .style-tools input,#textPanel :is(input[type=text],textarea,select),#previewSection .dock-util .btn,#previewSection .stage-history .btn{border-color:var(--field)}
+/* wallpaper preview vs app chrome */
+canvas#preview{box-shadow:0 0 0 1px var(--field)}
+/* white preview text >=4.5:1 even over white art */
+.wp-card{background:#0009}
+/* selected state is not hue/fill alone */
+#previewSection .dock-util .btn:is(.fav-on,[aria-expanded="true"]),.fx-panel [aria-pressed="true"],#textPanel .segmented [aria-pressed="true"],#controls .style-tools button[aria-pressed="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary),inset 0 0 0 4px var(--surface)}
+/* 48dp targets */
+.head-tools button{min-width:48px}
+#previewSection .stage-history .btn{width:48px;height:48px;min-height:48px}
+/* 200% font: header wraps instead of clipping, LTR and RTL */
+header .head-tools{flex-wrap:wrap;justify-content:flex-end}
+#langBtn{width:auto;min-width:9em}
+#themeBtn{width:auto;min-width:7.7em}
+.tool-btn span{white-space:normal}
+
+/* icon tokens */
+.icon-btn{width:48px;height:48px}
+.stop-row .mini{width:48px;height:48px}
+.stop-row .mini::after{inset:0}
+.thumb-remove::after{content:"";position:absolute;inset:-9px}
+.tool-btn{min-height:48px}
+.dock .btn svg,.more-grid .btn svg{width:20px;height:20px}
+.dock-quiet svg{width:20px!important;height:20px!important}
+[dir="rtl"] svg.dir{transform:scaleX(-1)}
+.btn svg path,.icon-btn svg path{transition:fill 180ms ease}
+@media (prefers-reduced-motion:reduce){.btn svg path,.icon-btn svg path{transition:none}}

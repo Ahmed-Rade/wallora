@@ -322,7 +322,7 @@ function draw(){if(dock.hidden||!cv.width)return;var src=holding&&has?before:cv;
 function place(){var show=!seen&&(inControls||!text.hidden);
  if(dock.hidden===!show)return;dock.hidden=!show;clearInterval(timer);holding=false;
  /* the interval picks up animation and drag redraws that bypass renderPreview */
- if(show){draw();timer=setInterval(draw,120)}}
+ if(show){draw();timer=setInterval(function(){if(!document.hidden)draw()},120)}}
 window.walloraPreviewDrawn=draw;
 /* called just before an edit, while the preview still shows the old design */
 window.walloraKeepBefore=function(){if(!cv.width)return;before.width=cv.width;before.height=cv.height;before.getContext("2d").drawImage(cv,0,0);has=true;hold.disabled=false;main.hidden=false};

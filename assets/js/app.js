@@ -2296,7 +2296,7 @@ function readableOnWhite(x){
 }
 
 /* ============================== UI builders ============================== */
-function svgIcon(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'}
+function svgIcon(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'}
 function buildPresets(){
   var grid=$("presetGrid"); grid.innerHTML="";
   PRESETS.forEach(function(pr){
@@ -2518,7 +2518,7 @@ function buildCustom(){
       var b=document.createElement("button");
       b.type="button"; b.className="icon-btn mini";
       b.setAttribute("aria-label",label); b.title=label; b.disabled=disabled;
-      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
       b.addEventListener("click",fn);
       return b;
     }
@@ -2906,7 +2906,7 @@ function buildSavedPalettes(){
     del.style.width="2.4rem"; del.style.height="2.4rem";
     del.setAttribute("aria-label",t("remove")+" "+sp.name);
     del.title=t("remove");
-    del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
     del.addEventListener("click",function(){
       savedPalettes.splice(idx,1);
       buildSavedPalettes(); persist(); toast(t("toastPaletteDeleted"));
@@ -3060,7 +3060,7 @@ function thumbStrip(box,entries,emptyText,removable,onRemove){
       (entry.at?" · "+new Date(entry.at).toLocaleTimeString(lang==="ar"?"ar":"en",{hour:"numeric",minute:"2-digit"}):"");
     b.setAttribute("aria-label",label); b.title=label;
     var img=document.createElement("img");
-    img.src=entry.thumb; img.alt=""; img.loading="lazy";
+    img.src=entry.thumb; img.alt=""; img.loading="lazy"; img.decoding="async";
     b.appendChild(img);
     b.addEventListener("click",function(){
       pushUndo("actRoll");
@@ -3072,7 +3072,7 @@ function thumbStrip(box,entries,emptyText,removable,onRemove){
       var rm=document.createElement("button");
       rm.type="button"; rm.className="thumb-remove";
       rm.setAttribute("aria-label",t("remove")+" "+label);
-      rm.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+      rm.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
       rm.addEventListener("click",function(){ onRemove(idx); });
       wrap.appendChild(rm);
     }
@@ -4567,7 +4567,7 @@ function generateBatch(announce){
       dl.type="button"; dl.className="batch-dl";
       dl.setAttribute("aria-label",t("downloadOne")+" "+(idx+1));
       dl.title=t("downloadOne");
-      dl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>';
+      dl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>';
       dl.addEventListener("click",function(){
         downloadState(entry).then(function(){ toast(t("toastDownload")); });
       });
@@ -5070,7 +5070,7 @@ function buildCollection(){
     var label=styleObj(st.style)[lang]+" · "+st.seed;
     load.setAttribute("aria-label",label);
     var img=document.createElement("img");
-    img.className="gthumb"; img.src=en.thumb; img.alt=""; img.loading="lazy";
+    img.className="gthumb"; img.src=en.thumb; img.alt=""; img.loading="lazy"; img.decoding="async";
     load.appendChild(img);
     load.addEventListener("click",function(){
       loadDesign(st,"actCollection",t("toastRoll"));
